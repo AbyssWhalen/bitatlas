@@ -40,7 +40,7 @@ test('derives Q5 maximum nodes, restores URL state, and keeps bidirectional deep
   await page.goto('/lab/data-structures?module=complete-tree&preset=cn408-2009-q05');
   await expect(page).toHaveURL(/\/lab\/data-structures\?module=complete-tree&preset=cn408-2009-q05$/u);
   await expect(page.getByRole('heading', { name: '完全二叉树最大结点实验室' })).toBeVisible();
-  await expect(page.getByText('needs-review')).toBeVisible();
+  await expect(page.getByText('verified', { exact: true })).toBeVisible();
   await expect(page.getByLabel('叶结点所在层 L')).toHaveValue('6');
   await expect(page.getByLabel('该层叶结点数 k')).toHaveValue('8');
   await expect(page.getByLabel('当前最大结点结论')).toContainText('待推导');

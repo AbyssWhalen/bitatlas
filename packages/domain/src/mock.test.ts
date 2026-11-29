@@ -107,6 +107,16 @@ describe('mock exam domain', () => {
     expect(() => createFixedMockExamBlueprint({ ...manifest, reviewStatus: 'needs-review' }, questions)).toThrow(/verified/);
   });
 
+  it('creates an exam without re-versioning the reviewed paper and still rejects mixed question versions', () => {
+    const reviewed = { ...manifest, contentVersion: '2009.0-draft.3', reviewStatus: 'needs-review' } as const;
+    const paper = questions.map((entry) => ({ ...entry, contentVersion: reviewed.contentVersion, reviewStatus: reviewed.reviewStatus }));
+    const blueprint = createFixedMockExamBlueprint(reviewed, paper);
+    expect(blueprint.contentVersion).toBe(reviewed.contentVersion);
+    expect(blueprint.questions.every((entry) => entry.contentVersion === reviewed.contentVersion)).toBe(true);
+    expect(() => createFixedMockExamBlueprint(reviewed, [questions[0]!, ...paper.slice(1)])).toThrow(/内容版本/);
+    expect(() => createFixedMockExamBlueprint({ ...reviewed, id: 'other' }, paper)).toThrow(/verified/);
+  });
+
   it('scores objective answers at two points and clamps comprehensive self scores', () => {
     const blueprint = createFixedMockExamBlueprint(manifest, questions);
     const responses: Record<string, UserResponse> = {

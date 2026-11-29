@@ -63,7 +63,7 @@ function stepValue(step: BusBandwidthStep): string {
   return `${compactNumber(step.value)} bit/s · ${compactNumber(step.value / 1_000_000)} Mbit/s`;
 }
 
-export function BusBandwidthLabPanel() {
+export function BusBandwidthLabPanel({ sourceStatus }: { sourceStatus?: string }) {
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const [activeStepIndex, setActiveStepIndex] = useState(0);
@@ -135,7 +135,7 @@ export function BusBandwidthLabPanel() {
           <div className="lab-exhibit-card-head">
             <h2 id="bus-bandwidth-heading">总线带宽</h2>
             <div className="lab-exhibit-card-actions">
-              <span className="lab-exhibit-badge">{BUS_BANDWIDTH_Q20_PRESET.reviewStatus}</span>
+              <span className="lab-exhibit-badge">{sourceStatus ?? BUS_BANDWIDTH_Q20_PRESET.reviewStatus}</span>
               <button
                 type="button"
                 className="lab-exhibit-keycap compact"

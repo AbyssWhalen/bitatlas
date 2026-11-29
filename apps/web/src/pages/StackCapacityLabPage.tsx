@@ -233,8 +233,8 @@ export function StackCapacityLabPage() {
         <LabExhibitNotice
           icon={<ShieldAlert size={16} aria-hidden="true" />}
           label="本地练习预设 · Q2"
-          badge={question?.reviewStatus ?? STACK_CAPACITY_Q2_PRESET.reviewStatus}
-          note="原题序列来自待人工复核题包；此页只推导栈操作与最小容量，不提升审核状态，也不虚构队列时序。"
+          sourceQuestionId={question?.id}
+          note="此页只推导栈操作与最小容量，不虚构队列时序。"
           action={(
             <button className="lab-exhibit-keycap compact" type="button" onClick={() => navigate('/knowledge?subject=data-structures&node=topic-2009-q02')}>查看知识节点<ArrowRight size={14} aria-hidden="true" /></button>
           )}

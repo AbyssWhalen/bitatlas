@@ -1,6 +1,6 @@
 # 人工复核队列（review queue）
 
-更新日期：2026-11-26。基线数据：17 套题包、799 道题（2009–2025），学习包 `2026.11.26.1`（156 张记忆卡、47 篇短讲解、799 条概念映射、80 条补充解析、1 条勘误）。
+更新日期：2026-11-29。基线数据：17 套题包、799 道题（2009–2025），学习包 `2026.11.26.1`（156 张记忆卡、47 篇短讲解、799 条概念映射、80 条补充解析、1 条勘误）。
 
 ## 用途与规则
 
@@ -15,7 +15,7 @@
 
 | 编号 | 对象 | 要核什么 | 证据位置 | 当前状态 | 引入来源 |
 | --- | --- | --- | --- | --- | --- |
-| R1-1 | cn408-2009 全部 47 题 | 逐题核对题干、选项、解析与原卷扫描件，正式确认审核状态 | 线上 `/review/2009` 复核工作台；`docs/2009-source-audit-2026-10-04.md` | 正式人工复核 0/47；AI 来源核对已完成（47/47，17 题修正、3 处跨页解析索引），包版本 2009.0-draft.3 | docs/server/content-review.md、README.md |
+| R1-1 | cn408-2009 全部 47 题 | 逐题核对题干、选项、解析与原卷扫描件 | [逐题来源页与结论](2009-source-audit-2026-10-04.md)；[审核决定](review-results/2026-11-29-cn408-2009.md) | 已解决：维护者采纳 47/47 来源核对，仅 `2009.0-draft.3` 整包有效状态为 verified | Codex 2026-10-04/05（0c5a03c）；维护者决定 2026-11-29，本地未提交 |
 | R1-2 | cn408-2022-q17 | DRAM 地址引脚数解析：来源解析把内存条总字节地址位数（512MB=2^29B → 29 位）当成单片 DRAM 地址引脚数，单片 8192×8192×8（行列复用 13+13）应为 13 根；两种口径均不含答案选项 C(26)，需对原答案页人工确认 | docs/content-quality-backlog.md（P2 未解项）；docs/learning/article-drafts-2026-11-25.md | 题包保留原文；第一批讲解草稿已在 doubts 标出来源异常并排除该题，讲解与卡片均不引用 | docs/content-quality-backlog.md、docs/learning/article-drafts-2026-11-25.md |
 | R1-3 | cn408-2023-q40 | 解析称 IPv6 与 IPv4 地址空间"相差 64 位/2^64"是否为原资料错误；正确口径应为 128−32=96 位、2^96；核对勘误的地址位数之差、理论地址空间之比、原段引文和答案卷定位 | `cn408-2023/source/answers-11.jpg`（PDF page 11; answer 40）；docs/content-quality-backlog.md（P2）；勘误 `erratum:cn408-2023-q40`（私有输入 `output/supplements-release/input.json`；题版 2023.0-draft.2，段 q40-analysis，答案卷第 11 页） | 已发布勘误，待复核勘误内容；题包原文未改，答案键 D 与审核状态不变 | docs/content-quality-backlog.md、docs/learning/supplements-release-2026-11-25.md、提交 6b497ef |
 | R1-4 | 2024/2025 年 80 道选择题（各 40） | 逐题补写解析；2024、2025 年各 40 条补充解析已上线（批次见 R1-15、R1-16） | docs/learning/missing-explanations-2026-11-25.tsv（逐题概念对应）；docs/learning/question-supplements-design-2026-11-25.md（补充方案）；docs/learning/supplements-release-2026-11-25.md | 80 条均已上线（学习包 2026.11.26.1），needs-review，待复核 | docs/content-quality-backlog.md、README.md、docs/learning/supplements-release-2026-11-25.md |
@@ -64,15 +64,15 @@
 
 | 编号 | 对象 | 要核什么 | 证据位置 | 当前状态 | 引入来源 |
 | --- | --- | --- | --- | --- | --- |
-| R6-1 | cn408-2009-q44（微操作实验） | 只保留来源支持的 parallel-5 / split-6 两方案；保持 needs-review；不宣称穷尽所有合法答案，不实现任意微操作评分器 | AGENTS.md"不允许的做法"；docs/2009-source-audit-2026-10-04.md（Q44 逐题行及复核工作台建议）；docs/ARCHITECTURE.md | needs-review；若未来整包 verified 须先由维护者调整规范 | AGENTS.md、docs/2009-source-audit-2026-10-04.md |
-| R6-2 | cn408-2009-q42、q44–q47（本地自评分规则） | 是否接受 Q42、Q44–Q47 明确标注的本地自评分规则；Q44–Q47 来源无逐点分值，不能把应用拆分宣称为命题机构标准；Q43"只有结果时每问 2 分"需人工综合判断 | docs/2009-source-audit-2026-10-04.md（复核工作台建议节） | 待人工决定；未实现自动评分器 | docs/2009-source-audit-2026-10-04.md |
-| R6-3 | 各实验页预设徽标 | 预设徽标继承题包 needs-review 状态（如 Q46 虚拟内存"本地练习预设"注明"参数来自待人工复核题包，仅用于过程演练"） | apps/web/src/pages/VirtualMemoryLabPage.tsx 等实验页源码 | needs-review | 应用源代码 |
+| R6-1 | cn408-2009-q44 | 只认原卷 parallel-5 / split-6；不声称穷尽，不实现任意微操作评分器 | [审核决定与页码](review-results/2026-11-29-cn408-2009.md) | 已解决：随指定版本整包通过，保留对照自评提示 | Codex 十月来源核对；维护者决定 2026-11-29，本地未提交 |
+| R6-2 | cn408-2009-q42、q44–q47 | 采用本地自评分规则，不作官方逐分标准；Q43 的来源特例仍由使用者判断 | [审核决定与依据](review-results/2026-11-29-cn408-2009.md) | 已解决：维护者接受本地自评，不实现自动评分器 | Codex 十月来源核对；维护者决定 2026-11-29，本地未提交 |
+| R6-3 | 各实验页预设徽标 | 展示关联题目的有效审核状态，不把来源题已审核当成对教学模型的认证 | `apps/web/src/components/LabExhibit.tsx`、`apps/web/src/pages/CpuLabPage.tsx` | 已按 R1-1 更新 2009 徽标 | Codex 2026-11-29，本地未提交 |
 
 ## 七、其他
 
 | 编号 | 对象 | 要核什么 | 证据位置 | 当前状态 | 引入来源 |
 | --- | --- | --- | --- | --- | --- |
-| R7-1 | 题包与学习包整体状态 | 17 套题包（799 题）整体 reviewStatus；学习包 reviewStatus | docs/server/content-review.md；docs/learning/coverage.json | 均为 needs-review，人工审核率 0 | docs/server/content-review.md、docs/learning/coverage.json |
+| R7-1 | 题包与学习包整体状态 | 区分原始 reviewStatus 和版本绑定决定 | docs/server/content-review.md；docs/learning/coverage.json；R1-1 | 原始状态未改；2009 指定版本整包有效状态为 verified，其余题包及学习包不沿用 | docs/server/content-review.md、docs/learning/coverage.json；维护者决定 2026-11-29 |
 | R7-2 | README 口径 | README"内容复核与学习分析"节写"799 道题、156 张记忆卡和 20 篇原创短讲解"，与 article-release-2026-11-25.md/coverage.json 记录的 32 篇不一致 | README.md；docs/learning/article-release-2026-11-25.md；docs/learning/coverage.json | README 数字早于第一批讲解发布，待更新；拿铁处理中 | 本清单对比 |
 
 ## 如何复核

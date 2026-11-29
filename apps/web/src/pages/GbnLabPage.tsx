@@ -392,7 +392,7 @@ export function GbnLabPage() {
       )}
       navigation={<><LabSectionNav /><NetworkModuleTabs active="gbn" /></>}
       alert={startError && <div className="lab-exhibit-inline-alert" role="alert">{startError}</div>}
-      notice={<LabExhibitNotice icon={<RadioTower size={16} aria-hidden="true" />} label="Q35 协议预设" badge="needs-review" note="当前为可复算的本地协议预设，不称为官方答案。" />}
+      notice={<LabExhibitNotice icon={<RadioTower size={16} aria-hidden="true" />} label="Q35 协议预设" sourceQuestionId={questionId} note="当前为可复算的本地协议预设，不称为官方答案。" />}
       subheading={<><RadioTower size={18} aria-hidden="true" /><span>2009 第 35 题 · 后退 N 帧协议</span><Send size={14} aria-hidden="true" /></>}
       controls={(
         <section className="lab-exhibit-control-card" aria-labelledby="gbn-input-heading">

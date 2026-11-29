@@ -5,7 +5,25 @@ import {
   type ContentReviewRecord,
   type ContentReviewSummary,
   type Question,
+  type ReviewStatus,
 } from './types';
+
+const packReviewDecisions = [{
+  packId: 'cn408-2009',
+  packVersion: '2009.0-draft.3',
+  status: 'verified',
+  decidedOn: '2026-11-29',
+  record: 'docs/review-results/2026-11-29-cn408-2009.md',
+}] as const;
+
+export function effectiveReviewStatus(
+  manifest: Pick<ContentPackManifest, 'id' | 'contentVersion' | 'reviewStatus'>,
+  question?: Pick<Question, 'contentVersion' | 'reviewStatus'>,
+): ReviewStatus {
+  if (question && question.contentVersion !== manifest.contentVersion) return question.reviewStatus;
+  const decision = packReviewDecisions.find((entry) => entry.packId === manifest.id && entry.packVersion === manifest.contentVersion);
+  return decision?.status ?? question?.reviewStatus ?? manifest.reviewStatus;
+}
 
 export function emptyContentReviewChecks(): ContentReviewChecks {
   return Object.fromEntries(CONTENT_REVIEW_CHECKS.map((check) => [check, false])) as ContentReviewChecks;

@@ -153,7 +153,7 @@ export function FtpControlConnectionLabPage() {
         <LabExhibitNotice
           icon={<Server size={16} aria-hidden="true" />}
           label="本地练习预设 · Q40"
-          badge={question?.reviewStatus ?? FTP_CONTROL_CONNECTION_Q40_PRESET.reviewStatus}
+          sourceQuestionId={question?.id}
           note="来源解析采用 2009 基础模型：控制连接 TCP/21，数据连接 TCP/20；不覆盖现代 FTP 的动态端口协商。"
           action={(
             <button className="lab-exhibit-keycap compact" type="button" onClick={() => navigate('/knowledge?subject=computer-networks&node=topic-2009-q40')}>查看知识节点<ArrowRight size={14} aria-hidden="true" /></button>

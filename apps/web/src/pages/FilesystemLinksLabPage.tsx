@@ -222,8 +222,8 @@ export function FilesystemLinksLabPage() {
         <LabExhibitNotice
           icon={<ShieldAlert size={16} aria-hidden="true" />}
           label="本地练习预设 · Q31"
-          badge={FILE_LINK_Q31_PRESET.reviewStatus}
-          note="原题序列来自待人工复核题包；此页区分软链接自身 inode 与目标 inode，不提升审核状态。"
+          sourceQuestionId={questionId}
+          note="此页区分软链接自身 inode 与目标 inode。"
         />
       )}
       subheading={(

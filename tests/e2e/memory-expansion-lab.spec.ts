@@ -49,7 +49,7 @@ test('replays Q15 memory expansion with URL, practice, and knowledge recovery', 
   await page.goto('/lab?module=memory-expansion&preset=cn408-2009-q15');
   await expect(page).toHaveURL(/\/lab\?module=memory-expansion&preset=cn408-2009-q15$/u);
   await expect(page.getByRole('heading', { name: '存储器芯片扩展' })).toBeVisible();
-  await expect(page.getByText('needs-review')).toBeVisible();
+  await expect(page.getByText('verified', { exact: true })).toBeVisible();
 
   const tabs = page.getByRole('navigation', { name: '实验类型' });
   await expect(tabs.getByRole('button')).toHaveCount(11);

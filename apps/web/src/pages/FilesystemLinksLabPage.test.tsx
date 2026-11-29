@@ -6,7 +6,8 @@ import { FilesystemLinksLabPage } from './FilesystemLinksLabPage';
 
 const study = vi.hoisted(() => ({
   createSession: vi.fn(async () => 'q31-session'),
-  questions: [{ id: 'cn408-2009-q31', year: 2009, number: 31, reviewStatus: 'needs-review' }],
+  packs: [{ id: 'cn408-2009', year: 2009, contentVersion: '2009.0-draft.3', reviewStatus: 'needs-review' }],
+  questions: [{ id: 'cn408-2009-q31', year: 2009, number: 31, contentVersion: '2009.0-draft.3', reviewStatus: 'needs-review' }],
 }));
 
 vi.mock('../app/StudyContext', () => ({ useStudy: () => study }));
@@ -42,7 +43,7 @@ describe('FilesystemLinksLabPage', () => {
     renderPage();
 
     expect(screen.getByRole('heading', { name: '软硬链接实验室' })).toBeVisible();
-    expect(screen.getByText('needs-review')).toBeVisible();
+    expect(screen.getByText('verified')).toBeVisible();
     expect(screen.getByLabelText('目标文件名')).toHaveValue('F1');
     expect(screen.getByLabelText('符号链接名')).toHaveValue('F2');
     expect(screen.getByLabelText('硬链接名')).toHaveValue('F3');

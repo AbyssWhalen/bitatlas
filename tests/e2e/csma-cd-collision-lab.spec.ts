@@ -51,7 +51,7 @@ test('replays Q37 CSMA/CD distance reduction, URL state, recovery, and bidirecti
   await page.goto('/lab/network?module=csma-cd&preset=cn408-2009-q37');
   await expect(page).toHaveURL(/\/lab\/network\?module=csma-cd&preset=cn408-2009-q37$/u);
   await expect(page.getByRole('heading', { name: 'CSMA/CD 碰撞域实验室' })).toBeVisible();
-  await expect(page.getByText('needs-review')).toBeVisible();
+  await expect(page.getByText('verified', { exact: true })).toBeVisible();
 
   const moduleNavigation = page.getByLabel('计算机网络实验模块');
   await expect(moduleNavigation.getByRole('link')).toHaveCount(8);

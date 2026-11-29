@@ -1,3 +1,4 @@
+import { effectiveReviewStatus } from '@408os/domain';
 import { ArrowRight, BookOpen, Database, Download, FileJson, HardDrive, ShieldCheck, Upload } from 'lucide-react';
 import { useRef, useState, useSyncExternalStore } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -21,7 +22,7 @@ export function SettingsPage() {
   const [status, setStatus] = useState<string | null>(null);
   const action = useAction();
   const manifest = packs.find((candidate) => candidate.year === 2009);
-  const packStatus = manifest?.reviewStatus ?? 'unavailable';
+  const packStatus = manifest ? effectiveReviewStatus(manifest) : 'unavailable';
   const sourceAudit = getSourceAudit(manifest);
   const canManageContent = !SERVER_MODE || activeAccount?.account.role === 'admin';
 
@@ -124,7 +125,6 @@ export function SettingsPage() {
           <div className="sec-band-copy">
             <h2>2009 来源核对</h2>
             <p>AI 已完成 {sourceAudit.questionCount} / {sourceAudit.questionCount} 题的来源核对与校订（{sourceAudit.completedAt}），可用于日常练习。</p>
-            <p>人工审核进度单独记录，正式模考仍需通过人工审核。</p>
           </div>
         </section>
       )}
@@ -132,7 +132,7 @@ export function SettingsPage() {
       {canManageContent && <section className="backup-band sec-band">
         <div className="sec-band-copy">
           <h2>2009 人工复核</h2>
-          <p>当前已通过 {reviewSummary.approved} / {reviewSummary.total}，题包状态为 {packStatus}。</p>
+          <p>题包有效审核状态：{packStatus}。本机逐题复核记录已通过 {reviewSummary.approved} / {reviewSummary.total}。</p>
         </div>
         <div className="command-row sec-band-actions">
           <button type="button" className="secondary-command" onClick={() => navigate('/review/2009')}>

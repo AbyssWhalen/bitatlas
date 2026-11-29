@@ -1,4 +1,6 @@
+import { effectiveReviewStatus } from '@408os/domain';
 import type { ReactNode } from 'react';
+import { useStudy } from '../app/StudyContext';
 import { PracticeLabReturnBanner } from './PracticeLabReturnBanner';
 
 export type LabExhibitMobileOrder = 'steps-first' | 'canvas-first';
@@ -58,19 +60,27 @@ export interface LabExhibitProps {
 export interface LabExhibitNoticeProps {
   icon?: ReactNode;
   label: string;
-  badge: string;
+  badge?: string;
+  sourceQuestionId?: string | null | undefined;
   note: string;
   action?: ReactNode;
 }
 
-export function LabExhibitNotice({ icon, label, badge, note, action }: LabExhibitNoticeProps) {
+function LabSourceStatus({ id, fallback }: { id: string; fallback: string }) {
+  const { packs, questions } = useStudy();
+  const question = questions.find((item) => item.id === id);
+  const pack = question && packs?.find((item) => item.year === question.year);
+  return pack && question ? effectiveReviewStatus(pack, question) : question?.reviewStatus ?? fallback;
+}
+
+export function LabExhibitNotice({ icon, label, badge = 'needs-review', sourceQuestionId, note, action }: LabExhibitNoticeProps) {
   return (
     <div className="lab-exhibit-notice">
       <span className="lab-exhibit-notice-label">
         {icon}
         {label}
       </span>
-      <strong className="lab-exhibit-notice-badge">{badge}</strong>
+      <strong className="lab-exhibit-notice-badge">{sourceQuestionId ? <LabSourceStatus id={sourceQuestionId} fallback={badge} /> : badge}</strong>
       <small className="lab-exhibit-notice-note">{note}</small>
       {action ? <div className="lab-exhibit-notice-action">{action}</div> : null}
     </div>

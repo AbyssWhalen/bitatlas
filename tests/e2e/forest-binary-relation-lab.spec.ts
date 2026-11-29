@@ -51,7 +51,7 @@ test('replays Q6 forest conversion, URL recovery, and bidirectional deep links',
   await page.goto('/lab/data-structures?module=forest-conversion&preset=cn408-2009-q06&path=LR');
   await expect(page).toHaveURL(/\/lab\/data-structures\?module=forest-conversion&preset=cn408-2009-q06&path=LR$/u);
   await expect(page.getByRole('heading', { name: '森林与二叉树转换实验室' })).toBeVisible();
-  await expect(page.getByText('needs-review')).toBeVisible();
+  await expect(page.getByText('verified', { exact: true })).toBeVisible();
 
   const moduleNavigation = page.getByRole('navigation', { name: '数据结构实验模块' });
   await expect(moduleNavigation.getByRole('link')).toHaveCount(8);

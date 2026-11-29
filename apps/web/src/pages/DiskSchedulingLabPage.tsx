@@ -361,7 +361,7 @@ export function DiskSchedulingLabPage() {
         <LabExhibitNotice
           icon={<Disc3 size={16} aria-hidden="true" />}
           label="Q29 SCAN 调度预设"
-          badge={q29?.reviewStatus ?? DISK_Q29_PRESET.reviewStatus}
+          sourceQuestionId={q29?.id}
           note="题设只确定服务次序，未给出的物理磁道上界不会被实验室臆造。"
         />
       )}

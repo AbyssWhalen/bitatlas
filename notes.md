@@ -1,5 +1,13 @@
 # Notes
 
+## 2009 正式模考：按版本开放（2026-11-29，本地未发布）
+
+- [审核决定](docs/review-results/2026-11-29-cn408-2009.md)只匹配 `cn408-2009` + `2009.0-draft.3`，不写回 JSON、逐题 ledger 或数据库。`packages/domain/src/review.ts` 统一计算包/题的有效状态，`packages/domain/src/mock.ts` 保留整卷版本、题数、题号、题型和分值检查。练习、复核、设置及实验预设展示有效状态；Q44 在模考、练习自评和实验里提示对照原卷两种方案。
+- 创建路径：`MockExamPage.tsx` → `StudyContext.createMockExam` → `DexieMockExamRepository.createFixedExam` → 领域蓝图。服务器版没有另一条创建模考 API；同一 repository 在账号库中与 outbox 一起写入。`node --import tsx --input-type=module -` 使用 `fake-indexeddb/auto` 加载本地真实 2009 包并调用账号模式 `createFixedExam`：47 题、原版号、1 场考试、1 个会话、1 条 outbox。没有连接或验证远端同步。
+- `npm test -- packages/domain/src/review.test.ts packages/domain/src/mock.test.ts packages/storage/src/mock-schema-v3.test.ts apps/web/src/pages/MockExamPage.test.tsx apps/web/src/pages/MockExamSessionPage.test.tsx apps/web/src/pages/SettingsPage.test.tsx apps/web/src/pages/ContentReviewPage.test.tsx apps/web/src/pages/PracticePage.test.tsx apps/web/src/pages/FilesystemLinksLabPage.test.tsx apps/web/src/pages/CpuLabPage.test.tsx apps/web/src/components/MicroOperationsLabPanel.test.tsx`：11 文件，108/108 通过；`npm run typecheck`、`npm run lint` 均退出 0。
+- `npm run dev -w @408os/web -- --host 127.0.0.1 --port 4189 --strictPort`：本地模式无痕浏览器 1280×800 从 `/mock` 点“开始 180 分钟模考”进入真实 `/mock/:examId`；同一场切到第 44 题，在 390×844 视口看到“只认原卷这两种方案，请自行对照评分。”。已关闭验收标签与临时服务。同步修正现有 E2E 对旧徽标和关闭入口的预期，未运行全量 E2E 或截图比对。
+- 题包、学习包、schema、备份格式及主题文件无改动。未备份、提交、推送、部署或连接生产。旧客户端更新前仍显示关闭；后续修改题包内容须升版，才不会沿用本次决定。组长按原计划决定提交与发布时间。
+
 ## 2009 题包升版兼容性预检（2026-11-29）
 
 - 决定与发布是两件事：维护者已采纳 [2026-10-04 至 10-05 的 Codex 来源核对](docs/2009-source-audit-2026-10-04.md)（47/47，17 题修正）。Q44 只认 `parallel-5` / `split-6`；Q42、Q44–Q47 采用本地自评分规则，不代表命题机构。此次未重新复核，也未修改题包状态。

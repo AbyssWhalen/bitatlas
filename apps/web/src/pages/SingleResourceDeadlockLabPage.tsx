@@ -257,8 +257,8 @@ export function SingleResourceDeadlockLabPage() {
         <LabExhibitNotice
           icon={<ShieldAlert size={16} aria-hidden="true" />}
           label="本地练习预设 · Q25"
-          badge={SINGLE_RESOURCE_Q25_PRESET.reviewStatus}
-          note="参数来自待人工复核题包；此页只演示单类资源的确定性极端分配，不提升审核状态。"
+          sourceQuestionId={questionId}
+          note="此页只演示单类资源的确定性极端分配。"
         />
       )}
       subheading={(

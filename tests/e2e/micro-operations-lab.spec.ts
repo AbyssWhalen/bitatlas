@@ -51,7 +51,7 @@ test('replays Q44 micro-operation schedules with URL, practice, and knowledge re
   await page.goto(canonicalPath);
   await expect(page).toHaveURL(canonicalUrl);
   await expect(page.getByRole('heading', { name: '数据通路微操作调度' })).toBeVisible();
-  await expect(page.getByText('needs-review')).toBeVisible();
+  await expect(page.getByText('verified', { exact: true })).toBeVisible();
 
   const tabs = page.getByRole('navigation', { name: '实验类型' });
   await expect(tabs.getByRole('button')).toHaveCount(11);

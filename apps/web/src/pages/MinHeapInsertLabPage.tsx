@@ -260,8 +260,8 @@ export function MinHeapInsertLabPage() {
         <LabExhibitNotice
           icon={<ShieldAlert size={16} aria-hidden="true" />}
           label="本地练习预设 · Q9"
-          badge={question?.reviewStatus ?? MIN_HEAP_INSERT_Q9_PRESET.reviewStatus}
-          note="原题序列来自待人工复核题包；此页只重放一次插入与上浮，不扩展为建堆、删除或复杂度结论。"
+          sourceQuestionId={question?.id}
+          note="此页只重放一次插入与上浮，不扩展为建堆、删除或复杂度结论。"
           action={(
             <button
               className="lab-exhibit-keycap compact"

@@ -206,8 +206,8 @@ export function TcpCumulativeAckLabPage() {
         <LabExhibitNotice
           icon={<Network size={16} aria-hidden="true" />}
           label="本地练习预设 · Q38"
-          badge={question?.reviewStatus ?? TCP_CUMULATIVE_ACK_Q38_PRESET.reviewStatus}
-          note="本页只重放两个按序、连续、无丢失的 TCP 字节段；题包解析中的“选择确认”措辞保留待人工复核，不在此处改写题包。"
+          sourceQuestionId={question?.id}
+          note="本页只重放两个按序、连续、无丢失的 TCP 字节段，ACK 表示下一个期望序号。"
           action={(
             <button className="lab-exhibit-keycap compact" type="button" onClick={() => navigate('/knowledge?subject=computer-networks&node=topic-2009-q38')}>查看知识节点<ArrowRight size={14} aria-hidden="true" /></button>
           )}

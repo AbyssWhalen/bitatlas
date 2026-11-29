@@ -57,7 +57,7 @@ test('replays Q9 min-heap insertion, URL state, recovery, and practice deep link
   await page.goto('/lab/data-structures?module=min-heap&preset=cn408-2009-q09');
   await expect(page).toHaveURL(/\/lab\/data-structures\?module=min-heap&preset=cn408-2009-q09$/u);
   await expect(page.getByRole('heading', { name: '小根堆插入实验室' })).toBeVisible();
-  await expect(page.getByText('needs-review')).toBeVisible();
+  await expect(page.getByText('verified', { exact: true })).toBeVisible();
 
   const moduleNavigation = page.getByRole('navigation', { name: '数据结构实验模块' });
   await expect(moduleNavigation.getByRole('link')).toHaveCount(8);

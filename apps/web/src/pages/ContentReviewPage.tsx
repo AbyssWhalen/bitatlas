@@ -17,6 +17,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import {
   canApproveContentReview,
+  effectiveReviewStatus,
   emptyContentReviewChecks,
   type ContentReviewCheck,
   type ContentReviewChecks,
@@ -474,10 +475,10 @@ export function ContentReviewPage() {
         <div className="review-pack-warning" role="note">
           <AlertTriangle size={16} />
           <span>正式题包状态</span>
-          <strong>{pack.reviewStatus}</strong>
+          <strong>{effectiveReviewStatus(pack)}</strong>
         </div>
         <div className="review-summary-line" aria-label="复核进度">
-          <strong>已通过 {reviewSummary.approved} / 47</strong>
+          <strong>本机记录已通过 {reviewSummary.approved} / 47</strong>
           <span>有问题 {reviewSummary.rejected} / 47</span>
         </div>
         <button className="secondary-command compact-command review-export" disabled={writeBlocked} onClick={() => void exportLedger()}><Download size={16} />导出审核记录</button>
@@ -580,7 +581,7 @@ export function ContentReviewPage() {
               <span>第 {question.number} 题 · {subjectLabels[question.subject]}</span>
               <strong>{question.kind === 'single-choice' ? '单项选择题' : '综合题'}</strong>
             </div>
-            <span className="review-status-tag">{question.reviewStatus}</span>
+            <span className="review-status-tag">{effectiveReviewStatus(pack, question)}</span>
           </header>
           <StructuredQuestion question={question} mode={mode} />
           <footer className="review-question-navigation">

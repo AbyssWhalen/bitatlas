@@ -315,7 +315,7 @@ function LinkedListLabPage() {
       )}
       navigation={<><LabSectionNav /><DataStructuresModuleTabs active="linked-list" /></>}
       alert={startError && <div className="lab-exhibit-inline-alert" role="alert">{startError}</div>}
-      notice={<LabExhibitNotice icon={<ListTree size={16} aria-hidden="true" />} label="Q42 一趟扫描双指针" badge={q42?.reviewStatus ?? 'unavailable'}
+      notice={<LabExhibitNotice icon={<ListTree size={16} aria-hidden="true" />} label="Q42 一趟扫描双指针" sourceQuestionId={q42?.id} badge="unavailable"
         note="表头结点不计入数据结点；实验只重放确定性纯逻辑，不修改输入链表。"
         action={<button className="lab-exhibit-keycap compact" type="button" onClick={() => navigate('/knowledge?subject=data-structures&node=topic-2009-q42')}>查看知识节点<ArrowRight size={14} aria-hidden="true" /></button>}
       />}
@@ -429,8 +429,8 @@ function ShortestPathLabPage() {
       )}
       navigation={<><LabSectionNav /><DataStructuresModuleTabs active="shortest-path" /></>}
       alert={startError && <div className="lab-exhibit-inline-alert" role="alert">{startError}</div>}
-      notice={<LabExhibitNotice icon={<Workflow size={16} aria-hidden="true" />} label="Q41 等价教学反例" badge={q41?.reviewStatus ?? preset.reviewStatus}
-        note="题包与解析仍待人工复核；本图用于演示同类反例，不替代来源页原图。"
+      notice={<LabExhibitNotice icon={<Workflow size={16} aria-hidden="true" />} label="Q41 等价教学反例" sourceQuestionId={q41?.id}
+        note="本图用于演示同类反例，不替代来源页原图。"
         action={<button className="lab-exhibit-keycap compact" type="button" onClick={() => navigate('/knowledge?subject=data-structures&node=topic-2009-q41')}>查看知识节点<ArrowRight size={14} aria-hidden="true" /></button>}
       />}
       subheading={<><Network size={18} aria-hidden="true" /><span>带权无向图 · 非负权值</span><FlaskConical size={14} aria-hidden="true" /></>}

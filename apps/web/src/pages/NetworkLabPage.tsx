@@ -333,7 +333,7 @@ export function NetworkLabPage() {
       )}
       navigation={<><LabSectionNav /><NetworkModuleTabs active="cidr" /></>}
       alert={startError && <div className="lab-exhibit-inline-alert" role="alert">{startError}</div>}
-      notice={<LabExhibitNotice icon={<Network size={16} aria-hidden="true" />} label="Q47 地址规划预设" badge="待人工审核" note="本页展示的是可复算的本地预设推导，不称为官方答案。" />}
+      notice={<LabExhibitNotice icon={<Network size={16} aria-hidden="true" />} label="Q47 地址规划预设" sourceQuestionId={questionId} note="本页展示的是可复算的本地预设推导，不称为官方答案。" />}
       subheading={<><Network size={18} aria-hidden="true" /><span>2009 第 47 题 · CIDR 与路由</span><Route size={14} aria-hidden="true" /></>}
       mobileOrder="canvas-first"
       controls={(

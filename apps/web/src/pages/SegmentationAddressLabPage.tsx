@@ -206,7 +206,7 @@ export function SegmentationAddressLabPage() {
         <LabExhibitNotice
           icon={<Binary size={16} aria-hidden="true" />}
           label="本地练习预设 · Q27"
-          badge={question?.reviewStatus ?? SEGMENTATION_Q27_PRESET.reviewStatus}
+          sourceQuestionId={question?.id}
           note="原题只提供地址总宽与段号宽度；页面只推导段内位移和最大段长，不模拟段表、物理地址或保护机制。"
           action={(
             <button

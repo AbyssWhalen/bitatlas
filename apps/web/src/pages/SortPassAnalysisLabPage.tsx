@@ -189,8 +189,8 @@ export function SortPassAnalysisLabPage() {
         <LabExhibitNotice
           icon={<ShieldAlert size={16} aria-hidden="true" />}
           label="本地练习预设 · Q10"
-          badge={question?.reviewStatus ?? SORT_PASS_Q10_PRESET.reviewStatus}
-          note="来源仍待人工复核；本页只做必要条件排除，不恢复未知初始序列，也不重放真实前两趟。"
+          sourceQuestionId={question?.id}
+          note="本页只做必要条件排除，不恢复未知初始序列，也不重放真实前两趟。"
           action={(
             <button className="lab-exhibit-keycap compact" type="button" onClick={() => navigate('/knowledge?subject=data-structures&node=topic-2009-q10')}>查看知识节点<ArrowRight size={14} aria-hidden="true" /></button>
           )}

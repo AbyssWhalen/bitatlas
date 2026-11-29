@@ -9,6 +9,7 @@ import { ArrowRight, RotateCcw } from 'lucide-react';
 import { useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { LabExhibitWorkspace } from './LabExhibit';
+import { Q44ScoringNote } from './Q44ScoringNote';
 import { StepExplorer, type ExplorerStep } from './StepExplorer';
 
 type WordKey = 'r0' | 'r1' | 'memoryWord';
@@ -84,7 +85,7 @@ function BusState({
   );
 }
 
-export function MicroOperationsLabPanel() {
+export function MicroOperationsLabPanel({ sourceStatus }: { sourceStatus?: string }) {
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const [activeStepIndex, setActiveStepIndex] = useState(0);
@@ -177,7 +178,7 @@ export function MicroOperationsLabPanel() {
           <div className="lab-exhibit-card-head">
             <h2 id="micro-operations-heading">数据通路微操作调度</h2>
             <div className="lab-exhibit-card-actions">
-              <span className="lab-exhibit-badge">{MICRO_OPERATIONS_Q44_PRESET.reviewStatus}</span>
+              <span className="lab-exhibit-badge">{sourceStatus ?? MICRO_OPERATIONS_Q44_PRESET.reviewStatus}</span>
               <button type="button" className="lab-exhibit-keycap compact" onClick={() => navigate('/knowledge?subject=computer-organization&node=topic-2009-q44')}>
                 查看知识节点<ArrowRight size={14} aria-hidden="true" />
               </button>
@@ -187,6 +188,7 @@ export function MicroOperationsLabPanel() {
             </div>
           </div>
 
+          <Q44ScoringNote />
           <div className="segmented-control micro-operations-schedule" aria-label="来源支持方案">
             <button type="button" className={schedule === 'parallel-5' ? 'active' : ''} aria-pressed={schedule === 'parallel-5'} onClick={() => setSchedule('parallel-5')}>5 拍并行方案</button>
             <button type="button" className={schedule === 'split-6' ? 'active' : ''} aria-pressed={schedule === 'split-6'} onClick={() => setSchedule('split-6')}>6 拍分步方案</button>

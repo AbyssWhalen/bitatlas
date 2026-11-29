@@ -392,7 +392,7 @@ export function VirtualMemoryLabPage() {
       )}
       navigation={<><LabSectionNav /><OsModuleTabs active="memory" /></>}
       alert={startError && <div className="lab-exhibit-inline-alert" role="alert">{startError}</div>}
-      notice={<LabExhibitNotice icon={<MemoryStick size={16} aria-hidden="true" />} label="本地练习预设 · Q46" badge={Q46_LOCAL_PRACTICE_PRESET.reviewStatus} note="参数来自待人工复核题包，仅用于过程演练。" />}
+      notice={<LabExhibitNotice icon={<MemoryStick size={16} aria-hidden="true" />} label="本地练习预设 · Q46" sourceQuestionId={q46Id} note="按原题参数演练地址转换。" />}
       subheading={<><MemoryStick size={18} aria-hidden="true" /><span>请求分页 · TLB · LRU</span><Play size={14} aria-hidden="true" /></>}
       mobileOrder="canvas-first"
       controls={(

@@ -63,7 +63,7 @@ function stepValue(step: { readonly formula: string; readonly value: number; rea
   return `${step.formula} = ${compactNumber(step.value)} ${step.unit}`;
 }
 
-export function IoOverheadLabPanel() {
+export function IoOverheadLabPanel({ sourceStatus }: { sourceStatus?: string }) {
   const [searchParams, setSearchParams] = useSearchParams();
   const [activeStepIndex, setActiveStepIndex] = useState(0);
   const usesPreset = searchParams.get('preset') === IO_OVERHEAD_Q43_PRESET.id;
@@ -127,7 +127,7 @@ export function IoOverheadLabPanel() {
           <div className="lab-exhibit-card-head">
             <h2 id="io-overhead-heading">中断与 DMA CPU 开销</h2>
             <div className="lab-exhibit-card-actions">
-              <span className="lab-exhibit-badge">{IO_OVERHEAD_Q43_PRESET.reviewStatus}</span>
+              <span className="lab-exhibit-badge">{sourceStatus ?? IO_OVERHEAD_Q43_PRESET.reviewStatus}</span>
               <button
                 type="button"
                 className="lab-exhibit-keycap compact icon-only"

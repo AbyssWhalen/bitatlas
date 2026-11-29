@@ -21,6 +21,7 @@ import {
   type UserResponse,
 } from '@408os/domain';
 import { MockExamConflictError, type MockExamBundle } from '@408os/storage';
+import { Q44ScoringNote } from '../components/Q44ScoringNote';
 import { createSerialWriteQueue } from '../app/serial-write-queue';
 import { useStudy } from '../app/StudyContext';
 import { LazyContentRenderer } from '../components/LazyContentRenderer';
@@ -599,6 +600,7 @@ export function MockExamSessionPage() {
             <span className="question-index rl-question-num">{String(currentQuestion.number).padStart(2, '0')}</span>
             <div className="rl-stem-content">
               <LazyContentRenderer blocks={currentQuestion.stem} />
+              {currentQuestion.id === 'cn408-2009-q44' && <Q44ScoringNote />}
             </div>
           </section>
 
@@ -720,6 +722,7 @@ export function MockExamSessionPage() {
         {pendingSelfScoreQuestion && pendingSnapshot && (
           <section className="rl-tool-section mock-self-score-panel">
             <div className="tool-heading rl-tool-heading"><ClipboardCheck size={16} aria-hidden="true" /><h2>第 {pendingSelfScoreQuestion.number} 题自评</h2></div>
+            {pendingSelfScoreQuestion.id === 'cn408-2009-q44' && <Q44ScoringNote />}
             {pendingResponse?.type === 'comprehensive' && pendingResponse.text ? <blockquote>{pendingResponse.text}</blockquote> : <p className="mock-unanswered-note">本题交卷时未填写作答。</p>}
             {pendingSelfScoreQuestion.answer.type === 'comprehensive' && (
               <div className="mock-rubric-list">

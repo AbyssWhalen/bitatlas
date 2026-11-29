@@ -167,8 +167,8 @@ export function QamNyquistLabPage() {
         <LabExhibitNotice
           icon={<Activity size={16} aria-hidden="true" />}
           label="本地练习预设 · Q34"
-          badge={question?.reviewStatus ?? QAM_NYQUIST_Q34_PRESET.reviewStatus}
-          note="原题参数与正式解析仍待人工复核；页面只重放无噪声条件下的奈氏准则，不代入噪声或香农参数。"
+          sourceQuestionId={question?.id}
+          note="页面只重放无噪声条件下的奈氏准则，不代入噪声或香农参数。"
           action={(
             <button
               className="lab-exhibit-keycap compact"

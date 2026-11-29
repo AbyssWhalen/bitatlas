@@ -11,7 +11,7 @@ async function expectNoPageOverflow(page: Page) {
 test('replays Q34 QAM and Nyquist rate derivation across viewports', async ({ page }) => {
   await page.goto('/lab/network?module=qam-nyquist&preset=cn408-2009-q34');
   await expect(page.getByRole('heading', { name: 'QAM / 奈氏准则实验室' })).toBeVisible();
-  await expect(page.getByText('needs-review')).toBeVisible();
+  await expect(page.getByText('verified', { exact: true })).toBeVisible();
   await expect(page.getByLabel('QAM 最大速率公式')).toContainText('24 kbps');
   await expect(page.getByLabel('计算机网络实验模块').getByRole('link')).toHaveCount(8);
   await expect(page.getByLabel('计算机网络实验模块').getByRole('link', { name: 'QAM / 奈氏' })).toHaveAttribute('aria-current', 'page');

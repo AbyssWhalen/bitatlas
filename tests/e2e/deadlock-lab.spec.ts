@@ -51,7 +51,7 @@ test('replays the Q25 deadlock threshold, safe boundary, URL state, and practice
   await page.goto('/lab/os-memory?module=deadlock&preset=cn408-2009-q25');
   await expect(page).toHaveURL(/\/lab\/os-memory\?module=deadlock&preset=cn408-2009-q25$/u);
   await expect(page.getByRole('heading', { name: '单类资源死锁实验室' })).toBeVisible();
-  await expect(page.getByText('needs-review')).toBeVisible();
+  await expect(page.getByText('verified', { exact: true })).toBeVisible();
   const moduleNavigation = page.getByRole('navigation', { name: '操作系统实验模块' });
   await expect(moduleNavigation.getByRole('link')).toHaveCount(7);
   await expect(moduleNavigation.getByRole('link', { name: '死锁阈值' })).toHaveAttribute('aria-current', 'page');

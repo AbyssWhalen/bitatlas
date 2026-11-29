@@ -7,7 +7,7 @@ const screenshotRoot = path.resolve('output', 'playwright', 'screenshots');
 test('runs the Q41 shortest-path comparison without layout overflow', async ({ page }) => {
   await page.goto('/lab/data-structures?preset=cn408-2009-q41');
   await expect(page.getByRole('heading', { name: '最短路径实验室' })).toBeVisible();
-  await expect(page.getByText('needs-review')).toBeVisible();
+  await expect(page.getByText('verified', { exact: true })).toBeVisible();
 
   const graph = page.locator('.ds-graph');
   await expect(graph).toBeVisible();

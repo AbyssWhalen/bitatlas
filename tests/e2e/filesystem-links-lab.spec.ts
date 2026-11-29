@@ -57,7 +57,7 @@ test('replays Q31 hard and symbolic links, URL state, failure recovery, and prac
   await page.goto('/lab/os-memory?module=filesystem-links&preset=cn408-2009-q31');
   await expect(page).toHaveURL(/\/lab\/os-memory\?module=filesystem-links&preset=cn408-2009-q31$/u);
   await expect(page.getByRole('heading', { name: '软硬链接实验室' })).toBeVisible();
-  await expect(page.getByText('needs-review')).toBeVisible();
+  await expect(page.getByText('verified', { exact: true })).toBeVisible();
 
   const moduleNavigation = page.getByRole('navigation', { name: '操作系统实验模块' });
   await expect(moduleNavigation.getByRole('link')).toHaveCount(7);

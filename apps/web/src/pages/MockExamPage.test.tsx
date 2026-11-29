@@ -5,8 +5,8 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { MockExamPage } from './MockExamPage';
 
 const study = vi.hoisted(() => ({
-  packs: [{ id: 'cn408-2009', year: 2009, reviewStatus: 'needs-review', questionCount: 47 }],
-  questions: Array.from({ length: 47 }, (_, index) => ({ id: `q${index + 1}`, year: 2009, number: index + 1, reviewStatus: 'verified' })),
+  packs: [{ id: 'cn408-2009', year: 2009, contentVersion: '2009.0-draft.4', reviewStatus: 'needs-review', questionCount: 47 }],
+  questions: Array.from({ length: 47 }, (_, index) => ({ id: `q${index + 1}`, year: 2009, contentVersion: '2009.0-draft.3', number: index + 1, reviewStatus: 'needs-review' })),
   mockExams: [],
   createMockExam: vi.fn(),
 }));
@@ -22,7 +22,7 @@ function LocationProbe() {
 describe('MockExamPage', () => {
   afterEach(() => {
     cleanup();
-    study.packs = [{ id: 'cn408-2009', year: 2009, reviewStatus: 'needs-review', questionCount: 47 }];
+    study.packs = [{ id: 'cn408-2009', year: 2009, contentVersion: '2009.0-draft.4', reviewStatus: 'needs-review', questionCount: 47 }];
     study.createMockExam.mockReset();
   });
 
@@ -30,13 +30,13 @@ describe('MockExamPage', () => {
     render(<MemoryRouter><MockExamPage /></MemoryRouter>);
 
     expect(screen.getByRole('heading', { name: '整卷模考' })).toBeVisible();
-    expect(screen.getByRole('alert')).toHaveTextContent('尚未完成 47 题人工复核');
+    expect(screen.getByRole('alert')).toHaveTextContent('当前版本尚未通过整卷审核');
     expect(screen.queryByRole('button', { name: /开始.*模考/ })).not.toBeInTheDocument();
     expect(screen.getByRole('link', { name: '去题库按年份顺序自测 →' })).toHaveAttribute('href', '/questions?year=2009');
   });
 
-  it('starts only an explicitly verified fixed paper and navigates to its persisted exam', async () => {
-    study.packs = [{ id: 'cn408-2009', year: 2009, reviewStatus: 'verified', questionCount: 47 }];
+  it('starts the exact reviewed draft and navigates to its persisted exam', async () => {
+    study.packs = [{ ...study.packs[0]!, contentVersion: '2009.0-draft.3' }];
     study.createMockExam.mockResolvedValueOnce({ exam: { id: 'exam-1' }, session: {} });
     render(<MemoryRouter><MockExamPage /><LocationProbe /></MemoryRouter>);
 
@@ -46,7 +46,7 @@ describe('MockExamPage', () => {
   });
 
   it('keeps a malformed verified pack unavailable instead of delegating the failure to storage', () => {
-    study.packs = [{ id: 'cn408-2009', year: 2009, reviewStatus: 'verified', questionCount: 46 }];
+    study.packs = [{ ...study.packs[0]!, contentVersion: '2009.0-draft.3', questionCount: 46 }];
     render(<MemoryRouter><MockExamPage /></MemoryRouter>);
 
     expect(screen.getByRole('alert')).toHaveTextContent('未满足固定整卷的 47 题契约');

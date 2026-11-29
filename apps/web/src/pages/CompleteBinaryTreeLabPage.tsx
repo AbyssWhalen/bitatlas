@@ -167,8 +167,8 @@ export function CompleteBinaryTreeLabPage() {
         <LabExhibitNotice
           icon={<ShieldAlert size={16} aria-hidden="true" />}
           label="本地练习预设 · Q5"
-          badge={question?.reviewStatus ?? COMPLETE_BINARY_TREE_Q5_PRESET.reviewStatus}
-          note="来源仍待人工复核；本页只推导最大构型，不生成或判定任意完全二叉树。"
+          sourceQuestionId={question?.id}
+          note="本页只推导最大构型，不生成或判定任意完全二叉树。"
           action={(
             <button className="lab-exhibit-keycap compact" type="button" onClick={() => navigate('/knowledge?subject=data-structures&node=topic-2009-q05')}>
               查看知识节点<ArrowRight size={14} aria-hidden="true" />

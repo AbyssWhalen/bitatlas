@@ -111,17 +111,15 @@ async function capture(page: Page, testInfo: TestInfo, name: string): Promise<vo
   await page.screenshot({ path: path.join(screenshotRoot, `${project}-${name}.png`), fullPage: true, animations: 'disabled' });
 }
 
-test('keeps the official paper closed until human review and persists a verified fixture session', async ({ page }, testInfo) => {
+test('starts the reviewed 2009 paper and persists its session', async ({ page }, testInfo) => {
   await page.goto('/mock');
   await expect(page.getByRole('heading', { name: '整卷模考' })).toBeVisible();
-  await expect(page.getByRole('alert')).toContainText('尚未完成 47 题人工复核');
-  await expect(page.getByRole('button', { name: /开始.*模考/ })).toHaveCount(0);
+  const start = page.getByRole('button', { name: '开始 180 分钟模考' });
+  await expect(start).toBeEnabled();
   await expect(page.locator('.mobile-nav a')).toHaveCount(5);
   await capture(page, testInfo, 'mock-landing');
 
-  const examId = `mock-e2e-${testInfo.project.name}`;
-  await seedInProgressExam(page, examId);
-  await page.goto(`/mock/${examId}`);
+  await start.click();
   await expect(page.getByRole('heading', { name: '2009 整卷模考' })).toBeVisible();
   const firstOption = page.getByRole('button', { name: '选择 A' });
   await firstOption.click();
@@ -187,7 +185,7 @@ test('reveals the bound supplement in practice and the erratum after exam submis
 test('syncs a clean tab and protects an unsaved tab from cross-tab overwrite', async ({ page }, testInfo) => {
   const examId = `mock-e2e-sync-${testInfo.project.name}`;
   await page.goto('/mock');
-  await expect(page.getByRole('alert')).toContainText('尚未完成 47 题人工复核');
+  await expect(page.getByRole('button', { name: '开始 180 分钟模考' })).toBeEnabled();
   await seedInProgressExam(page, examId);
 
   const peer = await page.context().newPage();

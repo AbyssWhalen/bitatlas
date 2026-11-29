@@ -183,7 +183,7 @@ export function SwitchForwardingLabPage() {
         <LabExhibitNotice
           icon={<GitFork size={16} aria-hidden="true" />}
           label="本地练习预设 · Q36"
-          badge={question?.reviewStatus ?? SWITCH_FORWARDING_Q36_PRESET.reviewStatus}
+          sourceQuestionId={question?.id}
           note="来源只支持“数据链路层 + 目的物理地址”；转发表和端口是通用教学示例，不是原题拓扑。"
           action={(
             <button className="lab-exhibit-keycap compact" type="button" onClick={() => navigate('/knowledge?subject=computer-networks&node=topic-2009-q36')}>查看知识节点<ArrowRight size={14} aria-hidden="true" /></button>

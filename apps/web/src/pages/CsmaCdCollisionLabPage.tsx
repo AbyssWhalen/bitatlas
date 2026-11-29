@@ -159,8 +159,8 @@ export function CsmaCdCollisionLabPage() {
         <LabExhibitNotice
           icon={<Cable size={16} aria-hidden="true" />}
           label="本地练习预设 · Q37"
-          badge={question?.reviewStatus ?? CSMA_CD_Q37_PRESET.reviewStatus}
-          note="原题参数与正式解析仍待人工复核；页面只重放确定的时间差与距离差。"
+          sourceQuestionId={question?.id}
+          note="页面只重放确定的时间差与距离差。"
           action={(
             <button className="lab-exhibit-keycap compact" type="button" onClick={() => navigate('/knowledge?subject=computer-networks&node=topic-2009-q37')}>查看知识节点<ArrowRight size={14} aria-hidden="true" /></button>
           )}

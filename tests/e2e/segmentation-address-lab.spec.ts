@@ -11,7 +11,7 @@ async function expectNoPageOverflow(page: Page) {
 test('replays Q27 segmented-address field derivation across viewports', async ({ page }) => {
   await page.goto('/lab/os-memory?module=segmentation-address&preset=cn408-2009-q27');
   await expect(page.getByRole('heading', { name: '分段地址字段实验室' })).toBeVisible();
-  await expect(page.getByText('needs-review')).toBeVisible();
+  await expect(page.getByText('verified', { exact: true })).toBeVisible();
   await expect(page.getByLabel('最大段长公式')).toContainText('2^24 B');
   await expect(page.getByRole('img', { name: '32 位地址由 8 位段号和 24 位段内位移组成' })).toBeVisible();
   await expect(page.getByLabel('操作系统实验模块').getByRole('link')).toHaveCount(7);

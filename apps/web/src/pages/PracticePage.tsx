@@ -18,6 +18,7 @@ import {
 import { useCallback, useEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import {
+  effectiveReviewStatus,
   evaluateResponse,
   practiceEvidenceId,
   questionAvailability,
@@ -32,6 +33,7 @@ import { useStudy } from '../app/StudyContext';
 import { questionLabLink } from '../app/lab-links';
 import { LazyContentRenderer } from '../components/LazyContentRenderer';
 import { PracticeConceptBridge } from '../components/PracticeConceptBridge';
+import { Q44ScoringNote } from '../components/Q44ScoringNote';
 import { rememberPracticeLabReturn } from '../components/practiceLabReturn';
 import { PracticeMistakePanel } from '../components/PracticeMistakePanel';
 import { ReadingImageLightbox, type LightboxImage } from '../components/ReadingImageLightbox';
@@ -1084,6 +1086,7 @@ function PracticeSession({ sessionId }: { sessionId: string | undefined }) {
               />
               {showReference && !submitted && question.answer.type === 'comprehensive' && (
                 <>
+                  {question.id === 'cn408-2009-q44' && <Q44ScoringNote />}
                   <label className="score-field rl-score-field">
                     自评分
                     <input
@@ -1289,7 +1292,7 @@ function PracticeSession({ sessionId }: { sessionId: string | undefined }) {
           <div className="tool-heading rl-tool-heading"><FileScan size={16} aria-hidden="true" /><h2>来源</h2></div>
           <details className="rl-version-details">
             <summary>内容版本与审核信息</summary>
-            <p>{question.contentVersion} · {question.reviewStatus}</p>
+            <p>{question.contentVersion} · {pack ? effectiveReviewStatus(pack, question) : question.reviewStatus}</p>
           </details>
           <button
             type="button"

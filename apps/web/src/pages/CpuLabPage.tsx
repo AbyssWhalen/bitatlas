@@ -18,6 +18,7 @@ import {
   type SignedIntegerRepresentation,
 } from '@408os/cpu-core';
 import { Activity, Binary, BookOpenCheck, Braces, CircuitBoard, Code2, Cpu, FlaskConical, Gauge, HardDrive, MemoryStick, Play, Rows3, Workflow } from 'lucide-react';
+import { effectiveReviewStatus, type ReviewStatus } from '@408os/domain';
 import { lazy, Suspense, useMemo, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useStudy } from '../app/StudyContext';
@@ -67,7 +68,7 @@ function isLabTab(value: string | null): value is LabTab {
   return value !== null && labTabs.has(value as LabTab);
 }
 
-function LabPanel({ tab }: { tab: LabTab }) {
+function LabPanel({ tab, sourceStatus }: { tab: LabTab; sourceStatus: ReviewStatus }) {
   if (tab === 'radix') return <RadixPanel />;
   if (tab === 'signed') return <MachinePanel />;
   if (tab === 'float32') return <Float32Panel />;
@@ -76,15 +77,15 @@ function LabPanel({ tab }: { tab: LabTab }) {
   if (tab === 'pipeline') {
     return (
       <Suspense fallback={<div className="lab-exhibit-control-card pipeline-loading" aria-label="载入流水线实验"><div className="loader" /></div>}>
-        <PipelineLabPanel />
+        <PipelineLabPanel sourceStatus={sourceStatus} />
       </Suspense>
     );
   }
   if (tab === 'cache') return <CacheLabPanel />;
-  if (tab === 'memory-expansion') return <MemoryExpansionLabPanel />;
-  if (tab === 'io-overhead') return <IoOverheadLabPanel />;
-  if (tab === 'micro-operations') return <MicroOperationsLabPanel />;
-  return <BusBandwidthLabPanel />;
+  if (tab === 'memory-expansion') return <MemoryExpansionLabPanel sourceStatus={sourceStatus} />;
+  if (tab === 'io-overhead') return <IoOverheadLabPanel sourceStatus={sourceStatus} />;
+  if (tab === 'micro-operations') return <MicroOperationsLabPanel sourceStatus={sourceStatus} />;
+  return <BusBandwidthLabPanel sourceStatus={sourceStatus} />;
 }
 
 const radices: Array<{ value: IntegerRadix; label: string }> = [
@@ -635,7 +636,7 @@ function RiscvPanel() {
 }
 
 export function CpuLabPage() {
-  const { createSession, questions } = useStudy();
+  const { createSession, questions, packs } = useStudy();
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const requestedTab = searchParams.get('module');
@@ -661,6 +662,9 @@ export function CpuLabPage() {
       .filter((question) => question.year === 2009 && numbers.includes(question.number))
       .map((question) => question.id);
   }, [questions, tab]);
+  const sourcePack = packs?.find((pack) => pack.year === 2009);
+  const sourceQuestion = questions.find((question) => question.id === relatedQuestionIds[0]);
+  const sourceStatus = sourcePack && sourceQuestion ? effectiveReviewStatus(sourcePack, sourceQuestion) : sourceQuestion?.reviewStatus ?? 'needs-review';
 
   const selectTab = (nextTab: LabTab) => {
     setSearchParams(
@@ -731,7 +735,7 @@ export function CpuLabPage() {
         </>
       )}
     >
-      <LabPanel tab={tab} />
+      <LabPanel tab={tab} sourceStatus={sourceStatus} />
     </LabExhibit>
   );
 }

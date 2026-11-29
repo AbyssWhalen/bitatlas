@@ -330,8 +330,8 @@ export function BinaryTreeTraversalLabPage() {
         <LabExhibitNotice
           icon={<ListTree size={16} aria-hidden="true" />}
           label="本地练习预设 · Q3"
-          badge={question?.reviewStatus ?? BINARY_TREE_TRAVERSAL_Q3_PRESET.reviewStatus}
-          note="原卷树形与目标序列仍待人工复核；实验只重放递归遍历，不扩展为二叉搜索树或 Morris 遍历。"
+          sourceQuestionId={question?.id}
+          note="实验只重放递归遍历，不扩展为二叉搜索树或 Morris 遍历。"
           action={(
             <button className="lab-exhibit-keycap compact" type="button" onClick={() => navigate('/knowledge?subject=data-structures&node=topic-2009-q03')}>查看知识节点<ArrowRight size={14} aria-hidden="true" /></button>
           )}

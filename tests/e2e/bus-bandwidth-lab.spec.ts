@@ -11,7 +11,7 @@ async function expectNoPageOverflow(page: Page) {
 test('replays Q20 bus bandwidth derivation across viewports', async ({ page }) => {
   await page.goto('/lab?module=bus-bandwidth&preset=cn408-2009-q20');
   await expect(page.getByRole('heading', { name: '总线带宽' })).toBeVisible();
-  await expect(page.getByText('needs-review')).toBeVisible();
+  await expect(page.getByText('verified', { exact: true })).toBeVisible();
   await expect(page.getByLabel('总线带宽 MB/s')).toContainText('20 MB/s');
   await expect(page.getByLabel('总线带宽 Mbit/s')).toContainText('160 Mbit/s');
   await expect(page.getByLabel('题目答案')).toContainText('B');

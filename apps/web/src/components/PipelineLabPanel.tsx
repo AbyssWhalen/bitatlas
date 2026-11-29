@@ -181,7 +181,7 @@ function stageCellText(status: string, stage: PipelineStageId): string {
   return stage;
 }
 
-export function PipelineLabPanel() {
+export function PipelineLabPanel({ sourceStatus = 'needs-review' }: { sourceStatus?: string }) {
   const [searchParams, setSearchParams] = useSearchParams();
   const mode = searchParams.get('mode') === 'timing' ? 'timing' : 'dynamic';
 
@@ -206,7 +206,7 @@ export function PipelineLabPanel() {
         </div>
         <span>{mode === 'dynamic' ? '逐周期数据与控制冒险' : '2009 Q18 · 最小时钟周期'}</span>
       </div>
-      {mode === 'timing' ? <PipelineStageTimingPanel /> : <DynamicPipelineLabPanel />}
+      {mode === 'timing' ? <PipelineStageTimingPanel sourceStatus={sourceStatus} /> : <DynamicPipelineLabPanel />}
     </div>
   );
 }
@@ -467,7 +467,7 @@ function parseStageDelays(text: string): number[] {
   return text.split(/[\s,，]+/u).filter(Boolean).map(Number);
 }
 
-function PipelineStageTimingPanel() {
+function PipelineStageTimingPanel({ sourceStatus }: { sourceStatus: string }) {
   const preset = PIPELINE_TIMING_PRESETS[0];
   const [delayText, setDelayText] = useState(preset.input.stageDelaysNs.join(', '));
   const [overheadText, setOverheadText] = useState(String(preset.input.registerOverheadNs ?? 0));
@@ -523,7 +523,7 @@ function PipelineStageTimingPanel() {
           <div className="lab-exhibit-boundary-bar warn pipeline-q18-band">
             <strong className="pipeline-q18-label"><Clock3 size={15} aria-hidden="true" />2009 第 18 题</strong>
             <span>90 / 80 / 70 / 60 ns</span>
-            <small>内容状态 needs-review</small>
+            <small>内容状态 {sourceStatus}</small>
           </div>
           <div className="pipeline-timing-fields">
             <label className="lab-exhibit-field grow">

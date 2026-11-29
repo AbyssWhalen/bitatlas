@@ -199,8 +199,8 @@ export function ForestBinaryRelationLabPage() {
         <LabExhibitNotice
           icon={<Workflow size={16} aria-hidden="true" />}
           label="本地练习预设 · Q6"
-          badge={question?.reviewStatus ?? FOREST_BINARY_RELATION_Q6_PRESET.reviewStatus}
-          note="题包与来源解析仍待人工复核；实验只证明四条局部路径，不提升审核状态。"
+          sourceQuestionId={question?.id}
+          note="实验只证明四条局部路径。"
           action={(
             <button className="lab-exhibit-keycap compact" type="button" onClick={() => navigate('/knowledge?subject=data-structures&node=topic-2009-q06')}>查看知识节点<ArrowRight size={14} aria-hidden="true" /></button>
           )}

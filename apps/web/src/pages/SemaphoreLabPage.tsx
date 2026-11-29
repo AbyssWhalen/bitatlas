@@ -301,8 +301,8 @@ export function SemaphoreLabPage() {
         <LabExhibitNotice
           icon={<Boxes size={16} aria-hidden="true" />}
           label="本地练习预设 · Q45"
-          badge={Q45_BUFFER_PRESET.reviewStatus}
-          note="参数来自待人工复核题包；FIFO 是本实验的确定性教学调度约定。"
+          sourceQuestionId={questionId}
+          note="FIFO 是本实验的确定性教学调度约定。"
         />
       )}
       subheading={(

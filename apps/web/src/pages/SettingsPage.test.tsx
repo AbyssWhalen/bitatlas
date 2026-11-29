@@ -74,7 +74,7 @@ describe('SettingsPage content and backup imports', () => {
 
     expect(screen.getByRole('heading', { name: '2009 来源核对' })).toBeVisible();
     expect(screen.getByText(/AI 已完成 47 \/ 47 题的来源核对与校订/)).toBeVisible();
-    expect(screen.getByText('当前已通过 0 / 47，题包状态为 needs-review。')).toBeVisible();
+    expect(screen.getByText('题包有效审核状态：verified。本机逐题复核记录已通过 0 / 47。')).toBeVisible();
   });
 
   it.each([
@@ -105,7 +105,7 @@ describe('SettingsPage content and backup imports', () => {
     render(<MemoryRouter><SettingsPage /></MemoryRouter>);
 
     expect(screen.queryByRole('heading', { name: '2009 来源核对' })).not.toBeInTheDocument();
-    expect(screen.getByText('当前已通过 0 / 47，题包状态为 needs-review。')).toBeVisible();
+    expect(screen.getByText(`题包有效审核状态：${field === 'contentVersion' ? 'needs-review' : 'verified'}。本机逐题复核记录已通过 0 / 47。`)).toBeVisible();
   });
 
   it('keeps verified content installation separate from user backup restore', async () => {
@@ -113,7 +113,7 @@ describe('SettingsPage content and backup imports', () => {
     const { container } = render(<MemoryRouter><SettingsPage /></MemoryRouter>);
     const inputs = container.querySelectorAll<HTMLInputElement>('input[type="file"]');
     expect(inputs).toHaveLength(2);
-    expect(screen.getByText('needs-review', { selector: '.warning-text' })).toBeVisible();
+    expect(screen.getByText('verified', { selector: '.success-text' })).toBeVisible();
     expect(screen.getByText('BACKUP V4')).toBeVisible();
 
     const packFile = new File(['{"manifest":{}}'], '2009.pack.json', { type: 'application/json' });

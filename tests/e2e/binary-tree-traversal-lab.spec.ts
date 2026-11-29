@@ -51,7 +51,7 @@ test('replays Q3 traversal, URL history, recovery, and bidirectional deep links'
   await page.goto('/lab/data-structures?module=tree-traversal&preset=cn408-2009-q03&order=RNL');
   await expect(page).toHaveURL(/\/lab\/data-structures\?module=tree-traversal&preset=cn408-2009-q03&order=RNL$/u);
   await expect(page.getByRole('heading', { name: '二叉树遍历实验室' })).toBeVisible();
-  await expect(page.getByText('needs-review')).toBeVisible();
+  await expect(page.getByText('verified', { exact: true })).toBeVisible();
 
   const moduleNavigation = page.getByRole('navigation', { name: '数据结构实验模块' });
   await expect(moduleNavigation.getByRole('link')).toHaveCount(8);

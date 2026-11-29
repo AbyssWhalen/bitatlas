@@ -252,7 +252,7 @@ export function TcpCongestionLabPage() {
         <LabExhibitNotice
           icon={<ShieldAlert size={16} aria-hidden="true" />}
           label="408 经典超时模型"
-          badge={q39?.reviewStatus ?? TCP_Q39_PRESET.reviewStatus}
+          sourceQuestionId={q39?.id}
           note="这是考研题常用的离散教学模型，不代表所有现代 TCP 实现的唯一行为。"
           action={(
             <button className="lab-exhibit-keycap compact" type="button" onClick={() => navigate('/knowledge?subject=computer-networks&node=topic-2009-q39')}>

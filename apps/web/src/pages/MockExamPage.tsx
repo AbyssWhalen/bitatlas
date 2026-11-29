@@ -1,7 +1,7 @@
 import { ArrowRight, ClipboardCheck, Clock3, FileCheck2, ShieldAlert } from 'lucide-react';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import type { MockExam } from '@408os/domain';
+import { effectiveReviewStatus, type MockExam } from '@408os/domain';
 import { activeAccount } from '../app/account';
 import { SERVER_MODE } from '../app/server-mode';
 import { useStudy } from '../app/StudyContext';
@@ -40,10 +40,11 @@ export function MockExamPage() {
   const [startError, setStartError] = useState<string | null>(null);
   const manifest = packs.find((pack) => pack.year === 2009);
   const paperQuestions = questions.filter((question) => question.year === 2009);
-  const verified = manifest?.reviewStatus === 'verified';
+  const packStatus = manifest && effectiveReviewStatus(manifest);
+  const verified = packStatus === 'verified';
   const paperShapeValid = manifest?.questionCount === 47
     && paperQuestions.length === 47
-    && paperQuestions.every((question) => question.reviewStatus === 'verified');
+    && paperQuestions.every((question) => question.contentVersion === manifest.contentVersion && effectiveReviewStatus(manifest, question) === 'verified');
   const ready = verified && paperShapeValid;
   // Content review is an administrator tool; members are not offered a link the server would refuse.
   const canReview = !SERVER_MODE || activeAccount?.account.role === 'admin';
@@ -91,8 +92,8 @@ export function MockExamPage() {
         <section className="review-warning mock-readiness-warning" role="alert">
           <ShieldAlert size={20} aria-hidden="true" />
           <div>
-            <strong>尚未完成 47 题人工复核</strong>
-            <p>当前 2009 题包状态为 {manifest?.reviewStatus ?? '未安装'}，固定整卷入口保持关闭。</p>
+            <strong>当前版本尚未通过整卷审核</strong>
+            <p>当前 2009 题包状态为 {packStatus ?? '未安装'}，固定整卷入口保持关闭。</p>
           </div>
           <div className="mock-readiness-actions">
             <Link className="secondary-command" to={selfTestQuestionsHref}>去题库按年份顺序自测 →</Link>

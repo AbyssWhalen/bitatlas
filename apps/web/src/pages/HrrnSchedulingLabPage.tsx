@@ -282,7 +282,7 @@ export function HrrnSchedulingLabPage() {
         <LabExhibitNotice
           icon={<Clock3 size={16} aria-hidden="true" />}
           label="本地练习预设 · Q24"
-          badge={question?.reviewStatus ?? HRRN_Q24_PRESET.reviewStatus}
+          sourceQuestionId={question?.id}
           note="原题只给出算法概念；下方进程表是通用教学示例，不是 2009 年题干提供的真实调度轨迹。"
           action={(
             <button className="lab-exhibit-keycap compact" type="button" onClick={() => navigate('/knowledge?subject=operating-systems&node=topic-2009-q24')}>

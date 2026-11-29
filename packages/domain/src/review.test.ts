@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { ContentPackManifest, ContentReviewRecord, Question } from './types';
 import {
   canApproveContentReview,
+  effectiveReviewStatus,
   emptyContentReviewChecks,
   isContentReviewCurrent,
   summarizeContentReviews,
@@ -40,6 +41,20 @@ const record: ContentReviewRecord = {
 };
 
 describe('content review domain', () => {
+  it('binds the whole-paper decision to the exact pack id and version, without rewriting raw status', () => {
+    const reviewed = { ...manifest, contentVersion: '2009.0-draft.3' };
+    const entry = { contentVersion: reviewed.contentVersion, reviewStatus: 'needs-review' } as const;
+    expect(effectiveReviewStatus(reviewed)).toBe('verified');
+    expect(effectiveReviewStatus(reviewed, entry)).toBe('verified');
+    expect(effectiveReviewStatus({ ...reviewed, id: 'other' }, entry)).toBe('needs-review');
+    expect(effectiveReviewStatus({ ...reviewed, contentVersion: '2009.0-draft.4' })).toBe('needs-review');
+    expect(effectiveReviewStatus(reviewed, { ...entry, contentVersion: '2009.0-draft.2' })).toBe('needs-review');
+    expect(effectiveReviewStatus({ ...manifest, reviewStatus: 'verified' })).toBe('verified');
+    expect(effectiveReviewStatus({ ...manifest, reviewStatus: 'verified' }, { ...entry, contentVersion: manifest.contentVersion })).toBe('needs-review');
+    expect(reviewed.reviewStatus).toBe(entry.reviewStatus);
+    expect(entry.reviewStatus).toBe('needs-review');
+  });
+
   it('requires every comparison check before approval', () => {
     const checks = emptyContentReviewChecks();
     expect(canApproveContentReview(checks)).toBe(false);

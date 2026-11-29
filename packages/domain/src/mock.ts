@@ -1,3 +1,4 @@
+import { effectiveReviewStatus } from './review';
 import { evaluateResponse } from './study';
 import type {
   ContentPackManifest,
@@ -20,7 +21,7 @@ export const FIXED_MOCK_EXAM_RULES = {
 
 function assertFixedPaperShape(manifest: ContentPackManifest, questions: readonly Question[]): Question[] {
   const rules = FIXED_MOCK_EXAM_RULES;
-  if (manifest.reviewStatus !== 'verified') {
+  if (effectiveReviewStatus(manifest) !== 'verified') {
     throw new Error('Mock exams require a verified content pack.');
   }
   if (manifest.questionCount !== rules.questionCount || questions.length !== rules.questionCount) {
@@ -43,7 +44,7 @@ function assertFixedPaperShape(manifest: ContentPackManifest, questions: readonl
     if (entry.contentVersion !== manifest.contentVersion) {
       throw new Error(`题目 ${entry.id} 的内容版本与题包不一致。`);
     }
-    if (entry.reviewStatus !== 'verified') {
+    if (effectiveReviewStatus(manifest, entry) !== 'verified') {
       throw new Error(`题目 ${entry.id} 尚未 verified。`);
     }
 

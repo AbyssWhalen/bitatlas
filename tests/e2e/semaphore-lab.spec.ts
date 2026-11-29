@@ -57,7 +57,7 @@ test('replays Q45 slots, FIFO blocking, direct handoff, and exact practice round
   await page.goto('/lab/os-memory?module=semaphore&preset=cn408-2009-q45');
   await expect(page).toHaveURL(/\/lab\/os-memory\?module=semaphore&preset=cn408-2009-q45$/u);
   await expect(page.getByRole('heading', { name: '信号量同步实验室' })).toBeVisible();
-  await expect(page.getByText('needs-review')).toBeVisible();
+  await expect(page.getByText('verified', { exact: true })).toBeVisible();
   const moduleNavigation = page.getByRole('navigation', { name: '操作系统实验模块' });
   const tabs = moduleNavigation.getByRole('link');
   await expect(tabs).toHaveCount(7);

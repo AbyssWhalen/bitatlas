@@ -104,7 +104,7 @@ function MemoryChipMatrix({ region }: { readonly region: MemoryRegionExpansion }
   );
 }
 
-export function MemoryExpansionLabPanel() {
+export function MemoryExpansionLabPanel({ sourceStatus }: { sourceStatus?: string }) {
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const [activeStepIndex, setActiveStepIndex] = useState(0);
@@ -166,7 +166,7 @@ export function MemoryExpansionLabPanel() {
           <div className="lab-exhibit-card-head">
             <h2 id="memory-expansion-heading">存储器芯片扩展</h2>
             <div className="lab-exhibit-card-actions">
-              <span className="lab-exhibit-badge">{MEMORY_EXPANSION_Q15_PRESET.reviewStatus}</span>
+              <span className="lab-exhibit-badge">{sourceStatus ?? MEMORY_EXPANSION_Q15_PRESET.reviewStatus}</span>
               <button type="button" className="lab-exhibit-keycap compact" onClick={() => navigate('/knowledge?subject=computer-organization&node=topic-2009-q15')}>
                 查看知识节点<ArrowRight size={14} aria-hidden="true" />
               </button>
