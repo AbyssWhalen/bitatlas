@@ -1,3 +1,5 @@
+import { useSyncExternalStore } from 'react';
+
 export const SKINS = [
   { id: 'classic', label: '经典', colors: { day: '#ECECE7', night: '#161615' } },
   { id: 'almanac', label: '朱墨算经', colors: { day: '#F5EDE0', night: '#120E0C' } },
@@ -36,4 +38,8 @@ export function subscribeSkin(onChange: () => void) {
   const observer = new MutationObserver(onChange);
   observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-skin'] });
   return () => observer.disconnect();
+}
+
+export function useSkin(): Skin {
+  return useSyncExternalStore(subscribeSkin, currentSkin);
 }

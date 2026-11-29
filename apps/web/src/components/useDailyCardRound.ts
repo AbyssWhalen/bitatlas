@@ -11,6 +11,7 @@ export interface DailyCardRoundState {
   remainingCards: DailyPlanItem[];
   cardItems: FlashcardDefinition[];
   startCards: () => Promise<void>;
+  startCard: (targetCardId?: string) => Promise<void>;
 }
 
 export function useDailyCardRound(cardsInput?: FlashcardDefinition[]): DailyCardRoundState {
@@ -52,24 +53,40 @@ export function useDailyCardRound(cardsInput?: FlashcardDefinition[]): DailyCard
     [completedCards, plan],
   );
 
-  const cardItems = useMemo(
+  const availableRemainingCards = useMemo(
     () =>
-      remainingCards
-        .flatMap((item) => {
-          const card = cardById.get(item.targetId);
-          return card?.version === item.contentVersion ? [card] : [];
-        })
-        .slice(0, 10),
+      remainingCards.flatMap((item) => {
+        const card = cardById.get(item.targetId);
+        return card?.version === item.contentVersion ? [card] : [];
+      }),
     [cardById, remainingCards],
   );
 
-  const startCards = useCallback(async () => {
+  const cardItems = useMemo(
+    () => availableRemainingCards.slice(0, 10),
+    [availableRemainingCards],
+  );
+
+  const startCard = useCallback(async (targetCardId?: string) => {
     if (!plan) return;
     const safeRounds = rounds ?? [];
     const open = safeRounds.find((round) => round.dailyPlanId === plan.id && !round.completedAt);
-    const round = open ?? await storage.reviewRepository.createSession(cardItems, new Date().toISOString(), plan.id);
+    if (open) {
+      navigate(`/review/cards/${open.id}`);
+      return;
+    }
+    const prioritized = targetCardId
+      ? [
+          ...availableRemainingCards.filter((card) => card.id === targetCardId),
+          ...availableRemainingCards.filter((card) => card.id !== targetCardId),
+        ].slice(0, 10)
+      : cardItems;
+    if (!prioritized.length) return;
+    const round = await storage.reviewRepository.createSession(prioritized, new Date().toISOString(), plan.id);
     navigate(`/review/cards/${round.id}`);
-  }, [cardItems, navigate, plan, rounds]);
+  }, [availableRemainingCards, cardItems, navigate, plan, rounds]);
+
+  const startCards = useCallback(() => startCard(), [startCard]);
 
   return {
     cardById,
@@ -77,5 +94,6 @@ export function useDailyCardRound(cardsInput?: FlashcardDefinition[]): DailyCard
     remainingCards,
     cardItems,
     startCards,
+    startCard,
   };
 }

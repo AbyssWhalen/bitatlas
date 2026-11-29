@@ -1,15 +1,27 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
-import { act, cleanup, render, screen, within } from '@testing-library/react';
-import { MemoryRouter } from 'react-router-dom';
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { aggregateStats, buildPersistentDailyPlan, overlayManualMastery, projectCurrentQuestionProgress, type Attempt, type ContentPack, type LearningPack, type ReviewSession, type StudySession } from '@408os/domain';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import type { ConceptStateRow, SubjectStateCounts } from '../app/concept-register';
 import { useStudy } from '../app/StudyContext';
+import { resetSeenDoneTickets } from '../components/today-interactions';
 import { DashboardPage } from './DashboardPage';
+
+const registerMock = vi.hoisted(() => ({
+  concepts: [] as ConceptStateRow[],
+  subjects: [] as SubjectStateCounts[],
+  todayPlan: { items: [] as unknown[], conceptIds: [] as string[] },
+  objectiveByConcept: new Map(),
+  weeklyStudyDays: 0,
+  loading: false,
+  error: '',
+}));
 
 vi.mock('../app/StudyContext', () => ({ useStudy: vi.fn() }));
 vi.mock('../app/useConceptRegister', () => ({
-  useConceptRegister: () => ({ concepts: [], subjects: [], todayPlan: { items: [], conceptIds: [] }, objectiveByConcept: new Map(), weeklyStudyDays: 0, loading: false, error: '' }),
+  useConceptRegister: () => registerMock,
 }));
 const assigned = new Map<string, ReturnType<typeof buildPersistentDailyPlan>>();
 let reviewRounds: ReviewSession[] = [];
@@ -51,11 +63,19 @@ beforeEach(() => {
   reviewRounds = [];
   studyPractices = [];
   sessionContexts = [];
+  registerMock.concepts = [];
+  registerMock.subjects = [];
+  registerMock.todayPlan = { items: [], conceptIds: [] };
+  registerMock.weeklyStudyDays = 0;
+  delete document.documentElement.dataset.skin;
+  resetSeenDoneTickets();
   study();
 });
 
 afterEach(() => {
   cleanup();
+  delete document.documentElement.dataset.skin;
+  resetSeenDoneTickets();
   vi.restoreAllMocks();
   vi.useRealTimers();
 });
@@ -196,5 +216,198 @@ describe('dashboard calendar and year scope', () => {
     expect(vi.getTimerCount()).toBeGreaterThan(0);
     unmount();
     expect(vi.getTimerCount()).toBe(0);
+  });
+});
+
+function LocationEcho() {
+  const location = useLocation();
+  return <p data-testid="route-location">{`${location.pathname}${location.search}`}</p>;
+}
+
+describe('dashboard block 2 interactions and almanac layout', () => {
+  it('opens a specific question ticket directly and repositions the session cursor when clicking a later ticket', async () => {
+    const createSession = vi.fn().mockResolvedValue('sess-daily');
+    const createdSession: StudySession = {
+      id: 'sess-daily',
+      mode: 'review',
+      questionIds: [question2009.id, question2025.id],
+      questionContentVersions: {
+        [question2009.id]: question2009.contentVersion,
+        [question2025.id]: question2025.contentVersion,
+      },
+      currentIndex: 0,
+      responses: {},
+      submittedQuestionIds: [],
+      startedAt: '2026-10-04T10:00:00+08:00',
+      updatedAt: '2026-10-04T10:00:00+08:00',
+    };
+    const getSession = vi.fn().mockResolvedValue(createdSession);
+    const moveSession = vi.fn().mockResolvedValue({ ...createdSession, currentIndex: 1 });
+    study({ createSession, getSession, moveSession });
+
+    render(
+      <MemoryRouter initialEntries={['/']}>
+        <Routes>
+          <Route path="/" element={<DashboardPage />} />
+          <Route path="/practice/:sessionId" element={<LocationEcho />} />
+        </Routes>
+      </MemoryRouter>,
+    );
+
+    const tasks = within(screen.getByRole('region', { name: '今日任务' }));
+    const secondTicket = tasks.getByRole('button', { name: /2025 · 第 1 题/ });
+    await act(async () => {
+      fireEvent.click(secondTicket);
+    });
+
+    expect(screen.getByTestId('route-location')).toHaveTextContent('/practice/sess-daily');
+    expect(createSession).toHaveBeenCalledWith([question2009.id, question2025.id], 'review', false, { dailyPlanId: '2026-10-04' });
+    expect(moveSession).toHaveBeenCalledWith(createdSession, 1);
+  });
+
+  it('advances to the first pending item on Space unless focus is on an interactive control', async () => {
+    vi.useRealTimers();
+    const createSession = vi.fn().mockResolvedValue('sess-space');
+    study({ createSession });
+
+    render(
+      <MemoryRouter initialEntries={['/']}>
+        <Routes>
+          <Route path="/" element={<DashboardPage />} />
+          <Route path="/practice/:sessionId" element={<LocationEcho />} />
+        </Routes>
+      </MemoryRouter>,
+    );
+
+    // Space focused on a button must NOT trigger the global shortcut.
+    const startBtn = screen.getByRole('button', { name: '开始剩余 2 题' });
+    startBtn.focus();
+    fireEvent.keyDown(startBtn, { key: ' ', code: 'Space' });
+    expect(createSession).not.toHaveBeenCalled();
+
+    // Bare Space on document body opens the first pending ticket.
+    startBtn.blur();
+    fireEvent.keyDown(document.body, { key: ' ', code: 'Space' });
+    await waitFor(() => expect(screen.getByTestId('route-location')).toHaveTextContent('/practice/sess-space'));
+    expect(createSession).toHaveBeenCalledTimes(1);
+  });
+
+  it('plays the newly-completed ticket state once when returning after finishing an item', () => {
+    study({ questions: [question2009] });
+    const { unmount } = renderDashboard();
+    expect(document.querySelectorAll('.task-ticket.is-just-done')).toHaveLength(0);
+    unmount();
+
+    const attempt: Attempt = {
+      id: 'just-done-attempt',
+      questionId: question2009.id,
+      questionContentVersion: question2009.contentVersion,
+      sessionId: 'sess-1',
+      mode: 'review',
+      response: { type: 'choice', optionId: 'B' },
+      correct: true,
+      score: 1,
+      startedAt: '2026-10-04T10:00:00+08:00',
+      submittedAt: '2026-10-04T10:01:00+08:00',
+      durationMs: 1_000,
+    };
+    study({ questions: [question2009], attempts: [attempt] });
+    const returned = renderDashboard();
+    expect(document.querySelectorAll('.task-ticket.is-just-done')).toHaveLength(1);
+
+    act(() => { vi.advanceTimersByTime(1_000); });
+    expect(document.querySelectorAll('.task-ticket.is-just-done')).toHaveLength(0);
+    returned.unmount();
+    expect(vi.getTimerCount()).toBe(0);
+  });
+
+  it('expands and collapses a day log inline inside the 7-day weekly study strip', () => {
+    const attempt: Attempt = {
+      id: 'weekly-attempt',
+      questionId: question2009.id,
+      questionContentVersion: question2009.contentVersion,
+      sessionId: 'sess-w',
+      mode: 'review',
+      response: { type: 'choice', optionId: 'A' },
+      correct: false,
+      score: 0,
+      startedAt: '2026-10-04T10:00:00+08:00',
+      submittedAt: '2026-10-04T10:01:00+08:00',
+      durationMs: 1_000,
+    };
+    study({ questions: [question2009], attempts: [attempt] });
+    renderDashboard();
+
+    const strip = screen.getByRole('region', { name: '本周习印' });
+    expect(strip).toHaveTextContent('已学 1 / 7 天');
+    const sundayBtn = within(strip).getByRole('button', { name: /周日 10-04/ });
+    expect(sundayBtn).toHaveAttribute('aria-expanded', 'false');
+
+    fireEvent.click(sundayBtn);
+    expect(sundayBtn).toHaveAttribute('aria-expanded', 'true');
+    expect(strip).toHaveTextContent('做了题目');
+    expect(strip).toHaveTextContent('重练当日错题（1）');
+    expect(within(strip).getByRole('link', { name: '前往错题本 →' })).toHaveAttribute('href', '/wrong');
+
+    fireEvent.click(within(strip).getByRole('button', { name: '收起' }));
+    expect(sundayBtn).toHaveAttribute('aria-expanded', 'false');
+    expect(strip).not.toHaveTextContent('重练当日错题（1）');
+  });
+
+  it('renders almanac broadsheet masthead, remaining numeral, and book spines only under the almanac skin', () => {
+    registerMock.concepts = [
+      {
+        conceptId: 'ds.foundations.queue',
+        name: '队列与循环队列',
+        subject: 'data-structures',
+        state: 'practicing',
+        questionCount: 7,
+        attemptedQuestions: 2,
+        cardCount: 2,
+        dueCards: 1,
+        labIds: [],
+        lastActivityAt: '2026-10-04T10:00:00+08:00',
+      },
+      {
+        conceptId: 'os.files.disk',
+        name: '磁盘调度与访问时间',
+        subject: 'operating-systems',
+        state: 'stable',
+        questionCount: 9,
+        attemptedQuestions: 6,
+        cardCount: 1,
+        dueCards: 0,
+        labIds: [],
+        lastActivityAt: '2026-10-04T10:00:00+08:00',
+      },
+    ];
+    registerMock.subjects = [
+      { subject: 'data-structures', unstarted: 0, practicing: 1, consolidating: 0, stable: 0 },
+      { subject: 'computer-organization', unstarted: 0, practicing: 0, consolidating: 0, stable: 0 },
+      { subject: 'operating-systems', unstarted: 0, practicing: 0, consolidating: 0, stable: 1 },
+      { subject: 'computer-networks', unstarted: 0, practicing: 0, consolidating: 0, stable: 0 },
+    ];
+    registerMock.todayPlan = { items: [], conceptIds: ['ds.foundations.queue'] };
+
+    // Classic skin renders the classic layout without almanac signature broadsheet.
+    const { unmount } = renderDashboard();
+    expect(screen.getByRole('heading', { name: '今日学习' })).toBeVisible();
+    expect(document.querySelector('.almanac-broadsheet')).not.toBeInTheDocument();
+    unmount();
+
+    // Almanac skin renders vertical masthead, giant remaining numeral, and book spines.
+    document.documentElement.dataset.skin = 'almanac';
+    renderDashboard();
+    expect(screen.getByRole('heading', { name: '今日习业' })).toBeVisible();
+    expect(document.querySelector('.almanac-broadsheet')).toBeInTheDocument();
+    expect(screen.getByLabelText('今日剩余 2 项')).toHaveTextContent('02');
+    const shelf = screen.getByRole('complementary', { name: /四科藏书脊/ });
+    expect(shelf).toHaveTextContent('队列与循环队列');
+    const osBead = within(shelf).getByRole('button', { name: /磁盘调度与访问时间/ });
+    fireEvent.click(osBead);
+    expect(within(shelf).getByRole('link', { name: '披阅概念详情 →' })).toHaveAttribute(
+      'href',
+      '/knowledge?subject=operating-systems&node=os.files.disk',
+    );
   });
 });
