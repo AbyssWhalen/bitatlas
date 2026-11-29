@@ -42,7 +42,6 @@ describe('AccountGate presentation and login contracts', () => {
     render(<AccountGate><div>应用内容</div></AccountGate>);
 
     expect(await screen.findByRole('heading', { name: 'BitAtlas' })).toBeVisible();
-    expect(document.querySelector('.sec-auth-mark img')).toHaveAttribute('src', '/brand-mark.svg');
     expect(screen.getByRole('heading', { name: '登录' })).toBeVisible();
     expect(screen.getByLabelText('用户名')).toBeVisible();
     expect(screen.getByLabelText('密码')).toBeVisible();

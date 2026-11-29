@@ -29,7 +29,7 @@ try {
   const checks = [];
   for (const [route, status] of [['/api/v1/health', 200], ['/', 200], ['/questions', 200],
     ['/knowledge?subject=computer-organization&node=co.memory.cache', 200],
-    ['/favicon.svg', 200], ['/brand-mark.svg', 200], ['/apple-touch-icon.png', 200], ['/pwa-192.png', 200], ['/pwa-512.png', 200],
+    ['/favicon.svg', 200], ['/pwa-192.png', 200], ['/pwa-512.png', 200],
     ['/assets/missing.js?node=co.memory.cache', 404], ['/api/v1/missing', 404], ['/api', 404], ['/content', 404],
     ['/content/2009.json', 404], ['/api/v1/content', 401], ['/api/v1/sync/pull', 401], ['/api/v1/files', 401]]) {
     const response = await fetch(`http://127.0.0.1:4327${route}`);

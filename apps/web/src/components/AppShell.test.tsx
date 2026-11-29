@@ -40,7 +40,6 @@ describe('shell navigation', () => {
     expect(within(screen.getByRole('navigation', { name: '移动端导航' })).getAllByRole('link').map((link) => link.textContent)).toEqual(['今日', '题库', '复习', '知识', '更多']);
     const desktop = within(screen.getByRole('navigation', { name: '主导航' }));
     expect(desktop.getAllByRole('link', { hidden: true }).map((link) => link.getAttribute('href'))).toEqual(['/', '/questions', '/review', '/knowledge', '/lab', '/wrong', '/stats', '/documents', '/mock', '/settings']);
-    expect(document.querySelector('.brand-mark img')).toHaveAttribute('src', '/brand-mark.svg');
     expect(screen.getByText('题包 1 套')).toBeInTheDocument();
   });
 

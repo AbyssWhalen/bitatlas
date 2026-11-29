@@ -280,11 +280,11 @@
 
 :root[data-skin="almanac"] .topbar .brand-mark,
 :root[data-skin="almanac"] .sec-auth-mark {
-  border: 0;
-  border-radius: 0;
-  padding: 0;
-  background: transparent;
-  transform: none;
+  border-radius: 2px;
+  border: 1.5px solid var(--signal);
+  padding: 1px;
+  background: var(--almanac-cinnabar-wash);
+  transform: rotate(-2deg);
 }
 
 :root[data-skin="almanac"] .topnav {

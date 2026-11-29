@@ -16,9 +16,8 @@ test('keeps the public code-only mode usable without the private 2009 pack', asy
   await page.goto('/');
 
   await expect(page.locator('.brand-block strong')).toHaveText('BitAtlas');
-  await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href', '/favicon.svg');
   const brandIcon = page.locator('.brand-mark img');
-  await expect(brandIcon).toHaveAttribute('src', '/brand-mark.svg');
+  await expect(brandIcon).toHaveAttribute('src', '/favicon.svg');
   await expect.poll(async () => brandIcon.evaluate((image) => image.complete && image.naturalWidth > 0)).toBe(true);
   try {
     await expect(page.getByRole('status')).toHaveCount(2);

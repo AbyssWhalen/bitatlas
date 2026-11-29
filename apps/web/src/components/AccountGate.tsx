@@ -69,7 +69,7 @@ function ServerAccountGate({ children }: { children: ReactNode }) {
       <div className="sec-auth-box">
         <header className="sec-auth-brand">
           <div className="sec-auth-mark" aria-hidden="true">
-            <img src="/brand-mark.svg" alt="" />
+            <img src="/favicon.svg" alt="" />
           </div>
           <div>
             <h1>BitAtlas</h1>
