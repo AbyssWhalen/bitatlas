@@ -137,7 +137,7 @@ export function AppShell() {
     <div className="app-shell shell-v2">
       <header className="topbar">
         <NavLink to="/" end className="brand-block" aria-label={`${PRODUCT_NAME} 首页`}>
-          <span className="brand-mark" aria-hidden="true"><img src="/favicon.svg" alt="" /></span>
+          <span className="brand-mark" aria-hidden="true"><img src="/brand-mark.svg" alt="" /></span>
           <strong>{PRODUCT_NAME}</strong>
         </NavLink>
         <nav className="topnav" aria-label="主导航">

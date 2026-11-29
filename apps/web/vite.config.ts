@@ -48,7 +48,12 @@ export default defineConfig(({ mode }) => ({
     react(),
     viteStaticCopy({
       targets: [
-        ...(mode === 'server' ? [{ src: 'public/favicon.svg', dest: '.', rename: { stripBase: true as const } }, { src: 'public/pwa-*.png', dest: '.', rename: { stripBase: true as const } }] : []),
+        ...(mode === 'server' ? [
+          { src: 'public/favicon.svg', dest: '.', rename: { stripBase: true as const } },
+          { src: 'public/brand-mark.svg', dest: '.', rename: { stripBase: true as const } },
+          { src: 'public/apple-touch-icon.png', dest: '.', rename: { stripBase: true as const } },
+          { src: 'public/pwa-*.png', dest: '.', rename: { stripBase: true as const } },
+        ] : []),
         { src: `${pdfJsRoot}/cmaps/*`, dest: 'pdfjs/cmaps', rename: { stripBase: true } },
         { src: `${pdfJsRoot}/standard_fonts/*`, dest: 'pdfjs/standard_fonts', rename: { stripBase: true } },
         { src: `${pdfJsRoot}/wasm/*`, dest: 'pdfjs/wasm', rename: { stripBase: true } },
@@ -59,7 +64,7 @@ export default defineConfig(({ mode }) => ({
       // Registration and the waiting notice live in the app. Never replace a
       // worker while an open tab can still reference its precached chunks.
       injectRegister: false,
-      includeAssets: ['favicon.svg'],
+      includeAssets: ['favicon.svg', 'brand-mark.svg', 'apple-touch-icon.png'],
       manifest: {
         name: PRODUCT_NAME,
         short_name: PRODUCT_SHORT_NAME,

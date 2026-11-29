@@ -24,15 +24,23 @@ describe('public release brand', () => {
     const html = readFileSync(path.join(webRoot, 'index.html'), 'utf8');
     const viteConfig = readFileSync(path.join(webRoot, 'vite.config.ts'), 'utf8');
     const favicon = readFileSync(path.join(webRoot, 'public', 'favicon.svg'), 'utf8');
+    const brandMark = readFileSync(path.join(webRoot, 'public', 'brand-mark.svg'), 'utf8');
 
     expect(html).toContain(`<title>${PRODUCT_NAME}</title>`);
     expect(html).toContain(`content="${PRODUCT_DESCRIPTION}"`);
+    expect(html).toContain('<link rel="icon" href="/favicon.svg" />');
+    expect(html).toContain('<link rel="apple-touch-icon" href="/apple-touch-icon.png" />');
     expect(html).not.toContain('<title>408OS</title>');
     expect(html).not.toContain('研径 408');
     expect(viteConfig).toContain('name: PRODUCT_NAME');
     expect(viteConfig).toContain('short_name: PRODUCT_SHORT_NAME');
+    expect(viteConfig).toContain("'brand-mark.svg'");
+    expect(viteConfig).toContain("'apple-touch-icon.png'");
     expect(favicon).toContain('aria-label="BitAtlas logo"');
-    expect(favicon).toContain('data-mark="atlas-route"');
+    expect(favicon).toContain('data-mark="turing-armillary"');
     expect(favicon).not.toContain('<text');
+    expect(brandMark).toContain('aria-label="BitAtlas brand mark"');
+    expect(brandMark).toContain('data-mark="turing-armillary"');
+    expect(brandMark).not.toContain('<text');
   });
 });
