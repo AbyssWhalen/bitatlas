@@ -7,6 +7,14 @@
 - 其他待办：复核队列 docs/review-queue.md 由维护者安排其他 AI 复核；独立 AI 复核视同人工复核，例如 2009 题目复核通过后可开放正式模考。另有 55 个概念缺短讲解。
 - 原则：按 AGENTS.md 顶部“项目定位与投入原则”执行，验证与改动相称。
 - 协作工具（2026-11-26）：维护者改用 T3 Code，AionUi 的团队、任务板和成员编号不再使用，接续以本文件、notes.md 和 AGENTS.md 为准。在主目录工作，不要给本项目开 worktree：worktree 里没有被忽略的 `local-data/`（发布用的运维配置）、`node_modules` 和 `output/`，发布会失败。T3 的一键提交会自动生成说明，本项目提交不得带 AI 署名，推送前先扫描。
+- T3 接续（2026-11-29，维护者确定）：
+  - **组长**：本线程的 Claude。成员按需用 `delegate_task` 起子线程，**起之前先问维护者用哪个模型**（各线路时好时坏，只有维护者知道当前哪条能用）。
+  - **起子线程的规矩**：`isolation` 一律 `shared`；并行子任务的文件范围不能重叠；提交只由组长做。成员直接用模型名称呼，不再用咖啡名。
+  - **分工与线路**：
+    - 主要代码任务：GPT，`magpie-codex` 的 `chatflowsai/gpt-6.2-astra` 或 `gpt-6-astra`，思考 xhigh 或 max。
+    - 前端与 UI：组长和 Gemini。Gemini 优先用维护者 Google 账号登录的 `antigravity` / `gemini-4-neon`，思考 xhigh；额度用完再换 `antigravity-magpie` 的 dudu 或 anyrouter。
+    - 体力活（清单、机械修改）：DeepSeek，`pi` / `deepseek-v4.1-flash-1017`，思考 max。不派技术性高的任务，产出要抽查。GLM 已停用。
+  - 旧组长会话已由 T3 导入并归档，原始 jsonl 已删除。
 - 整理（2026-11-26）：`output/` 的测试与构建中间产物已清理，旧检查点移到 `docs/history/`。记录和留给维护者的后续清理项见 [docs/history/cleanup-2026-11-26.md](docs/history/cleanup-2026-11-26.md)。
 
 ## 2026-11-25 23:50 北京时间 · 补充解析与勘误已上线
