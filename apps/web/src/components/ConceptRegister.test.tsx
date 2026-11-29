@@ -2,6 +2,7 @@ import { cleanup, fireEvent, render, screen, within } from '@testing-library/rea
 import type { Subject } from '@408os/domain';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { ConceptState, ConceptStateRow } from '../app/concept-register';
+import { resetConceptLighting } from './concept-lighting';
 import { ConceptRegister } from './ConceptRegister';
 
 function row(conceptId: string, subject: Subject, state: ConceptState, extra: Partial<ConceptStateRow> = {}): ConceptStateRow {
@@ -21,7 +22,10 @@ function renderRegister(props: Partial<Parameters<typeof ConceptRegister>[0]> = 
   return onSelect;
 }
 
-afterEach(() => cleanup());
+afterEach(() => {
+  cleanup();
+  resetConceptLighting();
+});
 
 describe('ConceptRegister', () => {
   it('renders nothing without concept data instead of an empty grid', () => {
@@ -114,5 +118,31 @@ describe('ConceptRegister', () => {
 
     fireEvent.click(within(filterGroup).getByRole('button', { name: /^待巩固/u }));
     expect(screen.getByText('当前没有处于“待巩固”状态的概念。')).toBeInTheDocument();
+  });
+
+  it('pulses the promoted cell and shows a clickable promotion hint without percentages when a concept upgrades', () => {
+    const onSelect = vi.fn();
+    const { rerender } = render(
+      <ConceptRegister concepts={concepts} todayConceptIds={['ds.b']} selectedId={null} onSelect={onSelect} />,
+    );
+    expect(document.querySelectorAll('.bit.is-concept-lit')).toHaveLength(0);
+
+    const upgraded = concepts.map((item) => (
+      item.conceptId === 'ds.a' ? { ...item, state: 'practicing' as const, attemptedQuestions: 1 } : item
+    ));
+    rerender(
+      <ConceptRegister concepts={upgraded} todayConceptIds={['ds.b']} selectedId={null} onSelect={onSelect} />,
+    );
+
+    const promotedCell = document.querySelector<HTMLButtonElement>('[data-concept="ds.a"]');
+    expect(promotedCell).toHaveClass('is-practicing', 'is-concept-lit', 'is-concept-promoted');
+    const promotionNotice = screen.getByLabelText('概念升阶提示');
+    expect(promotionNotice).toHaveTextContent('升阶');
+    expect(promotionNotice).toHaveTextContent('概念 ds.a');
+    expect(promotionNotice).toHaveTextContent('未开始 → 练习中');
+    expect(screen.getByRole('region', { name: '概念寄存器' })).not.toHaveTextContent('%');
+
+    fireEvent.click(within(promotionNotice).getByRole('button', { name: /概念 ds\.a/ }));
+    expect(onSelect).toHaveBeenCalledWith(upgraded[0]);
   });
 });

@@ -1,5 +1,6 @@
 import { MISTAKE_REASONS, type MistakeReason } from '@408os/domain';
 import { Check } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
 
 const SHORT_MISTAKE_LABELS: Record<MistakeReason, string> = {
   concept: '概念',
@@ -37,6 +38,12 @@ export function PracticeMistakePanel({
   onReopen,
 }: PracticeMistakePanelProps) {
   const hasNote = Boolean(noteValue.trim());
+  const [stampedReason, setStampedReason] = useState<MistakeReason | null>(null);
+  const stampTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => () => {
+    if (stampTimerRef.current !== null) clearTimeout(stampTimerRef.current);
+  }, []);
 
   if (skipped && !value && !hasNote) {
     return (
@@ -75,17 +82,35 @@ export function PracticeMistakePanel({
       <div className="rl-mistake-options" role="group" aria-label="错因分类">
         {MISTAKE_REASONS.map((reason) => {
           const active = value === reason;
+          const justStamped = active && stampedReason === reason;
           return (
             <button
               key={reason}
               type="button"
-              className={active ? 'rl-mistake-chip is-active' : 'rl-mistake-chip'}
+              className={[
+                'rl-mistake-chip',
+                active ? 'is-active' : '',
+                justStamped ? 'is-just-stamped' : '',
+              ].filter(Boolean).join(' ')}
+              aria-label={SHORT_MISTAKE_LABELS[reason]}
               aria-pressed={active}
               disabled={disabled || busy}
-              onClick={() => onSelect(active ? null : reason)}
+              onClick={() => {
+                if (!active) {
+                  setStampedReason(reason);
+                  if (stampTimerRef.current !== null) clearTimeout(stampTimerRef.current);
+                  stampTimerRef.current = setTimeout(() => {
+                    stampTimerRef.current = null;
+                    setStampedReason(null);
+                  }, 460);
+                } else {
+                  setStampedReason(null);
+                }
+                onSelect(active ? null : reason);
+              }}
             >
-              {active && <Check size={14} aria-hidden="true" />}
-              <span>{SHORT_MISTAKE_LABELS[reason]}</span>
+              {active && <Check size={14} className="rl-mistake-chip-check" aria-hidden="true" />}
+              <span className="rl-mistake-chip-label">{SHORT_MISTAKE_LABELS[reason]}</span>
             </button>
           );
         })}

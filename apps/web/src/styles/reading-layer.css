@@ -814,11 +814,21 @@
   box-shadow: none;
 }
 
+.answer-panel.rl-answer-panel.is-correction,
+.answer-panel.rl-answer-panel.is-wrong {
+  border-left: 3px solid var(--signal-text);
+  background: color-mix(in srgb, var(--signal-text) 3.5%, var(--bone));
+}
+
+.answer-panel.rl-answer-panel.is-correct {
+  border-left: 3px solid var(--ok-text);
+}
+
 .answer-status.rl-answer-status {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 8px 12px;
   margin-bottom: 16px;
   padding-bottom: 14px;
   border-bottom: 1px solid var(--line);
@@ -831,6 +841,85 @@
   gap: 6px;
   font-size: 17px;
   font-weight: 700;
+}
+
+.rl-correction-kicker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 24px;
+  padding: 0 8px;
+  border: 1px solid var(--signal);
+  border-radius: 4px;
+  background: var(--signal);
+  color: var(--rl-signal-fg);
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  line-height: 1;
+}
+
+.rl-choice-compare {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  margin-left: auto;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.rl-compare-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.rl-compare-key {
+  display: inline-grid;
+  place-items: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 6px;
+  border-radius: 4px;
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.rl-compare-item.is-picked {
+  color: var(--signal-text);
+}
+
+.rl-compare-item.is-picked .rl-compare-key {
+  border: 1px solid var(--signal-text);
+  background: color-mix(in srgb, var(--signal-text) 12%, var(--paper));
+  color: var(--signal-text);
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+}
+
+.rl-compare-item.is-answer {
+  color: var(--ok-text);
+}
+
+.rl-compare-item.is-answer .rl-compare-key {
+  border: 1px solid var(--ok-text);
+  background: color-mix(in srgb, var(--ok-text) 14%, var(--paper));
+  color: var(--ok-text);
+}
+
+.rl-compare-sep {
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.rl-compare-max {
+  color: var(--muted);
+  font-weight: 500;
 }
 
 .rl-status-ok,
@@ -912,6 +1001,10 @@
   background: var(--paper);
 }
 
+.rl-concept-bridge.is-promoted {
+  border-left-color: var(--ok-text);
+}
+
 .rl-concept-tabs {
   display: flex;
   flex-wrap: wrap;
@@ -922,6 +1015,9 @@
 }
 
 .rl-concept-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   min-height: 30px;
   padding: 4px 10px;
   border: 1px solid var(--line);
@@ -933,10 +1029,23 @@
   cursor: pointer;
 }
 
+.rl-concept-tab-lit {
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: var(--lit);
+  border: 1px solid var(--ink-strong);
+  flex: 0 0 7px;
+}
+
 .rl-concept-tab.is-active {
   border-color: var(--ink-strong);
   background: var(--ink-strong);
   color: var(--paper);
+}
+
+.rl-concept-tab.is-active .rl-concept-tab-lit {
+  border-color: var(--paper);
 }
 
 .rl-concept-bridge-head {
@@ -1108,7 +1217,8 @@
 .rl-mistake-panel {
   margin: 0 0 18px;
   padding: 14px 16px;
-  border: 1px solid var(--line);
+  border: 1px solid color-mix(in srgb, var(--signal-text) 28%, var(--line));
+  border-left: 3px solid var(--signal-text);
   border-radius: 6px;
   background: var(--paper);
 }
@@ -1152,25 +1262,34 @@
   min-height: 36px;
   padding: 0 13px;
   border: 1px solid var(--line);
-  border-radius: 6px;
-  background: var(--bone);
+  border-bottom: 2.5px solid color-mix(in srgb, var(--ink-strong) 45%, var(--line));
+  border-radius: 5px;
+  background: var(--paper);
   color: var(--ink);
-  font-size: 14px;
-  font-weight: 500;
+  font-size: 13.5px;
+  font-weight: 600;
   cursor: pointer;
-  transition: border-color 120ms ease, background-color 120ms ease, color 120ms ease;
+  transition: transform 80ms var(--ease), border-color 120ms ease, background-color 120ms ease, color 120ms ease, border-bottom-width 80ms ease;
 }
 
 .rl-mistake-chip:hover:not(:disabled):not(.is-active) {
   border-color: var(--ink-strong);
+  background: var(--bone);
   color: var(--ink-strong);
+}
+
+.rl-mistake-chip:active:not(:disabled) {
+  transform: translateY(1px);
+  border-bottom-width: 1px;
 }
 
 .rl-mistake-chip.is-active {
   border-color: var(--signal-text);
-  background: color-mix(in srgb, var(--signal-text) 10%, var(--paper));
+  border-bottom: 1.5px solid var(--signal-text);
+  background: color-mix(in srgb, var(--signal-text) 12%, var(--paper));
   color: var(--signal-text);
   font-weight: 700;
+  transform: translateY(1px);
 }
 
 .rl-mistake-chip:disabled {
@@ -1179,6 +1298,40 @@
   color: var(--muted);
   opacity: 1;
   cursor: not-allowed;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .answer-panel.rl-answer-panel {
+    animation: rl-answer-panel-in 220ms var(--ease) both;
+  }
+
+  .rl-mistake-chip.is-just-stamped {
+    animation: rl-classic-chip-stamp 300ms var(--ease) both;
+  }
+}
+
+@keyframes rl-answer-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes rl-classic-chip-stamp {
+  0% {
+    transform: translateY(0) scale(0.95);
+  }
+  45% {
+    transform: translateY(2px) scale(1.03);
+  }
+  100% {
+    transform: translateY(1px) scale(1);
+  }
 }
 
 .rl-mistake-skipped {
@@ -1625,6 +1778,8 @@
 }
 
 .study-panel.flashcard.rl-flashcard {
+  position: relative;
+  overflow: hidden;
   width: 100%;
   max-width: 100%;
   margin: 0;
@@ -1633,6 +1788,31 @@
   border-radius: 8px;
   background: var(--paper);
   box-shadow: none;
+}
+
+.rl-card-feedback-ribbon {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.rl-card-feedback-ribbon.is-again {
+  background: var(--signal);
+  opacity: 1;
+}
+
+.rl-card-feedback-ribbon.is-fuzzy {
+  background: var(--rl-warn);
+  opacity: 1;
+}
+
+.rl-card-feedback-ribbon.is-good {
+  background: var(--ok-text);
+  opacity: 1;
 }
 
 .rl-card-meta {
@@ -1657,6 +1837,11 @@
   color: var(--muted);
   font-size: 13px;
   font-weight: 600;
+}
+
+.rl-card-phase.is-revealed {
+  border-color: color-mix(in srgb, var(--ink-strong) 45%, var(--line));
+  color: var(--ink-strong);
 }
 
 .rl-card-front {
@@ -1704,37 +1889,82 @@
   margin-bottom: 24px;
 }
 
-/* Three Tactile Rating Keycaps (1 / 2 / 3) */
+/* Three Tactile Rating Keycaps (1 / 2 / 3) with Color Ribbon & Deterministic Hints */
 .rating-actions.rl-rating-keys {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
   gap: 10px;
   margin: 24px 0 10px;
 }
 
 .rl-keycap {
-  display: inline-flex;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 5px;
   min-width: 0;
-  min-height: 50px;
-  padding: 10px 12px;
+  min-height: 68px;
+  padding: 13px 10px 10px;
   border: 1px solid var(--line);
-  border-bottom: 2px solid var(--ink-strong);
-  border-radius: 6px;
+  border-bottom: 3px solid var(--rating-accent, var(--ink-strong));
+  border-radius: 7px;
   background: var(--bone);
   color: var(--ink-strong);
   font-size: 15px;
   font-weight: 700;
   cursor: pointer;
   box-shadow: none;
-  transition: transform 60ms ease, border-color 120ms ease, background-color 120ms ease, color 120ms ease;
+  transition: transform 90ms var(--ease), border-color 140ms ease, background-color 140ms ease, color 140ms ease, border-bottom-width 90ms var(--ease);
 }
 
-.rl-keycap:active:not(:disabled) {
-  transform: translateY(1px);
+.rl-keycap-ribbon {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--rating-accent, var(--ink-strong));
+  opacity: 0.82;
+  transition: height 120ms var(--ease), opacity 120ms ease;
+}
+
+.rl-keycap:hover:not(:disabled) .rl-keycap-ribbon,
+.rl-keycap:focus-visible .rl-keycap-ribbon,
+.rl-keycap.is-pressing .rl-keycap-ribbon {
+  height: 5px;
+  opacity: 1;
+}
+
+.rl-keycap-main {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  line-height: 1.2;
+}
+
+.rl-rating-hint {
+  display: block;
+  max-width: 100%;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.rl-keycap:active:not(:disabled),
+.rl-keycap.is-pressing:not(:disabled) {
+  transform: translateY(2px);
   border-bottom-width: 1px;
+  border-color: var(--rating-accent, var(--ink-strong));
+  background: color-mix(in srgb, var(--rating-accent, var(--ink-strong)) 13%, var(--paper));
 }
 
 .rl-keycap:disabled {
@@ -1744,6 +1974,10 @@
   opacity: 1;
   cursor: not-allowed;
   transform: none;
+}
+
+.rl-keycap:disabled .rl-keycap-ribbon {
+  opacity: 0.35;
 }
 
 .rl-kbd {
@@ -1763,7 +1997,7 @@
 }
 
 .rl-rating-again {
-  border-bottom-color: var(--signal-text);
+  --rating-accent: var(--signal-text);
 }
 
 .rl-rating-again:hover:not(:disabled) {
@@ -1778,7 +2012,7 @@
 }
 
 .rl-rating-fuzzy {
-  border-bottom-color: var(--rl-warn);
+  --rating-accent: var(--rl-warn);
 }
 
 .rl-rating-fuzzy:hover:not(:disabled) {
@@ -1793,7 +2027,7 @@
 }
 
 .rl-rating-good {
-  border-bottom-color: var(--ok-text);
+  --rating-accent: var(--ok-text);
 }
 
 .rl-rating-good:hover:not(:disabled) {
@@ -1805,6 +2039,99 @@
 .rl-rating-good .rl-kbd {
   border-color: color-mix(in srgb, var(--ok-text) 45%, var(--line));
   color: var(--ok-text);
+}
+
+.rl-keycap:hover:not(:disabled) .rl-rating-hint {
+  color: var(--ink);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rl-card-stage {
+    animation: rl-card-stage-in 200ms var(--ease) both;
+  }
+
+  .rl-card-back-wrap {
+    animation: rl-card-reveal-classic 260ms var(--ease) both;
+  }
+
+  .rl-card-divider::before,
+  .rl-card-divider::after {
+    transform-origin: center;
+    animation: rl-divider-draw 260ms var(--ease) both;
+  }
+
+  .rl-card-feedback-ribbon.is-again,
+  .rl-card-feedback-ribbon.is-fuzzy,
+  .rl-card-feedback-ribbon.is-good {
+    transform-origin: left center;
+    animation: rl-ribbon-sweep 440ms var(--ease) both;
+  }
+
+  .rl-keycap.is-pressing {
+    animation: rl-keycap-rebound 240ms var(--ease) both;
+  }
+}
+
+@keyframes rl-card-stage-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes rl-card-reveal-classic {
+  0% {
+    opacity: 0;
+    transform: translateY(-8px);
+    clip-path: inset(0 0 18% 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes rl-divider-draw {
+  from {
+    transform: scaleX(0.35);
+    opacity: 0.2;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+@keyframes rl-ribbon-sweep {
+  0% {
+    opacity: 0.95;
+    transform: scaleX(0.15);
+  }
+  42% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes rl-keycap-rebound {
+  0% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(2.5px) scale(0.985);
+  }
+  100% {
+    transform: translateY(1px) scale(1);
+  }
 }
 
 .rl-card-rule {
@@ -2028,6 +2355,11 @@
     padding: 16px;
   }
 
+  .rl-choice-compare {
+    margin-left: 0;
+    width: 100%;
+  }
+
   .study-tools.rl-tools {
     order: 4;
     display: block;
@@ -2092,20 +2424,43 @@
   }
 
   .rl-keycap {
-    flex-direction: column;
     gap: 4px;
-    min-height: 54px;
-    padding: 8px 6px;
+    min-height: 68px;
+    padding: 11px 6px 8px;
     font-size: 14px;
+  }
+
+  .rl-keycap-main {
+    gap: 5px;
+  }
+
+  .rl-kbd {
+    min-width: 20px;
+    height: 20px;
+    font-size: 12px;
+  }
+
+  .rl-rating-hint {
+    font-size: 11px;
+    line-height: 1.25;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .rl-keycap,
   .rl-keycap:active:not(:disabled),
+  .rl-keycap.is-pressing,
+  .rl-keycap-ribbon,
+  .rl-mistake-chip,
+  .rl-mistake-chip.is-just-stamped,
+  .rl-card-stage,
+  .rl-card-back-wrap,
+  .rl-card-feedback-ribbon,
+  .answer-panel.rl-answer-panel,
   .practice-progress.rl-progress span,
   .rl-card-progress span,
   .option-list.rl-options > button.rl-option {
+    animation: none;
     transition: none;
     transform: none;
   }

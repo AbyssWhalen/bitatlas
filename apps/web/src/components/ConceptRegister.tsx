@@ -2,6 +2,8 @@ import { SUBJECTS, type Subject } from '@408os/domain';
 import { useState, type KeyboardEvent } from 'react';
 import type { ConceptState, ConceptStateRow } from '../app/concept-register';
 import { describeConcept, STATE_LABELS, STATE_ORDER, SUBJECT_MARKS } from './concept-labels';
+import { useConceptLighting } from './concept-lighting';
+import { ConceptLightButton, ConceptLightDot, ConceptPromotionBadge } from './ConceptLightMark';
 import { SubjectShape } from './SubjectShape';
 
 interface ConceptRegisterProps {
@@ -27,8 +29,10 @@ export function ConceptRegister({ concepts, todayConceptIds, selectedId, onSelec
   const [cursor, setCursor] = useState<Partial<Record<Subject, string>>>({});
   const [open, setOpen] = useState<ReadonlySet<Subject>>(new Set());
   const [stateFilter, setStateFilter] = useState<RegisterFilter>('all');
+  const lighting = useConceptLighting(concepts, 'register');
   const today = new Set(todayConceptIds);
   if (!concepts.length) return null;
+  const promotedRows = concepts.filter((row) => lighting.recent.has(row.conceptId));
 
   const filterCount = (filter: RegisterFilter) => (
     filter === 'all' ? concepts.length : concepts.filter((row) => row.state === filter).length
@@ -80,6 +84,25 @@ export function ConceptRegister({ concepts, todayConceptIds, selectedId, onSelec
       <p className="register-caption" aria-hidden="true">{caption ?? IDLE_CAPTION}</p>
     </div>
 
+    {promotedRows.length > 0 && (
+      <div className="register-promotions" aria-label="概念升阶提示">
+        {promotedRows.map((row) => {
+          const promotion = lighting.recent.get(row.conceptId)!;
+          const pulsing = lighting.pulsing.has(row.conceptId);
+          return (
+            <button
+              key={row.conceptId}
+              type="button"
+              className="register-promotion-trigger"
+              onClick={() => onSelect(row)}
+            >
+              <ConceptPromotionBadge promotion={promotion} pulsing={pulsing} showName />
+            </button>
+          );
+        })}
+      </div>
+    )}
+
     {totalMatching === 0 ? (
       <p className="register-empty-filter">
         当前没有处于“{stateFilter === 'all' ? '全部' : STATE_LABELS[stateFilter]}”状态的概念。
@@ -94,7 +117,8 @@ export function ConceptRegister({ concepts, todayConceptIds, selectedId, onSelec
             : allSubjectRows.filter((row) => row.state === stateFilter);
           if (!visibleRows.length) return null;
           const mark = SUBJECT_MARKS[subject];
-          const expanded = open.has(subject) || stateFilter !== 'all';
+          const hasPromotedInRow = visibleRows.some((row) => lighting.recent.has(row.conceptId));
+          const expanded = open.has(subject) || stateFilter !== 'all' || hasPromotedInRow;
           const stop = tabStop(subject, visibleRows);
           const cellsId = `register-cells-${subject}`;
           return <div className={`register-row${expanded ? ' is-open' : ''}`} key={subject}>
@@ -123,14 +147,26 @@ export function ConceptRegister({ concepts, todayConceptIds, selectedId, onSelec
             <div id={cellsId} className="register-cells" role="group" aria-label={`${mark.label}概念`} onKeyDown={(event) => move(event, subject, visibleRows)}>
               {visibleRows.map((row, index) => {
                 const description = describeConcept(row, today.has(row.conceptId));
-                return <button key={row.conceptId} type="button" data-concept={row.conceptId}
-                  className={`bit is-${row.state}${today.has(row.conceptId) ? ' is-today' : ''}`}
-                  tabIndex={index === stop ? 0 : -1} aria-label={description} title={row.name}
-                  {...(row.conceptId === selectedId ? { 'aria-current': 'true' as const } : {})}
-                  onFocus={() => { setCaption(description); setCursor((previous) => previous[subject] === row.conceptId ? previous : { ...previous, [subject]: row.conceptId }); }}
-                  onMouseEnter={() => setCaption(description)}
-                  onBlur={() => setCaption(null)} onMouseLeave={() => setCaption(null)}
-                  onClick={() => onSelect(row)} />;
+                return (
+                  <ConceptLightButton
+                    key={row.conceptId}
+                    variant="register"
+                    conceptId={row.conceptId}
+                    state={row.state}
+                    isToday={today.has(row.conceptId)}
+                    pulsing={lighting.pulsing.has(row.conceptId)}
+                    promoted={lighting.recent.has(row.conceptId)}
+                    tabIndex={index === stop ? 0 : -1}
+                    aria-label={description}
+                    title={row.name}
+                    {...(row.conceptId === selectedId ? { 'aria-current': 'true' as const } : {})}
+                    onFocus={() => { setCaption(description); setCursor((previous) => previous[subject] === row.conceptId ? previous : { ...previous, [subject]: row.conceptId }); }}
+                    onMouseEnter={() => setCaption(description)}
+                    onBlur={() => setCaption(null)}
+                    onMouseLeave={() => setCaption(null)}
+                    onClick={() => onSelect(row)}
+                  />
+                );
               })}
             </div>
           </div>;
@@ -139,8 +175,10 @@ export function ConceptRegister({ concepts, todayConceptIds, selectedId, onSelec
     )}
 
     <ul className="register-legend" aria-label="图例">
-      {[...STATE_ORDER].reverse().map((state) => <li key={state}><i className={`bit is-${state}`} aria-hidden="true" />{STATE_LABELS[state]}</li>)}
-      <li><i className="bit is-unstarted is-today" aria-hidden="true" />今日任务涉及</li>
+      {[...STATE_ORDER].reverse().map((state) => (
+        <li key={state}><ConceptLightDot variant="register" state={state} />{STATE_LABELS[state]}</li>
+      ))}
+      <li><ConceptLightDot variant="register" state="unstarted" isToday />今日任务涉及</li>
     </ul>
   </section>;
 }

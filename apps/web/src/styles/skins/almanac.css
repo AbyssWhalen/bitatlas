@@ -1588,60 +1588,470 @@
   color: var(--signal-ink);
 }
 
-/* Scholar's Marginalia feel for Answer & Concept Bridge Panels */
+/* Scholar's Marginalia feel for Answer & Concept Bridge Panels (Block 3) */
 :root[data-skin="almanac"] .answer-panel.rl-answer-panel {
   border-radius: 2px;
   border: 1px solid var(--line);
-  border-left: 3px solid var(--almanac-rule-heavy);
+  border-left: 3.5px solid var(--almanac-rule-heavy);
   background: var(--bone);
   box-shadow: var(--shadow-xs);
 }
 
+:root[data-skin="almanac"] .answer-panel.rl-answer-panel.is-correction,
+:root[data-skin="almanac"] .answer-panel.rl-answer-panel.is-wrong,
 :root[data-skin="almanac"] .answer-panel.rl-answer-panel:has(.incorrect-text) {
-  border-left-color: var(--signal);
+  border-color: color-mix(in srgb, var(--signal) 36%, var(--line));
+  border-left: 3.5px solid var(--signal);
+  background: color-mix(in srgb, var(--almanac-cinnabar-wash) 26%, var(--paper));
 }
 
+:root[data-skin="almanac"] .answer-panel.rl-answer-panel.is-correct,
 :root[data-skin="almanac"] .answer-panel.rl-answer-panel:has(.correct-text) {
-  border-left-color: var(--ok-text);
+  border-left: 3.5px solid var(--ok-text);
+  background: color-mix(in srgb, var(--almanac-malachite-wash) 20%, var(--paper));
 }
 
 :root[data-skin="almanac"] .answer-status.rl-answer-status {
   border-bottom-style: dashed;
 }
 
+:root[data-skin="almanac"] .answer-status.rl-answer-status.is-correction {
+  border-bottom-color: color-mix(in srgb, var(--signal) 42%, var(--line));
+}
+
 :root[data-skin="almanac"] .answer-status.rl-answer-status strong {
   font-family: var(--almanac-font-kaiti);
-  font-size: 19px;
+  font-size: 20px;
   font-weight: 700;
+}
+
+:root[data-skin="almanac"] .rl-correction-kicker {
+  min-height: 26px;
+  padding: 0 8px;
+  border: 1.5px solid var(--signal);
+  border-radius: 1px;
+  background: var(--almanac-cinnabar-wash);
+  color: var(--signal-text);
+  font-family: var(--almanac-font-serif);
+  font-synthesis: weight;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  transform: rotate(-2.5deg);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--signal) 22%, transparent);
+}
+
+:root[data-skin="almanac"] .rl-choice-compare {
+  font-family: var(--almanac-font-kaiti);
+  font-size: 15.5px;
+  font-weight: 700;
+  gap: 6px 10px;
+}
+
+:root[data-skin="almanac"] .rl-compare-key {
+  border-radius: 1px;
+  font-family: var(--almanac-font-num);
+  font-size: 14.5px;
+  font-weight: 700;
+}
+
+:root[data-skin="almanac"] .rl-compare-item.is-picked .rl-compare-key {
+  border: 1.5px solid var(--signal);
+  background: var(--almanac-cinnabar-wash);
+  color: var(--signal-text);
+}
+
+:root[data-skin="almanac"] .rl-compare-item.is-answer .rl-compare-key {
+  border: 1.5px solid var(--ok-text);
+  background: var(--almanac-malachite-wash);
+  color: var(--ok-text);
+}
+
+:root[data-skin="almanac"] .rl-mistake-panel {
+  border-radius: 1px;
+  border: 1px dashed color-mix(in srgb, var(--signal) 48%, var(--line));
+  border-left: 2.5px solid var(--signal);
+  background: color-mix(in srgb, var(--almanac-cinnabar-wash) 42%, var(--paper));
+}
+
+:root[data-skin="almanac"] .rl-mistake-title {
+  font-family: var(--almanac-font-kaiti);
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--signal-text);
 }
 
 :root[data-skin="almanac"] .rl-mistake-chip {
-  border-radius: 2px;
-  border-color: color-mix(in srgb, var(--almanac-rule-heavy) 50%, var(--line));
+  border-radius: 1px;
+  border: 1px solid color-mix(in srgb, var(--almanac-rule-heavy) 58%, var(--line));
+  border-bottom-width: 1px;
+  background: var(--paper);
+  color: var(--ink-strong);
   font-family: var(--almanac-font-serif);
+  font-synthesis: weight;
+  font-size: 13.5px;
   font-weight: 700;
+  padding: 0 11px;
+  letter-spacing: 0.04em;
+}
+
+:root[data-skin="almanac"] .rl-mistake-chip-label::before {
+  content: "[" / "";
+  margin-right: 2px;
+  opacity: 0.58;
+}
+
+:root[data-skin="almanac"] .rl-mistake-chip-label::after {
+  content: "]" / "";
+  margin-left: 2px;
+  opacity: 0.58;
+}
+
+:root[data-skin="almanac"] .rl-mistake-chip:hover:not(:disabled):not(.is-active) {
+  border-color: var(--signal);
+  background: var(--almanac-cinnabar-wash);
+  color: var(--signal-text);
 }
 
 :root[data-skin="almanac"] .rl-mistake-chip.is-active {
-  border-color: var(--signal);
+  border: 1.5px solid var(--signal);
   background: var(--signal);
   color: var(--signal-ink);
+  transform: rotate(-1.6deg);
+  box-shadow: 0 0 0 1px var(--paper), 0 0 0 2.2px color-mix(in srgb, var(--signal) 52%, transparent);
 }
 
+:root[data-skin="almanac"] .rl-mistake-chip.is-active .rl-mistake-chip-label::before,
+:root[data-skin="almanac"] .rl-mistake-chip.is-active .rl-mistake-chip-label::after {
+  opacity: 0.88;
+}
+
+:root[data-skin="almanac"] .rl-mistake-note-input {
+  border: 0;
+  border-bottom: 1.5px dashed color-mix(in srgb, var(--signal) 42%, var(--line));
+  border-radius: 0;
+  background: transparent;
+  padding: 6px 4px;
+  font-family: var(--almanac-font-kaiti);
+  font-size: 15px;
+}
+
+:root[data-skin="almanac"] .rl-mistake-note-input:focus {
+  border-bottom-style: solid;
+  border-bottom-color: var(--signal);
+  background: color-mix(in srgb, var(--paper) 80%, transparent);
+}
+
+/* Concept Bridge & Mineral Pigment Concept Lighting (研墨晕染 / 矿彩点亮) */
 :root[data-skin="almanac"] .rl-concept-bridge {
   border-radius: 2px;
   border-left: 3px solid var(--warn-text);
 }
 
-:root[data-skin="almanac"] .rl-keycap {
-  border-radius: 2px;
-  border-bottom-width: 2px;
+:root[data-skin="almanac"] .rl-concept-bridge.is-promoted {
+  border-left-color: var(--ok-text);
+  background: color-mix(in srgb, var(--almanac-malachite-wash) 16%, var(--paper));
+}
+
+:root[data-skin="almanac"] .rl-concept-bit.is-practicing {
+  border-color: var(--signal);
+  background: var(--almanac-cinnabar-wash);
+}
+
+:root[data-skin="almanac"] .rl-concept-bit.is-practicing::after {
+  background: var(--signal);
+}
+
+:root[data-skin="almanac"] .rl-concept-bit.is-consolidating {
+  border-color: var(--warn-text);
+  background: linear-gradient(to top, var(--warn-text) 50%, var(--almanac-ochre-wash) 50%);
+}
+
+:root[data-skin="almanac"] .rl-concept-bit.is-stable {
+  border-color: var(--ok-text);
+  background: var(--ok-text);
+}
+
+:root[data-skin="almanac"] .rl-concept-tab-lit {
+  border-radius: 50%;
+  border-color: var(--ok-text);
+  background: var(--ok-text);
+}
+
+:root[data-skin="almanac"] .concept-light-mark.is-unstarted {
+  --concept-mineral: var(--muted);
+}
+
+:root[data-skin="almanac"] .concept-light-mark.is-practicing {
+  --concept-mineral: var(--signal);
+}
+
+:root[data-skin="almanac"] .concept-light-mark.is-consolidating {
+  --concept-mineral: var(--warn-text);
+}
+
+:root[data-skin="almanac"] .concept-light-mark.is-stable {
+  --concept-mineral: var(--ok-text);
+}
+
+:root[data-skin="almanac"] .concept-light-mark.is-concept-promoted {
+  box-shadow: 0 0 0 1.5px var(--paper), 0 0 0 3px var(--concept-mineral, var(--ok-text));
+}
+
+:root[data-skin="almanac"] .concept-light-pulse {
+  inset: -4px;
+  border: 1.5px solid var(--concept-mineral, var(--ok-text));
+  box-shadow: none;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--concept-mineral, var(--ok-text)) 36%, transparent) 0%,
+    transparent 72%
+  );
+}
+
+:root[data-skin="almanac"] .almanac-bead.concept-light-mark .concept-light-pulse {
+  border-radius: 50%;
+}
+
+:root[data-skin="almanac"] .concept-promotion-badge {
+  border-radius: 1px;
+  border-style: solid;
+  border-color: color-mix(in srgb, var(--ok-text) 62%, var(--line));
+  background: var(--almanac-malachite-wash);
+  font-family: var(--almanac-font-serif);
+}
+
+:root[data-skin="almanac"] .concept-promotion-badge.is-to-practicing {
+  border-color: color-mix(in srgb, var(--signal) 65%, var(--line));
+  background: var(--almanac-cinnabar-wash);
+}
+
+:root[data-skin="almanac"] .concept-promotion-badge.is-to-practicing .concept-promotion-kicker {
+  color: var(--signal-text);
+}
+
+:root[data-skin="almanac"] .concept-promotion-badge.is-to-practicing .concept-promotion-dot {
+  border-color: var(--signal);
+  background: var(--signal);
+}
+
+:root[data-skin="almanac"] .concept-promotion-badge.is-to-consolidating {
+  border-color: color-mix(in srgb, var(--warn-text) 65%, var(--line));
+  background: var(--almanac-ochre-wash);
+}
+
+:root[data-skin="almanac"] .concept-promotion-badge.is-to-consolidating .concept-promotion-kicker {
+  color: var(--warn-text);
+}
+
+:root[data-skin="almanac"] .concept-promotion-badge.is-to-consolidating .concept-promotion-dot {
+  border-color: var(--warn-text);
+  background: var(--warn-text);
+}
+
+:root[data-skin="almanac"] .concept-promotion-badge.is-to-stable .concept-promotion-dot {
+  border-color: var(--ok-text);
+  background: var(--ok-text);
+}
+
+:root[data-skin="almanac"] .concept-promotion-dot {
+  border-radius: 50%;
+}
+
+:root[data-skin="almanac"] .concept-promotion-kicker {
   font-family: var(--almanac-font-serif);
   font-weight: 700;
 }
 
-:root[data-skin="almanac"] .rl-kbd {
+:root[data-skin="almanac"] .concept-promotion-step {
+  font-family: var(--almanac-font-kaiti);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+:root[data-skin="almanac"] .register-promotions {
+  border-radius: 1px;
+  border-style: dashed;
+  border-color: color-mix(in srgb, var(--almanac-rule-heavy) 48%, var(--line));
+  border-left: 3px solid var(--signal);
+  background: color-mix(in srgb, var(--almanac-ochre-wash) 34%, var(--paper));
+}
+
+/* Card Review Page: Editorial Paper Unfold & Mineral Scoring Slips (记忆卡揭签与矿彩评分) */
+:root[data-skin="almanac"] .study-panel.flashcard.rl-flashcard {
+  perspective: 1000px;
+}
+
+:root[data-skin="almanac"] .rl-card-meta {
+  border-bottom-style: dashed;
+}
+
+:root[data-skin="almanac"] .rl-card-phase {
+  border-radius: 1px;
+  font-family: var(--almanac-font-serif);
+  font-weight: 700;
+}
+
+:root[data-skin="almanac"] .rl-card-phase.is-revealed {
+  border-color: var(--signal);
+  background: var(--almanac-cinnabar-wash);
+  color: var(--signal-text);
+}
+
+:root[data-skin="almanac"] .rl-card-divider {
+  font-family: var(--almanac-font-serif);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--signal-text);
+}
+
+:root[data-skin="almanac"] .rl-card-divider::before,
+:root[data-skin="almanac"] .rl-card-divider::after {
+  height: 0;
+  background: transparent;
+  border-top: 1px dashed color-mix(in srgb, var(--almanac-rule-heavy) 45%, var(--line));
+}
+
+:root[data-skin="almanac"] .rl-keycap {
   border-radius: 2px;
+  border: 1px solid color-mix(in srgb, var(--almanac-rule-heavy) 52%, var(--line));
+  border-bottom: 2.5px solid var(--rating-accent, var(--almanac-rule-heavy));
+  background: var(--paper);
+  font-family: var(--almanac-font-serif);
+  font-synthesis: weight;
+  font-weight: 700;
+}
+
+:root[data-skin="almanac"] .rl-rating-again {
+  --rating-accent: var(--signal);
+}
+
+:root[data-skin="almanac"] .rl-rating-again:hover:not(:disabled) {
+  border-color: var(--signal);
+  background: var(--almanac-cinnabar-wash);
+  color: var(--signal-text);
+}
+
+:root[data-skin="almanac"] .rl-rating-fuzzy {
+  --rating-accent: var(--warn-text);
+}
+
+:root[data-skin="almanac"] .rl-rating-fuzzy:hover:not(:disabled) {
+  border-color: var(--warn-text);
+  background: var(--almanac-ochre-wash);
+  color: var(--warn-text);
+}
+
+:root[data-skin="almanac"] .rl-rating-good {
+  --rating-accent: var(--ok-text);
+}
+
+:root[data-skin="almanac"] .rl-rating-good:hover:not(:disabled) {
+  border-color: var(--ok-text);
+  background: var(--almanac-malachite-wash);
+  color: var(--ok-text);
+}
+
+:root[data-skin="almanac"] .rl-kbd {
+  border-radius: 1px;
+  font-family: var(--almanac-font-num);
+  font-weight: 700;
+}
+
+:root[data-skin="almanac"] .rl-rating-hint {
+  font-family: var(--almanac-font-kaiti);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-skin="almanac"] .rl-mistake-chip.is-just-stamped {
+    animation: almanac-mistake-stamp 420ms var(--ease) both;
+  }
+
+  :root[data-skin="almanac"] .concept-light-mark.is-concept-lit {
+    animation: almanac-mineral-bloom 1020ms var(--ease) both;
+  }
+
+  :root[data-skin="almanac"] .concept-light-mark.is-concept-lit .concept-light-pulse {
+    animation: almanac-ink-ripple 1020ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  :root[data-skin="almanac"] .rl-card-back-wrap {
+    transform-origin: top center;
+    animation: almanac-paper-unfold 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@keyframes almanac-mistake-stamp {
+  0% {
+    transform: scale(1.18) rotate(-6deg);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--signal) 42%, transparent);
+  }
+  45% {
+    transform: scale(0.95) rotate(-1.8deg);
+    box-shadow: 0 0 0 5px color-mix(in srgb, var(--signal) 22%, transparent);
+  }
+  100% {
+    transform: scale(1) rotate(-1.6deg);
+    box-shadow: 0 0 0 1px var(--paper), 0 0 0 2.2px color-mix(in srgb, var(--signal) 52%, transparent);
+  }
+}
+
+@keyframes almanac-mineral-bloom {
+  0% {
+    transform: scale(0.9);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--concept-mineral, var(--ok-text)) 55%, transparent);
+  }
+  34% {
+    transform: scale(1.28);
+    box-shadow: 0 0 0 2px var(--paper), 0 0 0 5px color-mix(in srgb, var(--concept-mineral, var(--ok-text)) 62%, transparent);
+  }
+  70% {
+    transform: scale(1.04);
+    box-shadow: 0 0 0 1.5px var(--paper), 0 0 0 3px var(--concept-mineral, var(--ok-text));
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 1.5px var(--paper), 0 0 0 3px var(--concept-mineral, var(--ok-text));
+  }
+}
+
+@keyframes almanac-ink-ripple {
+  0% {
+    opacity: 0.92;
+    transform: scale(0.82);
+  }
+  52% {
+    opacity: 0.56;
+    transform: scale(1.7);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.25);
+  }
+}
+
+@keyframes almanac-paper-unfold {
+  0% {
+    opacity: 0;
+    transform: perspective(900px) rotateX(-11deg) translateY(-8px);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(900px) rotateX(0deg) translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-skin="almanac"] .rl-mistake-chip.is-just-stamped,
+  :root[data-skin="almanac"] .concept-light-mark.is-concept-lit,
+  :root[data-skin="almanac"] .concept-light-mark.is-concept-lit .concept-light-pulse,
+  :root[data-skin="almanac"] .rl-card-back-wrap {
+    animation: none;
+    transform: none;
+  }
 }
 
 /* ==========================================================================
@@ -1759,5 +2169,10 @@
   :root[data-skin="almanac"] .almanac-bead {
     width: 16px;
     height: 16px;
+  }
+
+  :root[data-skin="almanac"] .rl-rating-hint {
+    font-size: 11px;
+    letter-spacing: 0;
   }
 }

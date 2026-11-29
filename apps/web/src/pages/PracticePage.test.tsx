@@ -833,4 +833,44 @@ describe('PracticePage recovery and response persistence', () => {
       }));
     }
   });
+
+  it('shows the correction eyebrow and side-by-side picked vs correct options on a wrong answer, and omits them when correct', async () => {
+    const user = userEvent.setup();
+    study.submitResponse.mockImplementationOnce(async (current: StudySession) => ({
+      ...current,
+      submittedQuestionIds: [question.id],
+      updatedAt: '2026-08-07T00:00:02.000Z',
+    }));
+    const first = renderPractice();
+    expect(await screen.findByText('测试题干')).toBeVisible();
+
+    await user.click(first.container.querySelectorAll<HTMLButtonElement>('.option-list > button')[0]!);
+    await waitFor(() => expect(screen.getByRole('button', { name: '提交答案' })).toBeEnabled());
+    await user.click(screen.getByRole('button', { name: '提交答案' }));
+
+    const wrongStatus = await screen.findByRole('status');
+    expect(wrongStatus).toHaveTextContent('订正');
+    expect(wrongStatus).toHaveTextContent('回答错误');
+    expect(wrongStatus).toHaveTextContent('你选了 A');
+    expect(wrongStatus).toHaveTextContent('正解 B');
+    expect(first.container.querySelector('.answer-panel')).toHaveClass('is-correction', 'is-wrong');
+    first.unmount();
+
+    study.submitResponse.mockImplementationOnce(async (current: StudySession) => ({
+      ...current,
+      submittedQuestionIds: [question.id],
+      updatedAt: '2026-08-07T00:00:03.000Z',
+    }));
+    const second = renderPractice();
+    expect(await screen.findByText('测试题干')).toBeVisible();
+    await user.click(second.container.querySelectorAll<HTMLButtonElement>('.option-list > button')[1]!);
+    await waitFor(() => expect(screen.getByRole('button', { name: '提交答案' })).toBeEnabled());
+    await user.click(screen.getByRole('button', { name: '提交答案' }));
+
+    const rightStatus = await screen.findByRole('status');
+    expect(rightStatus).toHaveTextContent('回答正确');
+    expect(rightStatus).toHaveTextContent('正确选项 B');
+    expect(rightStatus).not.toHaveTextContent('订正');
+    expect(second.container.querySelector('.answer-panel')).toHaveClass('is-correct');
+  });
 });

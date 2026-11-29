@@ -17,6 +17,8 @@ import { useConceptRegister } from '../app/useConceptRegister';
 import type { ConceptStateRow } from '../app/concept-register';
 import { ConceptRegister } from '../components/ConceptRegister';
 import { STATE_LABELS, STATE_ORDER } from '../components/concept-labels';
+import { useConceptLighting } from '../components/concept-lighting';
+import { ConceptLightDot, ConceptPromotionBadge } from '../components/ConceptLightMark';
 import { LazyContentRenderer } from '../components/LazyContentRenderer';
 import { SubjectShape } from '../components/SubjectShape';
 
@@ -51,6 +53,7 @@ export function KnowledgePage() {
   const drawerTriggerRef = useRef<HTMLElement | null>(null);
   const conceptQuestions = useConceptQuestions();
   const register = useConceptRegister();
+  const registerLighting = useConceptLighting(register.concepts, 'register');
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const [starting, setStarting] = useState(false);
@@ -402,15 +405,33 @@ export function KnowledgePage() {
                 <span>{subjectLabel}</span>
               </span>
               <h2>{selectedNode.point.name}</h2>
-              {selectedState && <>
-                <p className="concept-state"><i className={`bit is-${selectedState.state}`} aria-hidden="true" />{STATE_LABELS[selectedState.state]}{selectedToday && <small>今日任务涉及</small>}</p>
-                <dl className="concept-evidence" aria-label="学习记录">
-                  <div><dt>已练题目</dt><dd>{selectedState.attemptedQuestions} / {selectedState.questionCount}</dd></div>
-                  <div><dt>记忆卡</dt><dd>{selectedState.cardCount} 张{selectedState.dueCards > 0 && ` · 到期 ${selectedState.dueCards}`}</dd></div>
-                  <div><dt>最近学习</dt><dd>{selectedState.lastActivityAt ? beijingDate(new Date(selectedState.lastActivityAt)) : '还没有记录'}</dd></div>
-                  <div><dt>作答证据</dt><dd>{selectedPerformance.evidenceAttemptIds.length} 条</dd></div>
-                </dl>
-              </>}
+              {selectedState && (() => {
+                const selectedPromotion = registerLighting.recent.get(selectedState.conceptId) ?? null;
+                const selectedPulsing = registerLighting.pulsing.has(selectedState.conceptId);
+                return (
+                  <>
+                    <p className="concept-state">
+                      <ConceptLightDot
+                        variant="register"
+                        state={selectedState.state}
+                        pulsing={selectedPulsing}
+                        promoted={Boolean(selectedPromotion)}
+                      />
+                      <span>{STATE_LABELS[selectedState.state]}</span>
+                      {selectedPromotion && (
+                        <ConceptPromotionBadge promotion={selectedPromotion} pulsing={selectedPulsing} compact />
+                      )}
+                      {selectedToday && <small>今日任务涉及</small>}
+                    </p>
+                    <dl className="concept-evidence" aria-label="学习记录">
+                      <div><dt>已练题目</dt><dd>{selectedState.attemptedQuestions} / {selectedState.questionCount}</dd></div>
+                      <div><dt>记忆卡</dt><dd>{selectedState.cardCount} 张{selectedState.dueCards > 0 && ` · 到期 ${selectedState.dueCards}`}</dd></div>
+                      <div><dt>最近学习</dt><dd>{selectedState.lastActivityAt ? beijingDate(new Date(selectedState.lastActivityAt)) : '还没有记录'}</dd></div>
+                      <div><dt>作答证据</dt><dd>{selectedPerformance.evidenceAttemptIds.length} 条</dd></div>
+                    </dl>
+                  </>
+                );
+              })()}
               {!selectedState && <>
                 {selectedLeafStates && <p className="concept-group-states">{STATE_ORDER.map((state) => <span key={state}><i className={`bit is-${state}`} aria-hidden="true" />{STATE_LABELS[state]} {selectedLeafStates[state]}</span>)}</p>}
                 <dl className="concept-evidence" aria-label="学习记录">
@@ -496,7 +517,19 @@ export function KnowledgePage() {
                 }}
               >
                 <span><strong>{node.point.name}</strong><small>{node.questionIds.length} 道跨年题目 · {pack?.concepts.find((concept) => concept.id === node.point.parentId)?.name}</small></span>
-                <span className="topic-performance">{state && <><i className={`bit is-${state}`} aria-hidden="true" />{STATE_LABELS[state]}</>}</span>
+                <span className="topic-performance">
+                  {state && (
+                    <>
+                      <ConceptLightDot
+                        variant="register"
+                        state={state}
+                        pulsing={registerLighting.pulsing.has(node.point.id)}
+                        promoted={registerLighting.recent.has(node.point.id)}
+                      />
+                      {STATE_LABELS[state]}
+                    </>
+                  )}
+                </span>
                 <ChevronRight size={16} />
               </button>
             );

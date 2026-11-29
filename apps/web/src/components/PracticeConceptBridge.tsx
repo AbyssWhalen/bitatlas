@@ -7,6 +7,8 @@ import { questionLabLink } from '../app/lab-links';
 import { useLearning } from '../app/LearningContext';
 import { useConceptRegister } from '../app/useConceptRegister';
 import { STATE_LABELS } from './concept-labels';
+import { useConceptLighting } from './concept-lighting';
+import { ConceptLightDot, ConceptPromotionBadge } from './ConceptLightMark';
 import { LazyContentRenderer } from './LazyContentRenderer';
 import { SubjectShape } from './SubjectShape';
 
@@ -44,6 +46,12 @@ export function PracticeConceptBridge({ question, onOpenLab }: PracticeConceptBr
     return unique;
   }, [pack, question.contentVersion, question.id, register.concepts]);
 
+  const matchedIds = useMemo(() => matchedRows.map((row) => row.conceptId), [matchedRows]);
+  const lighting = useConceptLighting(register.concepts, 'practice', {
+    scopeKey: question.id,
+    filterIds: matchedIds,
+  });
+
   if (!pack || !matchedRows.length) return null;
 
   const activeRow = (
@@ -51,6 +59,8 @@ export function PracticeConceptBridge({ question, onOpenLab }: PracticeConceptBr
       ? matchedRows.find((row) => row.conceptId === selectedIdState.conceptId)
       : undefined
   ) ?? matchedRows[0]!;
+  const activePromotion = lighting.recent.get(activeRow.conceptId) ?? null;
+  const activePulsing = lighting.pulsing.has(activeRow.conceptId);
 
   const article = pack.articles?.find((entry) => entry.conceptId === activeRow.conceptId) ?? null;
   const directLab = questionLabLink(question.id);
@@ -65,19 +75,32 @@ export function PracticeConceptBridge({ question, onOpenLab }: PracticeConceptBr
   const cardsHref = `/review?concept=${encodeURIComponent(activeRow.conceptId)}`;
 
   return (
-    <section className="rl-concept-bridge" aria-label="关联概念与巩固">
+    <section
+      className={[
+        'rl-concept-bridge',
+        activePromotion ? 'is-promoted' : '',
+        activePulsing ? 'is-pulsing' : '',
+      ].filter(Boolean).join(' ')}
+      aria-label="关联概念与巩固"
+    >
       {matchedRows.length > 1 && (
         <div className="rl-concept-tabs" role="group" aria-label="本题关联概念切换">
           {matchedRows.map((row) => {
             const active = row.conceptId === activeRow.conceptId;
+            const tabPromoted = lighting.recent.has(row.conceptId);
             return (
               <button
                 key={row.conceptId}
                 type="button"
-                className={active ? 'rl-concept-tab is-active' : 'rl-concept-tab'}
+                className={[
+                  'rl-concept-tab',
+                  active ? 'is-active' : '',
+                  tabPromoted ? 'is-promoted' : '',
+                ].filter(Boolean).join(' ')}
                 aria-pressed={active}
                 onClick={() => setSelectedIdState({ questionId: question.id, conceptId: row.conceptId })}
               >
+                {tabPromoted && <span className="rl-concept-tab-lit" aria-hidden="true" />}
                 <span>{row.name}</span>
               </button>
             );
@@ -89,10 +112,24 @@ export function PracticeConceptBridge({ question, onOpenLab }: PracticeConceptBr
         <div className="rl-concept-title-row">
           <SubjectShape subject={activeRow.subject} />
           <strong className="rl-concept-name">关联概念：{activeRow.name}</strong>
-          <span className="rl-concept-state-badge">
-            <i className={`rl-concept-bit is-${activeRow.state}`} aria-hidden="true" />
+          <span
+            className={[
+              'rl-concept-state-badge',
+              activePromotion ? 'is-promoted' : '',
+              activePulsing ? 'is-pulsing' : '',
+            ].filter(Boolean).join(' ')}
+          >
+            <ConceptLightDot
+              variant="bridge"
+              state={activeRow.state}
+              pulsing={activePulsing}
+              promoted={Boolean(activePromotion)}
+            />
             <span>{STATE_LABELS[activeRow.state]}</span>
           </span>
+          {activePromotion && (
+            <ConceptPromotionBadge promotion={activePromotion} pulsing={activePulsing} />
+          )}
         </div>
         <span className="rl-concept-metrics">
           已练 {activeRow.attemptedQuestions} / {activeRow.questionCount} 题 · 记忆卡 {activeRow.cardCount} 张

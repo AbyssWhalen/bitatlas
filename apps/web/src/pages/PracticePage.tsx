@@ -46,6 +46,8 @@ import { SourcePageImage } from '../components/SourcePageImage';
 import { SubjectShape } from '../components/SubjectShape';
 import { storage } from '../app/storage';
 import { useLearning } from '../app/LearningContext';
+import { useConceptRegister } from '../app/useConceptRegister';
+import { useConceptLightingObserver } from '../components/concept-lighting';
 import { QuestionSupplement } from '../components/QuestionSupplement';
 import { usePracticeTime } from '../app/usePracticeTime';
 
@@ -240,6 +242,8 @@ function PracticeSession({ sessionId }: { sessionId: string | undefined }) {
   const questionsById = useMemo(() => new Map(questions.map((question) => [question.id, question])), [questions]);
   const question = session ? questionsById.get(session.questionIds[session.currentIndex] ?? '') : undefined;
   const { evidence: learningEvidence } = useLearning();
+  const conceptRegister = useConceptRegister();
+  useConceptLightingObserver(conceptRegister.concepts);
   const savedEvidence = learningEvidence.find((entry) => entry.sessionId === sessionId && entry.questionId === question?.id);
   const evidenceRef = useRef<PracticeEvidence | undefined>(undefined);
   useEffect(() => {
@@ -775,19 +779,18 @@ function PracticeSession({ sessionId }: { sessionId: string | undefined }) {
     && !(question.kind === 'comprehensive' && showReference && !selfScoreIsValid),
   );
   const hasNext = session.currentIndex < session.questionIds.length - 1;
-  const showMistakeEntry = Boolean(
+  const isWrongChoice = Boolean(submitted && question.kind === 'single-choice' && evaluation?.correct === false);
+  const isCorrectChoice = Boolean(submitted && question.kind === 'single-choice' && evaluation?.correct === true);
+  const isPartialComprehensive = Boolean(
     submitted
-    && (
-      (question.kind === 'single-choice' && evaluation?.correct === false)
-      || (
-        question.kind === 'comprehensive'
-        && question.answer.type === 'comprehensive'
-        && latestAttempt?.score !== null
-        && latestAttempt?.score !== undefined
-        && latestAttempt.score < question.answer.maxScore
-      )
-    ),
+    && question.kind === 'comprehensive'
+    && question.answer.type === 'comprehensive'
+    && latestAttempt?.score !== null
+    && latestAttempt?.score !== undefined
+    && latestAttempt.score < question.answer.maxScore,
   );
+  const showMistakeEntry = isWrongChoice || isPartialComprehensive;
+  const pickedOptionId = response?.type === 'choice' ? response.optionId : null;
   const currentMistakeReason: MistakeReason | '' = mistakeDrafts[question.id] !== undefined
     ? mistakeDrafts[question.id]!
     : savedEvidence?.mistakeReason ?? '';
@@ -1150,15 +1153,34 @@ function PracticeSession({ sessionId }: { sessionId: string | undefined }) {
           )}
 
           {(submitted || showReference) && (
-            <section className="answer-panel rl-answer-panel rl-reading" aria-label="答案与解析">
+            <section
+              className={[
+                'answer-panel',
+                'rl-answer-panel',
+                'rl-reading',
+                showMistakeEntry ? 'is-correction' : '',
+                isWrongChoice ? 'is-wrong' : '',
+                isCorrectChoice ? 'is-correct' : '',
+              ].filter(Boolean).join(' ')}
+              aria-label="答案与解析"
+            >
               <div
                 ref={answerStatusRef}
-                className="answer-status rl-answer-status"
+                className={[
+                  'answer-status',
+                  'rl-answer-status',
+                  showMistakeEntry ? 'is-correction' : '',
+                  isWrongChoice ? 'is-wrong' : '',
+                  isCorrectChoice ? 'is-correct' : '',
+                ].filter(Boolean).join(' ')}
                 role="status"
                 aria-live="polite"
                 aria-atomic="true"
                 tabIndex={-1}
               >
+                {showMistakeEntry && (
+                  <span className="rl-correction-kicker">订正</span>
+                )}
                 {question.kind === 'single-choice' ? (
                   <strong className={evaluation?.correct ? 'correct-text rl-status-ok' : 'incorrect-text rl-status-wrong'}>
                     {evaluation?.correct ? <Check size={17} aria-hidden="true" /> : <X size={17} aria-hidden="true" />}
@@ -1167,9 +1189,26 @@ function PracticeSession({ sessionId }: { sessionId: string | undefined }) {
                 ) : (
                   <strong className="rl-status-ref">参考答案</strong>
                 )}
-                {question.answer.type === 'choice' && <span className="rl-answer-meta">正确选项 {question.answer.optionId}</span>}
+                {isWrongChoice && question.answer.type === 'choice' && pickedOptionId ? (
+                  <span className="rl-choice-compare">
+                    <span className="rl-compare-item is-picked">
+                      你选了 <b className="rl-compare-key">{pickedOptionId}</b>
+                    </span>
+                    <span className="rl-compare-sep" aria-hidden="true">·</span>
+                    <span className="rl-compare-item is-answer">
+                      正解 <b className="rl-compare-key">{question.answer.optionId}</b>
+                    </span>
+                  </span>
+                ) : question.answer.type === 'choice' ? (
+                  <span className="rl-answer-meta">正确选项 {question.answer.optionId}</span>
+                ) : null}
                 {latestAttempt?.score !== null && latestAttempt?.score !== undefined && question.kind === 'comprehensive' && (
-                  <span className="rl-answer-meta">自评 {latestAttempt.score} 分</span>
+                  <span className="rl-answer-meta">
+                    自评 {latestAttempt.score} 分
+                    {isPartialComprehensive && question.answer.type === 'comprehensive' && (
+                      <span className="rl-compare-max"> · 满分 {question.answer.maxScore}</span>
+                    )}
+                  </span>
                 )}
               </div>
 

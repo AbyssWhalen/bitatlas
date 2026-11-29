@@ -1,20 +1,20 @@
-import { useCallback, useEffect, useRef, useState, type MouseEvent } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { replayCardSchedule, type CardRating, type ReviewSession } from '@408os/domain';
 import { useLearning } from '../app/LearningContext';
 import { storage } from '../app/storage';
 import { useAction } from '../app/useAction';
 import { useActiveTime } from '../app/useActiveTime';
+import { useBeijingDate } from '../app/useBeijingDate';
 import { LazyContentRenderer } from '../components/LazyContentRenderer';
 import { buildConceptNameMap, formatCardLabel, formatCardRoundSummaryLabel } from '../components/card-label';
+import {
+  CARD_RATING_OPTIONS,
+  previewCardRatingSchedule,
+  type CardRatingTone,
+} from '../components/card-rating-preview';
 import { ReadingImageLightbox, type LightboxImage } from '../components/ReadingImageLightbox';
 import { isInteractiveTarget, shouldIgnoreReadingShortcut } from '../components/readingKeyboard';
-
-const RATING_KEYS: ReadonlyArray<{ rating: CardRating; label: string; keycap: string; tone: 'again' | 'fuzzy' | 'good' }> = [
-  { rating: 0, label: '忘记', keycap: '1', tone: 'again' },
-  { rating: 0.5, label: '模糊', keycap: '2', tone: 'fuzzy' },
-  { rating: 1, label: '记得', keycap: '3', tone: 'good' },
-];
 
 export function CardReviewPage() {
   const { roundId } = useParams();
@@ -23,14 +23,22 @@ export function CardReviewPage() {
 
 function CardRound({ id }: { id: string }) {
   const { rounds, events, pack, error, loading } = useLearning();
+  const today = useBeijingDate();
   const persisted = rounds.find((round) => round.id === id);
   const [latest, setLatest] = useState<ReviewSession | null>(null);
   const round = latest && latest.id === id && latest.revision > (persisted?.revision ?? -1) ? latest : persisted;
   const [revealedIndex, setRevealedIndex] = useState(-1);
+  const [pressingRating, setPressingRating] = useState<CardRating | null>(null);
+  const [ratingFlash, setRatingFlash] = useState<{ tone: CardRatingTone; seq: number } | null>(null);
+  const flashTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [lightboxImage, setLightboxImage] = useState<LightboxImage | null>(null);
   const lightboxTriggerRef = useRef<HTMLElement | null>(null);
   const action = useAction();
   const activeTime = useActiveTime(`${id}:${round?.cursor ?? 0}`, !round?.completedAt);
+
+  useEffect(() => () => {
+    if (flashTimerRef.current !== null) clearTimeout(flashTimerRef.current);
+  }, []);
 
   const closeLightbox = useCallback(() => {
     setLightboxImage(null);
@@ -50,11 +58,30 @@ function CardRound({ id }: { id: string }) {
   const card = round ? round.cards.find((item) => item.id === round.queue[round.cursor]) : undefined;
   const isRevealed = Boolean(round && !round.completedAt && card && revealedIndex === round.cursor);
 
+  const ratingPreviews = useMemo(() => {
+    if (!card || !round || round.completedAt) return null;
+    return previewCardRatingSchedule(card, round, events, `${today}T12:00:00+08:00`);
+  }, [card, events, round, today]);
+
   const rate = async (rating: CardRating) => {
     if (!round) return;
-    const updated = await storage.reviewRepository.rateCard(id, round.revision, rating, activeTime(), new Date().toISOString());
-    setLatest(updated);
-    setRevealedIndex(-1);
+    const option = CARD_RATING_OPTIONS.find((item) => item.rating === rating);
+    setPressingRating(rating);
+    if (option) {
+      setRatingFlash((previous) => ({ tone: option.tone, seq: (previous?.seq ?? 0) + 1 }));
+      if (flashTimerRef.current !== null) clearTimeout(flashTimerRef.current);
+      flashTimerRef.current = setTimeout(() => {
+        flashTimerRef.current = null;
+        setRatingFlash(null);
+      }, 460);
+    }
+    try {
+      const updated = await storage.reviewRepository.rateCard(id, round.revision, rating, activeTime(), new Date().toISOString());
+      setLatest(updated);
+      setRevealedIndex(-1);
+    } finally {
+      setPressingRating(null);
+    }
   };
 
   interface CardShortcutHandlers {
@@ -186,70 +213,107 @@ function CardRound({ id }: { id: string }) {
             <Link className="rl-primary-link" to="/">回到今日任务 →</Link>
           </section>
         ) : card && (
-          <article className="study-panel flashcard rl-flashcard" aria-live="polite">
-            <div className="rl-card-meta">
-              <span className="eyebrow rl-eyebrow">回忆练习 · {round.cursor + 1} 次呈现</span>
-              <span className="rl-card-phase">{isRevealed ? '核对背面' : '主动回忆'}</span>
-            </div>
-
-            <div className="rl-card-front rl-reading">
-              <LazyContentRenderer blocks={card.front} />
-            </div>
-
-            {isRevealed ? (
-              <div className="rl-card-back-wrap">
-                <div className="rl-card-divider" role="separator">
-                  <span>参考解释</span>
-                </div>
-                <div className="rl-card-back rl-reading">
-                  <LazyContentRenderer blocks={card.back} />
-                </div>
-
-                <div className="command-row rating-actions rl-rating-keys" role="group" aria-label="回忆评分">
-                  {RATING_KEYS.map(({ rating, label, keycap, tone }) => (
-                    <button
-                      key={rating}
-                      type="button"
-                      className={`rl-keycap rl-rating-${tone}`}
-                      aria-label={label}
-                      aria-keyshortcuts={keycap}
-                      disabled={action.busy}
-                      onClick={() => void action.run(() => rate(rating))}
-                    >
-                      <kbd className="rl-kbd" aria-hidden="true">{keycap}</kbd>
-                      <span className="rl-keycap-label">{label}</span>
-                    </button>
-                  ))}
-                </div>
-
-                <p className="rl-shortcut-hint rl-card-shortcut-hint">快捷键：按 1 忘记 · 2 模糊 · 3 记得</p>
-                <p className="rl-card-rule">“忘记”和“模糊”均安排次日。同版本同日取最低评分，重复加练不会不断延长间隔。</p>
-
-                <details className="rl-card-sources">
-                  <summary>原题来源</summary>
-                  <ul>
-                    {card.sources.map((source) => (
-                      <li key={source.questionId}>
-                        <Link to={`/questions?question=${source.questionId}`}>{source.questionId} · {source.locator}</Link>
-                      </li>
-                    ))}
-                  </ul>
-                </details>
+          <article
+            className={[
+              'study-panel',
+              'flashcard',
+              'rl-flashcard',
+              isRevealed ? 'is-revealed' : 'is-front',
+              ratingFlash ? `is-rated-${ratingFlash.tone}` : '',
+            ].filter(Boolean).join(' ')}
+            data-rating-flash={ratingFlash?.tone}
+            aria-live="polite"
+          >
+            <div
+              key={ratingFlash ? `ribbon-${ratingFlash.seq}` : 'ribbon-idle'}
+              className={ratingFlash ? `rl-card-feedback-ribbon is-${ratingFlash.tone}` : 'rl-card-feedback-ribbon'}
+              aria-hidden="true"
+            />
+            <div key={`${round.cursor}:${card.id}`} className="rl-card-stage">
+              <div className="rl-card-meta">
+                <span className="eyebrow rl-eyebrow">回忆练习 · {round.cursor + 1} 次呈现</span>
+                <span className={isRevealed ? 'rl-card-phase is-revealed' : 'rl-card-phase'}>
+                  {isRevealed ? '核对背面' : '主动回忆'}
+                </span>
               </div>
-            ) : (
-              <div className="rl-reveal-bar">
-                <button
-                  type="button"
-                  className="primary-command rl-primary-btn rl-reveal-btn"
-                  aria-label="查看解释"
-                  aria-keyshortcuts="Space Enter"
-                  onClick={() => setRevealedIndex(round.cursor)}
-                >
-                  <span>查看解释</span>
-                </button>
-                <p className="rl-shortcut-hint">按 Space 或 Enter 显示背面，显示后可用 1 / 2 / 3 评分</p>
+
+              <div className="rl-card-front rl-reading">
+                <LazyContentRenderer blocks={card.front} />
               </div>
-            )}
+
+              {isRevealed ? (
+                <div className="rl-card-back-wrap">
+                  <div className="rl-card-divider" role="separator">
+                    <span>参考解释</span>
+                  </div>
+                  <div className="rl-card-back rl-reading">
+                    <LazyContentRenderer blocks={card.back} />
+                  </div>
+
+                  <div className="command-row rating-actions rl-rating-keys" role="group" aria-label="回忆评分">
+                    {CARD_RATING_OPTIONS.map(({ rating, label, keycap, tone }) => {
+                      const preview = ratingPreviews?.[rating];
+                      return (
+                        <button
+                          key={rating}
+                          type="button"
+                          className={[
+                            'rl-keycap',
+                            `rl-rating-${tone}`,
+                            pressingRating === rating ? 'is-pressing' : '',
+                          ].filter(Boolean).join(' ')}
+                          aria-label={label}
+                          aria-keyshortcuts={keycap}
+                          title={preview?.detailHint}
+                          disabled={action.busy}
+                          onClick={() => void action.run(() => rate(rating))}
+                        >
+                          <span className="rl-keycap-ribbon" aria-hidden="true" />
+                          <span className="rl-keycap-main">
+                            <kbd className="rl-kbd" aria-hidden="true">{keycap}</kbd>
+                            <span className="rl-keycap-label">{label}</span>
+                          </span>
+                          {preview && (
+                            <span className="rl-rating-hint">{preview.shortHint}</span>
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  <p className="rl-shortcut-hint rl-card-shortcut-hint">快捷键：按 1 忘记 · 2 模糊 · 3 记得</p>
+                  <p className="rl-card-rule">
+                    {ratingPreviews?.[1].sameDayCapped
+                      ? '本卡今日已记录“忘记”或“模糊”，同日取最低分，因此本次“记得”仅完成本轮，明日仍会再练。'
+                      : '“忘记”和“模糊”均安排次日。同版本同日取最低评分，重复加练不会不断延长间隔。'}
+                  </p>
+
+                  <details className="rl-card-sources">
+                    <summary>原题来源</summary>
+                    <ul>
+                      {card.sources.map((source) => (
+                        <li key={source.questionId}>
+                          <Link to={`/questions?question=${source.questionId}`}>{source.questionId} · {source.locator}</Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </details>
+                </div>
+              ) : (
+                <div className="rl-reveal-bar">
+                  <button
+                    type="button"
+                    className="primary-command rl-primary-btn rl-reveal-btn"
+                    aria-label="查看解释"
+                    aria-keyshortcuts="Space Enter"
+                    onClick={() => setRevealedIndex(round.cursor)}
+                  >
+                    <span>查看解释</span>
+                  </button>
+                  <p className="rl-shortcut-hint">按 Space 或 Enter 显示背面，显示后可用 1 / 2 / 3 评分</p>
+                </div>
+              )}
+            </div>
           </article>
         )}
       </div>

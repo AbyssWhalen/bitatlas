@@ -3,6 +3,8 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { ConceptStateRow, SubjectStateCounts } from '../app/concept-register';
 import { describeConcept, STATE_LABELS, STATE_ORDER, SUBJECT_MARKS } from './concept-labels';
+import { useConceptLighting } from './concept-lighting';
+import { ConceptLightButton, ConceptLightDot, ConceptPromotionBadge } from './ConceptLightMark';
 
 const VOLUME_LABELS: Record<Subject, string> = {
   'data-structures': '卷壹',
@@ -38,10 +40,13 @@ export function AlmanacBookSpines({ concepts, subjects, todayConceptIds }: Alman
     () => new Map(subjects.map((entry) => [entry.subject, entry])),
     [subjects],
   );
+  const lighting = useConceptLighting(concepts, 'spines');
 
   if (!concepts.length) return null;
 
-  const fallbackRow = concepts.find((row) => todaySet.has(row.conceptId))
+  const promotedFallback = concepts.find((row) => lighting.recent.has(row.conceptId));
+  const fallbackRow = promotedFallback
+    ?? concepts.find((row) => todaySet.has(row.conceptId))
     ?? concepts.find((row) => row.state === 'practicing')
     ?? concepts.find((row) => row.state === 'consolidating')
     ?? concepts[0];
@@ -49,6 +54,8 @@ export function AlmanacBookSpines({ concepts, subjects, todayConceptIds }: Alman
   const activeRow = (hoveredId ? conceptById.get(hoveredId) : undefined)
     ?? (pinnedId ? conceptById.get(pinnedId) : undefined)
     ?? fallbackRow;
+  const activePromotion = activeRow ? lighting.recent.get(activeRow.conceptId) ?? null : null;
+  const activePulsing = activeRow ? lighting.pulsing.has(activeRow.conceptId) : false;
 
   return (
     <aside className="almanac-shelf" aria-labelledby="almanac-shelf-title">
@@ -85,15 +92,15 @@ export function AlmanacBookSpines({ concepts, subjects, todayConceptIds }: Alman
                   const isPinned = pinnedId === row.conceptId;
                   const isActive = activeRow?.conceptId === row.conceptId;
                   return (
-                    <button
+                    <ConceptLightButton
                       key={row.conceptId}
-                      type="button"
-                      className={[
-                        'almanac-bead',
-                        `is-${row.state}`,
-                        isToday ? 'is-today' : '',
-                        isActive ? 'is-active' : '',
-                      ].filter(Boolean).join(' ')}
+                      variant="spine"
+                      conceptId={row.conceptId}
+                      state={row.state}
+                      isToday={isToday}
+                      isActive={isActive}
+                      pulsing={lighting.pulsing.has(row.conceptId)}
+                      promoted={lighting.recent.has(row.conceptId)}
                       aria-label={describeConcept(row, isToday)}
                       aria-pressed={isPinned}
                       title={row.name}
@@ -121,6 +128,9 @@ export function AlmanacBookSpines({ concepts, subjects, todayConceptIds }: Alman
             <span className={`almanac-colophon-state is-${activeRow.state}`}>
               {STATE_LABELS[activeRow.state]}
             </span>
+            {activePromotion && (
+              <ConceptPromotionBadge promotion={activePromotion} pulsing={activePulsing} compact />
+            )}
             <span className="almanac-colophon-nums">
               已练 {activeRow.attemptedQuestions}/{activeRow.questionCount} 题
               {activeRow.cardCount > 0 ? ` · 卡片 ${activeRow.cardCount}` : ''}
@@ -139,12 +149,12 @@ export function AlmanacBookSpines({ concepts, subjects, todayConceptIds }: Alman
       <ul className="almanac-bead-legend" aria-label="书脊珠色图例">
         {[...STATE_ORDER].reverse().map((state) => (
           <li key={state}>
-            <i className={`almanac-bead is-${state}`} aria-hidden="true" />
+            <ConceptLightDot variant="spine" state={state} />
             <span>{STATE_LABELS[state]}</span>
           </li>
         ))}
         <li>
-          <i className="almanac-bead is-unstarted is-today" aria-hidden="true" />
+          <ConceptLightDot variant="spine" state="unstarted" isToday />
           <span>今日涉及</span>
         </li>
       </ul>

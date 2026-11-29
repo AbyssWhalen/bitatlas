@@ -215,4 +215,54 @@ describe('CardReviewPage reading layer and keyboard flow', () => {
     expect(screen.getByText(/记忆卡 · 循环队列判满/)).toBeVisible();
     expect(screen.getByRole('link', { name: '回到今日任务 →' })).toBeVisible();
   });
+
+  it('shows deterministic schedule hints on rating buttons matching real replayCardSchedule results', async () => {
+    const user = userEvent.setup();
+    renderCardReview();
+    await user.click(screen.getByRole('button', { name: '查看解释' }));
+
+    // Fresh card: 忘记/模糊 retry in-round + tomorrow; 记得 schedules next-day consolidation.
+    expect(screen.getByRole('button', { name: /^忘记$/u })).toHaveTextContent('本轮重练 · 次日');
+    expect(screen.getByRole('button', { name: /^模糊$/u })).toHaveTextContent('本轮重练 · 次日');
+    expect(screen.getByRole('button', { name: /^记得$/u })).toHaveTextContent('次日巩固');
+    cleanup();
+
+    // Card with a prior clean pass on an earlier day advances to a 3-day spaced interval.
+    learningState.events = [
+      {
+        id: 'ev-prior-clean',
+        sessionId: 'round-0',
+        cardId: 'card-queue',
+        cardVersion: '1.0',
+        rating: 1,
+        ordinal: 1,
+        queueIndex: 0,
+        reviewedAt: '2026-11-20T02:00:00.000Z',
+        activeDurationMs: 900,
+      },
+    ];
+    renderCardReview();
+    await user.click(screen.getByRole('button', { name: '查看解释' }));
+    expect(screen.getByRole('button', { name: /^记得$/u })).toHaveTextContent('进入间隔 · 3 天');
+    cleanup();
+
+    // Card already rated 忘记/模糊 earlier today stays capped to next day even when pressing 记得.
+    learningState.events = [
+      ...learningState.events,
+      {
+        id: 'ev-today-fuzzy',
+        sessionId: 'round-1',
+        cardId: 'card-queue',
+        cardVersion: '1.0',
+        rating: 0.5,
+        ordinal: 1,
+        queueIndex: 0,
+        reviewedAt: new Date().toISOString(),
+        activeDurationMs: 900,
+      },
+    ];
+    renderCardReview();
+    await user.click(screen.getByRole('button', { name: '查看解释' }));
+    expect(screen.getByRole('button', { name: /^记得$/u })).toHaveTextContent('完成本轮 · 次日');
+  });
 });

@@ -6,6 +6,7 @@ import { aggregateStats, buildPersistentDailyPlan, overlayManualMastery, project
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ConceptStateRow, SubjectStateCounts } from '../app/concept-register';
 import { useStudy } from '../app/StudyContext';
+import { resetConceptLighting, syncConceptStates } from '../components/concept-lighting';
 import { resetSeenDoneTickets } from '../components/today-interactions';
 import { DashboardPage } from './DashboardPage';
 
@@ -69,6 +70,7 @@ beforeEach(() => {
   registerMock.weeklyStudyDays = 0;
   delete document.documentElement.dataset.skin;
   resetSeenDoneTickets();
+  resetConceptLighting();
   study();
 });
 
@@ -76,6 +78,7 @@ afterEach(() => {
   cleanup();
   delete document.documentElement.dataset.skin;
   resetSeenDoneTickets();
+  resetConceptLighting();
   vi.restoreAllMocks();
   vi.useRealTimers();
 });
@@ -409,5 +412,39 @@ describe('dashboard block 2 interactions and almanac layout', () => {
       'href',
       '/knowledge?subject=operating-systems&node=os.files.disk',
     );
+  });
+
+  it('reuses concept lighting on almanac book spine beads when a concept promotes', () => {
+    syncConceptStates([
+      { conceptId: 'ds.foundations.queue', name: '队列与循环队列', state: 'unstarted' },
+    ]);
+    registerMock.concepts = [
+      {
+        conceptId: 'ds.foundations.queue',
+        name: '队列与循环队列',
+        subject: 'data-structures',
+        state: 'practicing',
+        questionCount: 7,
+        attemptedQuestions: 1,
+        cardCount: 1,
+        dueCards: 0,
+        labIds: [],
+        lastActivityAt: '2026-10-04T10:00:00+08:00',
+      },
+    ];
+    registerMock.subjects = [
+      { subject: 'data-structures', unstarted: 0, practicing: 1, consolidating: 0, stable: 0 },
+      { subject: 'computer-organization', unstarted: 0, practicing: 0, consolidating: 0, stable: 0 },
+      { subject: 'operating-systems', unstarted: 0, practicing: 0, consolidating: 0, stable: 0 },
+      { subject: 'computer-networks', unstarted: 0, practicing: 0, consolidating: 0, stable: 0 },
+    ];
+    document.documentElement.dataset.skin = 'almanac';
+
+    renderDashboard();
+    const shelf = screen.getByRole('complementary', { name: /四科藏书脊/ });
+    const bead = shelf.querySelector<HTMLButtonElement>('[data-concept="ds.foundations.queue"]');
+    expect(bead).toHaveClass('almanac-bead', 'is-practicing', 'is-concept-lit', 'is-concept-promoted');
+    expect(shelf).toHaveTextContent('升阶');
+    expect(shelf).toHaveTextContent('未开始 → 练习中');
   });
 });

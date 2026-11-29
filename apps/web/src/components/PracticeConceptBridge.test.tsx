@@ -5,6 +5,7 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { LearningContext, empty } from '../app/LearningContext';
+import { resetConceptLighting, syncConceptStates } from './concept-lighting';
 import { PracticeConceptBridge } from './PracticeConceptBridge';
 
 const question2024: Question = {
@@ -138,7 +139,10 @@ vi.mock('./LazyContentRenderer', () => ({
 }));
 
 describe('PracticeConceptBridge', () => {
-  afterEach(cleanup);
+  afterEach(() => {
+    cleanup();
+    resetConceptLighting();
+  });
 
   it('renders 4-state concept info without percentages, expands unreviewed AI short article, and falls back to concept lab on non-2009 questions', async () => {
     const user = userEvent.setup();
@@ -199,5 +203,50 @@ describe('PracticeConceptBridge', () => {
     expect(region).toHaveTextContent('关联概念：ALU 与加减乘除');
     expect(region).toHaveTextContent('已练 1 / 1 题 · 记忆卡 0 张');
     expect(screen.queryByText(/展开概念短讲解/)).not.toBeInTheDocument();
+  });
+
+  it('lights up and announces a concept promotion when state upgrades from pre-submit baseline', () => {
+    syncConceptStates([
+      { conceptId: 'co.data.integer', name: '整数编码、扩展与溢出', state: 'unstarted' },
+      { conceptId: 'co.data.alu', name: 'ALU 与加减乘除', state: 'unstarted' },
+    ]);
+
+    render(
+      <MemoryRouter>
+        <LearningContext.Provider
+          value={{
+            ...empty,
+            pack: samplePack,
+            plan: null,
+            loading: false,
+            error: '',
+            evidence: [
+              {
+                id: 'ev-1',
+                sessionId: 'sess-1',
+                questionId: 'cn408-2024-q12',
+                questionContentVersion: '2024.0',
+                hintsUsed: 0,
+                evidenceFromStart: true,
+                firstResponse: { type: 'choice', optionId: 'A' },
+                activeDurationMs: 30_000,
+                attemptId: 'att-wrong',
+                mistakeNote: '',
+                revision: 1,
+                updatedAt: '2026-11-25T01:01:00.000Z',
+              },
+            ],
+          }}
+        >
+          <PracticeConceptBridge question={question2024} onOpenLab={vi.fn()} />
+        </LearningContext.Provider>
+      </MemoryRouter>,
+    );
+
+    const region = screen.getByRole('region', { name: '关联概念与巩固' });
+    expect(region).toHaveClass('is-promoted');
+    expect(region).toHaveTextContent('升阶');
+    expect(region).toHaveTextContent('未开始 → 练习中');
+    expect(region.querySelector('.rl-concept-bit')).toHaveClass('is-concept-lit', 'is-concept-promoted');
   });
 });

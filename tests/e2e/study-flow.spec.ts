@@ -366,8 +366,10 @@ test('persists a response, note and bookmark through review, stats and backup re
 
   await page.getByRole('button', { name: '提交答案' }).click();
   const answerStatus = page.getByRole('status');
+  await expect(answerStatus).toContainText('订正');
   await expect(answerStatus).toContainText('回答错误');
-  await expect(answerStatus).toContainText('正确选项 B');
+  await expect(answerStatus).toContainText('你选了 A');
+  await expect(answerStatus).toContainText('正解 B');
   await expect(answerStatus).toBeFocused();
   await expect(page.locator('.palette-heading strong')).toHaveText('1/1');
 
