@@ -5,10 +5,12 @@ import { VitePWA } from 'vite-plugin-pwa';
 import { viteStaticCopy } from 'vite-plugin-static-copy';
 import { PRODUCT_DESCRIPTION, PRODUCT_NAME, PRODUCT_SHORT_NAME } from './src/app/brand';
 import { PDF_JS_CACHE_NAME } from './src/app/pdf-cache';
+import { SKINS } from './src/components/skin';
 
 const pdfJsRoot = normalizePath(fileURLToPath(new URL('../../node_modules/pdfjs-dist', import.meta.url)));
 
 export default defineConfig(({ mode }) => ({
+  define: { 'import.meta.env.BITATLAS_SKINS': JSON.stringify(SKINS) },
   publicDir: mode === 'server' ? false : 'public',
   server: { proxy: { '/api': 'http://127.0.0.1:4310' } },
   build: {

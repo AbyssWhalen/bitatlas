@@ -1,10 +1,20 @@
 # HANDOFF
 
+## 2026-11-29 · 界面主题切换机制（本地，未发布）
+
+- 设置页与顶栏昼夜按钮左侧的调色盘共用 `data-skin`；经典默认，朱墨可选。`apps/web/src/components/skin.ts` 同时提供选项及首帧用色。样式由另一成员负责，未在此任务中修改或验收。
+- 定向 Vitest 3 文件、28/28，`typecheck` 与 `lint` 通过（命令见 `notes.md`）。接续：组长整合样式时核对朱墨的昼夜 `theme-color`，并验收真实构建与页面外观。
+
 ## 明天续接
 
 - 线上：应用 20261125-77725ddd；学习包 2026.11.26.1。内容：156 卡、47 篇讲解、2024 与 2025 共 80 条补充解析、2023 Q40 勘误。
-- 下一步优先：可切换主题，方案见 docs/ui/theme-system-plan-2026-11-25.md。默认保持经典主题，首个可切换主题为朱墨算经，特色互动在所有主题都加。按方案分块实施，前端交给 Claude 或 Gemini。
-- 其他待办：复核队列 docs/review-queue.md 由维护者安排其他 AI 复核；独立 AI 复核视同人工复核，例如 2009 题目复核通过后可开放正式模考。另有 55 个概念缺短讲解。
+- 下一步优先：可切换主题，方案见 docs/ui/theme-system-plan-2026-11-25.md。默认保持经典主题，首个可切换主题为朱墨算经，特色互动在所有主题都加。按方案分块实施，前端交给 Gemini。
+- **进行中（2026-11-29）**：
+  - 主题第 1 块**已完成并提交**：GPT 做了切换机制（`skin.ts`、首帧脚本、设置页、顶栏调色盘），Gemini 做了朱墨皮肤（`styles/skins/almanac.css`，`--bone` 白天 `#F5EDE0`、夜间 `#120E0C`）。约定：`<html data-skin="classic|almanac">`，偏好存 `localStorage` 的 `bitatlas.ui.skin`。截图在 `output/ui-almanac-2026-11-29/`。还没部署到 GCP，等 2009 模考改动后一起发布。
+  - 第 2 块（今日页签名组件和共用互动）的思路见 Gemini 第 1 块交付里的建议：三栏首屏、签单直达和盖印动效、七日习印、书脊概念珠。开工前先和维护者确认模型。
+- **阻塞（2026-11-29）：2009 正式模考未开放。** 维护者已采纳 47/47 来源核对（含 Q44）及本地自评分规则，无须重审。只改版本、不改题面，旧错答便不再计入新版本的进度、错题和复习日程，现有 47 条概念映射也不再匹配。本地题包仍是 `2009.0-draft.3`，本次未连接生产、未发布。
+  - 接续：先决定仅变更审核状态时如何保留题面身份，以及如何兼容在线旧客户端。通过旧错答、日程、未完会话和概念映射的续接验证后，再改题包、模考文案并发布。复现数据和代码位置见 [notes.md](notes.md#2009-题包升版兼容性预检2026-11-29)。
+- 其他待办：复核队列 docs/review-queue.md 中其余待复核项由维护者安排其他 AI 复核。另有 55 个概念缺短讲解。
 - 原则：按 AGENTS.md 顶部“项目定位与投入原则”执行，验证与改动相称。
 - 协作工具（2026-11-26）：维护者改用 T3 Code，AionUi 的团队、任务板和成员编号不再使用，接续以本文件、notes.md 和 AGENTS.md 为准。在主目录工作，不要给本项目开 worktree：worktree 里没有被忽略的 `local-data/`（发布用的运维配置）、`node_modules` 和 `output/`，发布会失败。T3 的一键提交会自动生成说明，本项目提交不得带 AI 署名，推送前先扫描。
 - T3 接续（2026-11-29，维护者确定）：
@@ -12,7 +22,7 @@
   - **起子线程的规矩**：`isolation` 一律 `shared`；并行子任务的文件范围不能重叠；提交只由组长做。成员直接用模型名称呼，不再用咖啡名。
   - **分工与线路**：
     - 主要代码任务：GPT，`magpie-codex` 的 `chatflowsai/gpt-6.2-astra` 或 `gpt-6-astra`，思考 xhigh 或 max。
-    - 前端与 UI：组长和 Gemini。Gemini 优先用维护者 Google 账号登录的 `antigravity` / `gemini-4-neon`，思考 xhigh；额度用完再换 `antigravity-magpie` 的 dudu 或 anyrouter。
+    - 前端与 UI：主要由 Gemini 做，组长负责统筹和简单检查。Gemini 优先用维护者 Google 账号登录的 `antigravity` / `gemini-4-neon`，思考 xhigh；额度用完再换 `antigravity-magpie` 的 dudu 或 anyrouter。
     - 体力活（清单、机械修改）：DeepSeek，`pi` / `deepseek-v4.1-flash-1017`，思考 max。不派技术性高的任务，产出要抽查。GLM 已停用。
   - 旧组长会话已由 T3 导入并归档，原始 jsonl 已删除。
 - 整理（2026-11-26）：`output/` 的测试与构建中间产物已清理，旧检查点移到 `docs/history/`。记录和留给维护者的后续清理项见 [docs/history/cleanup-2026-11-26.md](docs/history/cleanup-2026-11-26.md)。

@@ -7,24 +7,29 @@
     <script>
       (() => {
         const root = document.documentElement;
+        const skins = %BITATLAS_SKINS%;
+        const findSkin = (value) => skins.find(({ id }) => id === value) ?? skins[0];
         const media = window.matchMedia('(prefers-color-scheme: dark)');
-        const readPreference = () => {
-          try { return localStorage.getItem('bitatlas.ui.theme'); } catch { return null; }
+        const readPreference = (key) => {
+          try { return localStorage.getItem(key); } catch { return null; }
         };
         const resolveTheme = () => {
-          const value = readPreference();
+          const value = readPreference('bitatlas.ui.theme');
           return value === 'day' || value === 'night' ? value : media.matches ? 'night' : 'day';
         };
+        const resolveSkin = () => findSkin(readPreference('bitatlas.ui.skin')).id;
         const updateMeta = () => {
-          const color = root.dataset.theme === 'night' ? '#161615' : '#ECECE7';
+          const color = findSkin(root.dataset.skin).colors[root.dataset.theme === 'night' ? 'night' : 'day'];
           document.querySelector('meta[name="theme-color"]').setAttribute('content', color);
         };
         root.dataset.theme = resolveTheme();
+        root.dataset.skin = resolveSkin();
         updateMeta();
-        new MutationObserver(updateMeta).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+        new MutationObserver(updateMeta).observe(root, { attributes: true, attributeFilter: ['data-theme', 'data-skin'] });
         media.addEventListener('change', () => { root.dataset.theme = resolveTheme(); });
         window.addEventListener('storage', (event) => {
           if (event.key === 'bitatlas.ui.theme' || event.key === null) root.dataset.theme = resolveTheme();
+          if (event.key === 'bitatlas.ui.skin' || event.key === null) root.dataset.skin = resolveSkin();
         });
       })();
     </script>

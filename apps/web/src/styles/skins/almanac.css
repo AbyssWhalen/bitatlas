@@ -1,0 +1,924 @@
+/*
+ * BitAtlas Skin: 朱墨算经 (Vermilion Monograph / Almanac)
+ * Scope: strictly under :root[data-skin="almanac"] so the default classic skin is untouched.
+ * Layer 1 (Tokens & Editorial Surface): Xuan paper ground, cinnabar/malachite/ochre mineral
+ * pigments, Song/Serif headings, subtle ruled texture, perforated ledger lines, and crisp rules.
+ * Lab exhibit canvases (.lab-exhibit-canvas) keep their dark instrument tokens untouched.
+ */
+
+/* ==========================================================================
+   1. Semantic Tokens — Day Edition (宣纸白昼)
+   ========================================================================== */
+
+:root[data-skin="almanac"] {
+  --bone: #F5EDE0;
+  --paper: #FBF7F0;
+  --paper-2: #EAE0CE;
+  --ink: #261E18;
+  --ink-strong: #17120E;
+  --muted: #57493C;
+  --line: #C7B89E;
+  --signal: #B52315;
+  --signal-ink: #FFFDF9;
+  --signal-text: #A82013;
+  --ok-text: #0F5E3E;
+  --warn-text: #734B00;
+  --lit: #0F5E3E;
+  --lit-ink: #FFFDF9;
+  --off: #E0D4BF;
+  --theme-color-scheme: light;
+
+  --radius-sm: 1px;
+  --radius-md: 2px;
+  --radius-lg: 2px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --shadow: 0 6px 20px rgba(42, 33, 27, 0.12);
+  --shadow-xs: 0 1px 0 rgba(42, 33, 27, 0.08);
+  --shadow-sm: 0 2px 0 rgba(42, 33, 27, 0.11);
+  --shadow-md: 0 8px 24px rgba(42, 33, 27, 0.14), 0 1px 0 rgba(42, 33, 27, 0.12);
+
+  /* Almanac-only auxiliary tokens */
+  --almanac-rule-heavy: #2A211B;
+  --almanac-cinnabar-wash: #F9E3DF;
+  --almanac-ochre-wash: #F3E7CC;
+  --almanac-malachite-wash: #DFF2E9;
+  --almanac-ruled-line: rgba(120, 95, 65, 0.055);
+  --almanac-paper-glow: rgba(255, 250, 240, 0.55);
+
+  --almanac-font-serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STZhongsong", "STSong", "SimSun", Georgia, serif;
+  --almanac-font-num: "Bodoni MT", "Didot", "Constantia", Georgia, "Times New Roman", serif;
+  --almanac-font-kaiti: "LXGW WenKai", "STKaiti", "KaiTi", "Kaiti SC", "STFangsong", serif;
+  --almanac-font-sans: "Noto Sans SC", "Source Han Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, sans-serif;
+
+  font-family: var(--almanac-font-sans);
+}
+
+/* ==========================================================================
+   2. Semantic Tokens — Night Edition (乌金夜卷)
+   ========================================================================== */
+
+:root[data-skin="almanac"][data-theme="night"] {
+  --bone: #120E0C;
+  --paper: #1C1613;
+  --paper-2: #251D19;
+  --ink: #EDE3D7;
+  --ink-strong: #F7EFE6;
+  --muted: #BFAEA0;
+  --line: #3D3129;
+  --signal: #FF806E;
+  --signal-ink: #1F0906;
+  --signal-text: #FF8573;
+  --ok-text: #5EE0A0;
+  --warn-text: #F0C05A;
+  --lit: #5EE0A0;
+  --lit-ink: #061F13;
+  --off: #2C231E;
+  --theme-color-scheme: dark;
+
+  --shadow: 0 10px 28px rgba(0, 0, 0, 0.52);
+  --shadow-xs: 0 1px 0 rgba(0, 0, 0, 0.45);
+  --shadow-sm: 0 2px 0 rgba(0, 0, 0, 0.55);
+  --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.62), 0 0 0 1px rgba(214, 195, 174, 0.1);
+
+  --almanac-rule-heavy: #D6C3AE;
+  --almanac-cinnabar-wash: #2E1815;
+  --almanac-ochre-wash: #2B2212;
+  --almanac-malachite-wash: #122B20;
+  --almanac-ruled-line: rgba(214, 195, 174, 0.045);
+  --almanac-paper-glow: rgba(240, 192, 90, 0.035);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-skin="almanac"]:not([data-theme]) {
+    --bone: #120E0C;
+    --paper: #1C1613;
+    --paper-2: #251D19;
+    --ink: #EDE3D7;
+    --ink-strong: #F7EFE6;
+    --muted: #BFAEA0;
+    --line: #3D3129;
+    --signal: #FF806E;
+    --signal-ink: #1F0906;
+    --signal-text: #FF8573;
+    --ok-text: #5EE0A0;
+    --warn-text: #F0C05A;
+    --lit: #5EE0A0;
+    --lit-ink: #061F13;
+    --off: #2C231E;
+    --theme-color-scheme: dark;
+
+    --shadow: 0 10px 28px rgba(0, 0, 0, 0.52);
+    --shadow-xs: 0 1px 0 rgba(0, 0, 0, 0.45);
+    --shadow-sm: 0 2px 0 rgba(0, 0, 0, 0.55);
+    --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.62), 0 0 0 1px rgba(214, 195, 174, 0.1);
+
+    --almanac-rule-heavy: #D6C3AE;
+    --almanac-cinnabar-wash: #2E1815;
+    --almanac-ochre-wash: #2B2212;
+    --almanac-malachite-wash: #122B20;
+    --almanac-ruled-line: rgba(214, 195, 174, 0.045);
+    --almanac-paper-glow: rgba(240, 192, 90, 0.035);
+  }
+}
+
+/* ==========================================================================
+   3. Xuan Paper Ground & Subtle Ruled Grain (宣纸细格纹理)
+   ========================================================================== */
+
+:root[data-skin="almanac"] body,
+:root[data-skin="almanac"] .shell-v2 .main-area,
+:root[data-skin="almanac"] .practice-shell.rl-practice,
+:root[data-skin="almanac"] .page.card-review-page.rl-card-page,
+:root[data-skin="almanac"] .sec-auth-shell,
+:root[data-skin="almanac"] .mock-overview-page {
+  background-color: var(--bone);
+  background-image:
+    radial-gradient(1100px 520px at 14% 0%, var(--almanac-paper-glow), transparent 72%),
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 35px,
+      var(--almanac-ruled-line) 35px,
+      var(--almanac-ruled-line) 36px
+    );
+  background-size: 100% 100%, 100% 36px;
+}
+
+/* ==========================================================================
+   4. Editorial Typography (宋体标题、典籍数字、阅读正文)
+   ========================================================================== */
+
+:root[data-skin="almanac"] h1,
+:root[data-skin="almanac"] h2,
+:root[data-skin="almanac"] h3,
+:root[data-skin="almanac"] .today-statement,
+:root[data-skin="almanac"] .sec-statement,
+:root[data-skin="almanac"] .topbar .brand-block strong,
+:root[data-skin="almanac"] .sec-auth-brand h1 {
+  font-family: var(--almanac-font-serif);
+  font-synthesis: weight;
+}
+
+:root[data-skin="almanac"] h1,
+:root[data-skin="almanac"] h2 {
+  letter-spacing: 0.03em;
+}
+
+:root[data-skin="almanac"] .today-statement,
+:root[data-skin="almanac"] .sec-statement {
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+:root[data-skin="almanac"] .today-statement b,
+:root[data-skin="almanac"] .sec-statement b {
+  font-family: var(--almanac-font-num);
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  padding-inline: 0.04em;
+}
+
+:root[data-skin="almanac"] .today-statement .today-figure,
+:root[data-skin="almanac"] .sec-statement .today-figure {
+  font-family: var(--almanac-font-num);
+  font-weight: 700;
+}
+
+:root[data-skin="almanac"] .metric-grid article strong,
+:root[data-skin="almanac"] .data-summary article strong,
+:root[data-skin="almanac"] .knowledge-score strong,
+:root[data-skin="almanac"] .task-count {
+  font-family: var(--almanac-font-num);
+  font-weight: 700;
+}
+
+/* Monograph exam prose in reading layer (keep code/tables/math untouched) */
+:root[data-skin="almanac"] .rl-reading .rl-stem-content .content-blocks p,
+:root[data-skin="almanac"] .rl-flashcard .rl-card-front .content-blocks p {
+  font-family: var(--almanac-font-serif);
+  line-height: 1.88;
+}
+
+/* Protect dark instrument lab canvases from editorial serif heading overrides */
+:root[data-skin="almanac"] .lab-exhibit-canvas {
+  font-family: Inter, "Segoe UI", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+}
+
+:root[data-skin="almanac"] .lab-exhibit-canvas h1,
+:root[data-skin="almanac"] .lab-exhibit-canvas h2,
+:root[data-skin="almanac"] .lab-exhibit-canvas h3 {
+  font-family: inherit;
+  letter-spacing: 0;
+}
+
+/* ==========================================================================
+   5. Running Header & Navigation (古籍书眉与朱砂印章顶栏)
+   ========================================================================== */
+
+:root[data-skin="almanac"] .topbar {
+  background: var(--paper);
+  border-bottom: 2px solid var(--almanac-rule-heavy);
+  box-shadow: 0 2px 0 var(--paper), 0 3px 0 var(--line);
+}
+
+:root[data-skin="almanac"] .topbar .brand-block strong {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+:root[data-skin="almanac"] .topbar .brand-mark,
+:root[data-skin="almanac"] .sec-auth-mark {
+  border-radius: 2px;
+  border: 1.5px solid var(--signal);
+  padding: 1px;
+  background: var(--almanac-cinnabar-wash);
+  transform: rotate(-2deg);
+}
+
+:root[data-skin="almanac"] .topnav {
+  gap: 4px;
+}
+
+:root[data-skin="almanac"] .topnav .keycap {
+  border-radius: 2px;
+  border: 1px solid transparent;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--almanac-font-serif);
+  font-synthesis: weight;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+:root[data-skin="almanac"] .topnav .keycap:hover {
+  color: var(--signal-text);
+  background: transparent;
+  border-color: transparent;
+  border-bottom-color: var(--line);
+}
+
+:root[data-skin="almanac"] .topnav .keycap:active {
+  transform: translateY(1px);
+  border-bottom-width: 2px;
+  margin-bottom: 0;
+}
+
+:root[data-skin="almanac"] .topnav .keycap.active {
+  color: var(--signal-text);
+  background: var(--almanac-cinnabar-wash);
+  border-color: transparent;
+  border-bottom-color: var(--signal);
+}
+
+:root[data-skin="almanac"] .topnav .keycap kbd {
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--paper-2);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+:root[data-skin="almanac"] .topnav .keycap.active kbd {
+  border-color: color-mix(in srgb, var(--signal) 55%, var(--line));
+  background: var(--paper);
+  color: var(--signal-text);
+}
+
+:root[data-skin="almanac"] .topnav-menu {
+  border: 1.5px solid var(--almanac-rule-heavy);
+  border-radius: 2px;
+  background: var(--paper);
+  box-shadow: var(--shadow-md);
+}
+
+:root[data-skin="almanac"] .topnav-menu a {
+  border-radius: 2px;
+  font-family: var(--almanac-font-serif);
+  font-weight: 700;
+}
+
+:root[data-skin="almanac"] .topnav-menu a.active {
+  background: var(--almanac-cinnabar-wash);
+  color: var(--signal-text);
+  box-shadow: inset 3px 0 0 var(--signal);
+}
+
+:root[data-skin="almanac"] .topbar-icon,
+:root[data-skin="almanac"] .reading-size select {
+  border-radius: 2px;
+  border-color: var(--line);
+}
+
+:root[data-skin="almanac"] .topbar-icon:hover,
+:root[data-skin="almanac"] .reading-size select:hover {
+  border-color: var(--almanac-rule-heavy);
+  background: var(--paper-2);
+}
+
+:root[data-skin="almanac"] .status-chip i {
+  border-radius: 1px;
+  border-color: var(--almanac-rule-heavy);
+}
+
+/* ==========================================================================
+   6. Editorial Mastheads, Panels, Borders & Shadows (报头与卷册边框)
+   ========================================================================== */
+
+:root[data-skin="almanac"] .today-hero,
+:root[data-skin="almanac"] .sec-header,
+:root[data-skin="almanac"] .page-header,
+:root[data-skin="almanac"] .lab-exhibit-header {
+  padding-bottom: 18px;
+  border-bottom: 2px solid var(--almanac-rule-heavy);
+}
+
+:root[data-skin="almanac"] .today-hero h1,
+:root[data-skin="almanac"] .sec-header h1,
+:root[data-skin="almanac"] .lab-exhibit-kicker {
+  color: var(--signal-text);
+  font-family: var(--almanac-font-serif);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+:root[data-skin="almanac"] .eyebrow {
+  color: var(--muted);
+  letter-spacing: 0.14em;
+}
+
+:root[data-skin="almanac"] .eyebrow::before {
+  width: 7px;
+  height: 7px;
+  background: var(--signal);
+  transform: rotate(45deg);
+}
+
+/* Secondary & repeated ledger sheets: quiet 1px hairline border so pages breathe */
+:root[data-skin="almanac"] .sec-panel,
+:root[data-skin="almanac"] .study-panel,
+:root[data-skin="almanac"] .backup-band.sec-band,
+:root[data-skin="almanac"] .questions-page.sec-questions .filter-band.sec-filter-panel,
+:root[data-skin="almanac"] .filter-band,
+:root[data-skin="almanac"] .storage-facts.sec-facts-list,
+:root[data-skin="almanac"] .question-list.sec-q-list,
+:root[data-skin="almanac"] .document-list.sec-doc-list,
+:root[data-skin="almanac"] .mock-rule-grid,
+:root[data-skin="almanac"] .mock-history-list,
+:root[data-skin="almanac"] .mock-empty-state,
+:root[data-skin="almanac"] .lab-exhibit-page .lab-section-nav,
+:root[data-skin="almanac"] .lab-exhibit-page .lab-tabs,
+:root[data-skin="almanac"] .pwa-update-notice {
+  border-radius: 2px;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-xs);
+}
+
+:root[data-skin="almanac"] .backup-band.sec-band.sec-band-alert {
+  border-left: 3px solid var(--signal-text);
+}
+
+/* Primary anchor boards: heavy editorial top rule (declared after .study-panel so it wins) */
+:root[data-skin="almanac"] .task-board,
+:root[data-skin="almanac"] .register,
+:root[data-skin="almanac"] .knowledge-graph-panel,
+:root[data-skin="almanac"] .knowledge-detail-panel,
+:root[data-skin="almanac"] .study-panel.flashcard.rl-flashcard,
+:root[data-skin="almanac"] .study-panel.rl-card-summary,
+:root[data-skin="almanac"] .study-panel.sec-auth-card,
+:root[data-skin="almanac"] .lab-exhibit-control-card,
+:root[data-skin="almanac"] .lab-exhibit-steps .step-explorer {
+  border-radius: 2px;
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--almanac-rule-heavy);
+  box-shadow: var(--shadow-xs);
+}
+
+/* Keep the bottom explore strip open and double-ruled like a colophon */
+:root[data-skin="almanac"] .study-panel.today-explore {
+  border: 0;
+  border-top: 4px double var(--almanac-rule-heavy);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+:root[data-skin="almanac"] .metric-grid article,
+:root[data-skin="almanac"] .data-summary article,
+:root[data-skin="almanac"] .more-grid.sec-more-grid a.sec-more-card,
+:root[data-skin="almanac"] .review-page.sec-review .memory-preview.sec-card-item {
+  border-radius: 2px;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-xs);
+}
+
+:root[data-skin="almanac"] .metric-grid article:hover,
+:root[data-skin="almanac"] .data-summary article:hover,
+:root[data-skin="almanac"] .more-grid.sec-more-grid a.sec-more-card:hover {
+  border-color: var(--almanac-rule-heavy);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Crisp editorial corners for controls, inputs, notices & chips */
+:root[data-skin="almanac"] .search-field,
+:root[data-skin="almanac"] .select-field,
+:root[data-skin="almanac"] .segmented-control,
+:root[data-skin="almanac"] .sec-mode-switch,
+:root[data-skin="almanac"] .sec-mode-tab,
+:root[data-skin="almanac"] .sec-tab-badge,
+:root[data-skin="almanac"] .sec-schema-tag,
+:root[data-skin="almanac"] .sec-more-icon,
+:root[data-skin="almanac"] .sec-doc-icon,
+:root[data-skin="almanac"] .sec-evidence-grid > div,
+:root[data-skin="almanac"] .sec-concept-pill,
+:root[data-skin="almanac"] .sec-inline-alert,
+:root[data-skin="almanac"] .sec-inline-status,
+:root[data-skin="almanac"] .status-message,
+:root[data-skin="almanac"] .shell-v2 .content-unavailable-banner,
+:root[data-skin="almanac"] .task-complete-banner,
+:root[data-skin="almanac"] .rl-banner,
+:root[data-skin="almanac"] .hint-panel.rl-hint-panel,
+:root[data-skin="almanac"] .rl-badges span,
+:root[data-skin="almanac"] .rl-concept-state-badge,
+:root[data-skin="almanac"] .rl-concept-tab,
+:root[data-skin="almanac"] .rl-mistake-panel,
+:root[data-skin="almanac"] .rl-mistake-note-input,
+:root[data-skin="almanac"] .rl-card-phase,
+:root[data-skin="almanac"] .register-filter-chip,
+:root[data-skin="almanac"] .knowledge-page .knowledge-quota-control,
+:root[data-skin="almanac"] .knowledge-page .knowledge-detail-panel .evidence-question-list a,
+:root[data-skin="almanac"] .subject-tag.sec-subject-chip,
+:root[data-skin="almanac"] .mastery-chip,
+:root[data-skin="almanac"] .study-panel input,
+:root[data-skin="almanac"] .study-panel select,
+:root[data-skin="almanac"] .study-panel textarea,
+:root[data-skin="almanac"] .comprehensive-response.rl-comprehensive textarea,
+:root[data-skin="almanac"] .study-tools.rl-tools textarea,
+:root[data-skin="almanac"] .score-field.rl-score-field input,
+:root[data-skin="almanac"] .source-modal.rl-source-modal,
+:root[data-skin="almanac"] .source-pages.rl-source-pages > div,
+:root[data-skin="almanac"] .rl-lightbox-img,
+:root[data-skin="almanac"] .rl-lightbox-crop-frame,
+:root[data-skin="almanac"] .rl-reading .content-blocks pre,
+:root[data-skin="almanac"] .rl-reading .content-blocks .table-wrap,
+:root[data-skin="almanac"] .rl-reading .source-inline-image,
+:root[data-skin="almanac"] .lab-exhibit-return-bar,
+:root[data-skin="almanac"] .lab-exhibit-notice,
+:root[data-skin="almanac"] .lab-exhibit-select,
+:root[data-skin="almanac"] .lab-exhibit-inline-select,
+:root[data-skin="almanac"] .lab-exhibit-toggle,
+:root[data-skin="almanac"] .lab-exhibit-boundary-bar,
+:root[data-skin="almanac"] .lab-exhibit-script-status,
+:root[data-skin="almanac"] .lab-exhibit-steps .step-list li,
+:root[data-skin="almanac"] .lab-exhibit-controls input,
+:root[data-skin="almanac"] .lab-exhibit-controls select,
+:root[data-skin="almanac"] .lab-exhibit-controls textarea {
+  border-radius: 2px;
+}
+
+/* ==========================================================================
+   7. Perforated Tickets & Dashed Ledger Dividers (骑缝虚线与任务签单)
+   ========================================================================== */
+
+:root[data-skin="almanac"] .task-meter,
+:root[data-skin="almanac"] .practice-progress.rl-progress,
+:root[data-skin="almanac"] .rl-card-progress,
+:root[data-skin="almanac"] .sec-accuracy-track {
+  border-radius: 1px;
+}
+
+:root[data-skin="almanac"] .task-meter span {
+  background: var(--signal);
+}
+
+:root[data-skin="almanac"] .task-board .task-list li.task-ticket {
+  border-radius: 2px;
+  border: 1px solid var(--line);
+  border-bottom: 1px dashed var(--line);
+  background: var(--bone);
+  transition: background-color 150ms var(--ease), border-color 150ms var(--ease);
+}
+
+:root[data-skin="almanac"] .task-board .task-list li.task-ticket:hover {
+  background: var(--paper);
+  border-color: var(--almanac-rule-heavy);
+}
+
+:root[data-skin="almanac"] .task-ticket .task-index {
+  padding-right: 12px;
+  border-right: 1.5px dotted var(--almanac-rule-heavy);
+  color: var(--warn-text);
+  font-family: var(--almanac-font-num);
+  font-style: italic;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+:root[data-skin="almanac"] .task-ticket.is-done .task-index {
+  color: var(--ok-text);
+}
+
+:root[data-skin="almanac"] .task-ticket .task-name {
+  font-family: var(--almanac-font-serif);
+  font-synthesis: weight;
+  font-weight: 700;
+}
+
+:root[data-skin="almanac"] .task-ticket.is-done .task-name {
+  text-decoration: line-through;
+  text-decoration-color: color-mix(in srgb, var(--signal) 55%, transparent);
+}
+
+:root[data-skin="almanac"] .task-ticket .task-state {
+  padding: 2px 7px;
+  border: 1px solid var(--line);
+  border-radius: 1px;
+  background: var(--paper);
+  font-family: var(--almanac-font-serif);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+:root[data-skin="almanac"] .task-ticket.is-due .task-state {
+  border-color: color-mix(in srgb, var(--warn-text) 55%, var(--line));
+  background: var(--almanac-ochre-wash);
+  color: var(--warn-text);
+}
+
+:root[data-skin="almanac"] .task-ticket.is-done .task-state {
+  border: 1.5px solid var(--signal);
+  background: var(--almanac-cinnabar-wash);
+  color: var(--signal-text);
+  transform: rotate(-3deg);
+}
+
+:root[data-skin="almanac"] .task-ticket.is-done .task-state::before {
+  content: none;
+}
+
+:root[data-skin="almanac"] .task-ticket.is-blocked .task-state {
+  border-style: dashed;
+  border-color: var(--signal-text);
+  background: var(--almanac-cinnabar-wash);
+  color: var(--signal-text);
+}
+
+/* Perforated / dashed horizontal rules inside ledgers, lists & tables */
+:root[data-skin="almanac"] .question-list.sec-q-list .question-row,
+:root[data-skin="almanac"] .storage-facts.sec-facts-list div,
+:root[data-skin="almanac"] .concept-evidence div,
+:root[data-skin="almanac"] .knowledge-topic-list button,
+:root[data-skin="almanac"] .document-list.sec-doc-list .document-row,
+:root[data-skin="almanac"] .rl-summary-list li,
+:root[data-skin="almanac"] .weakness-list article,
+:root[data-skin="almanac"] .mock-history-list article {
+  border-bottom-style: dashed;
+}
+
+:root[data-skin="almanac"] .question-list.sec-q-list .question-row:last-child,
+:root[data-skin="almanac"] .storage-facts.sec-facts-list div:last-child,
+:root[data-skin="almanac"] .document-list.sec-doc-list .document-row:last-child,
+:root[data-skin="almanac"] .mock-history-list article:last-child {
+  border-bottom: 0;
+}
+
+:root[data-skin="almanac"] .question-list.sec-q-list .question-number {
+  border-radius: 2px;
+  border: 1px solid var(--almanac-rule-heavy);
+  background: var(--bone);
+  color: var(--ink-strong);
+  font-family: var(--almanac-font-num);
+  font-style: italic;
+  font-size: 16px;
+}
+
+/* ==========================================================================
+   8. Buttons & Segmented Controls (朱砂印泥按钮与墨线控件)
+   ========================================================================== */
+
+:root[data-skin="almanac"] .primary-command,
+:root[data-skin="almanac"] .rl-primary-btn,
+:root[data-skin="almanac"] .rl-primary-link {
+  border-radius: 2px;
+  border-color: var(--signal);
+  background: var(--signal);
+  color: var(--signal-ink);
+  font-family: var(--almanac-font-serif);
+  font-synthesis: weight;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+:root[data-skin="almanac"] .shell-v2 .primary-command:not(:disabled),
+:root[data-skin="almanac"] .sec-page .primary-command:not(:disabled),
+:root[data-skin="almanac"] .rl-primary-btn:not(:disabled) {
+  box-shadow: 0 2px 0 var(--almanac-rule-heavy);
+}
+
+:root[data-skin="almanac"] .shell-v2 .primary-command:hover:not(:disabled),
+:root[data-skin="almanac"] .sec-page .primary-command:hover:not(:disabled),
+:root[data-skin="almanac"] .rl-primary-btn:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--signal) 86%, var(--ink-strong));
+  border-color: color-mix(in srgb, var(--signal) 86%, var(--ink-strong));
+  color: var(--signal-ink);
+}
+
+:root[data-skin="almanac"] .shell-v2 .primary-command:active:not(:disabled),
+:root[data-skin="almanac"] .sec-page .primary-command:active:not(:disabled),
+:root[data-skin="almanac"] .rl-primary-btn:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+:root[data-skin="almanac"] .secondary-command,
+:root[data-skin="almanac"] .rl-secondary-btn,
+:root[data-skin="almanac"] .rl-hint-btn,
+:root[data-skin="almanac"] .hint-command,
+:root[data-skin="almanac"] .sec-reset-btn,
+:root[data-skin="almanac"] .sec-keycap-btn,
+:root[data-skin="almanac"] .rl-icon-btn,
+:root[data-skin="almanac"] .sec-icon-btn,
+:root[data-skin="almanac"] .icon-command,
+:root[data-skin="almanac"] .source-button.rl-tool-btn,
+:root[data-skin="almanac"] .rl-back-link,
+:root[data-skin="almanac"] .rl-option-zoom-btn,
+:root[data-skin="almanac"] .lab-exhibit-page .lab-exhibit-keycap,
+:root[data-skin="almanac"] .lab-exhibit-body .lab-exhibit-keycap,
+:root[data-skin="almanac"] .question-list.sec-q-list .row-play {
+  border-radius: 2px;
+}
+
+:root[data-skin="almanac"] .secondary-command:not(:disabled),
+:root[data-skin="almanac"] .rl-secondary-btn:not(:disabled) {
+  border-color: color-mix(in srgb, var(--almanac-rule-heavy) 52%, var(--line));
+}
+
+:root[data-skin="almanac"] .secondary-command:hover:not(:disabled),
+:root[data-skin="almanac"] .rl-secondary-btn:hover:not(:disabled) {
+  border-color: var(--almanac-rule-heavy);
+  background: var(--paper-2);
+  color: var(--ink-strong);
+}
+
+:root[data-skin="almanac"] .segmented-control button.active,
+:root[data-skin="almanac"] .knowledge-page .knowledge-toolbar .segmented-control button.active,
+:root[data-skin="almanac"] .knowledge-page .knowledge-quota-control button.active,
+:root[data-skin="almanac"] .sec-mode-tab.is-active,
+:root[data-skin="almanac"] .mastery-control.rl-mastery button.active {
+  background: var(--ink-strong);
+  color: var(--paper);
+  box-shadow: inset 0 -2px 0 var(--signal);
+}
+
+:root[data-skin="almanac"] .register-filter-chip.is-active {
+  border-color: var(--signal);
+  background: var(--signal);
+  color: var(--signal-ink);
+}
+
+/* ==========================================================================
+   9. Concept Register, Subject Cards & Practice Marginalia (四科矿彩与朱批)
+   ========================================================================== */
+
+:root[data-skin="almanac"] .subject-overview-list a {
+  border-radius: 2px;
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--signal);
+  background: var(--paper);
+  box-shadow: var(--shadow-xs);
+  transition: border-color 150ms var(--ease), box-shadow 150ms var(--ease);
+}
+
+:root[data-skin="almanac"] .subject-overview-list a:hover {
+  border-color: var(--almanac-rule-heavy);
+  border-top-color: var(--signal);
+  box-shadow: var(--shadow-sm);
+}
+
+:root[data-skin="almanac"] .subject-overview-name {
+  font-family: var(--almanac-font-serif);
+  font-weight: 700;
+}
+
+/* Mineral pigment vocabulary for concept register cells & bars */
+:root[data-skin="almanac"] .register-meter span {
+  border-radius: 1px;
+}
+
+:root[data-skin="almanac"] .register-meter .is-stable {
+  background: var(--ok-text);
+}
+
+:root[data-skin="almanac"] .register-meter .is-consolidating {
+  background: var(--warn-text);
+}
+
+:root[data-skin="almanac"] .register-meter .is-practicing {
+  background: repeating-linear-gradient(90deg, var(--signal) 0 2px, transparent 2px 5px);
+}
+
+:root[data-skin="almanac"] .bit,
+:root[data-skin="almanac"] .rl-concept-bit {
+  border-radius: 1px;
+}
+
+:root[data-skin="almanac"] .bit.is-practicing {
+  border-color: var(--warn-text);
+  background: var(--almanac-ochre-wash);
+}
+
+:root[data-skin="almanac"] .bit.is-practicing::before {
+  background: var(--warn-text);
+}
+
+:root[data-skin="almanac"] .bit.is-consolidating,
+:root[data-skin="almanac"] .bit.is-stable {
+  border-color: var(--ok-text);
+}
+
+:root[data-skin="almanac"] .bit.is-today::after {
+  border-top-right-radius: 1px;
+}
+
+:root[data-skin="almanac"] .knowledge-graph-canvas {
+  border: 1.5px solid var(--almanac-rule-heavy);
+  border-radius: 2px;
+}
+
+/* Practice & Card Review Reading Surfaces */
+:root[data-skin="almanac"] .practice-topbar.rl-topbar {
+  border-bottom: 2px solid var(--almanac-rule-heavy);
+  background: color-mix(in srgb, var(--paper) 95%, transparent);
+}
+
+:root[data-skin="almanac"] .question-palette.rl-palette {
+  border-right: 1px dashed var(--line);
+}
+
+:root[data-skin="almanac"] .study-tools.rl-tools {
+  border-left: 1px dashed var(--line);
+}
+
+:root[data-skin="almanac"] .palette-grid.rl-palette-grid button {
+  border-radius: 2px;
+}
+
+:root[data-skin="almanac"] .palette-grid.rl-palette-grid button.current {
+  background: var(--signal);
+  border-color: var(--signal);
+  color: var(--signal-ink);
+}
+
+:root[data-skin="almanac"] .question-index.rl-question-num {
+  border-radius: 2px;
+  border: 1.5px solid var(--signal);
+  background: var(--almanac-cinnabar-wash);
+  color: var(--signal-text);
+  font-family: var(--almanac-font-num);
+  font-style: italic;
+  font-size: 16px;
+}
+
+:root[data-skin="almanac"] .option-list.rl-options > button.rl-option {
+  border-radius: 2px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+
+:root[data-skin="almanac"] .option-list.rl-options > button.rl-option:hover:not(:disabled) {
+  border-color: var(--almanac-rule-heavy);
+  background: var(--paper-2);
+}
+
+:root[data-skin="almanac"] .option-list.rl-options > button.rl-option > .rl-option-key {
+  border-radius: 2px;
+  font-family: var(--almanac-font-num);
+  font-weight: 700;
+}
+
+:root[data-skin="almanac"] .option-list.rl-options > button.rl-option.selected {
+  border-color: var(--almanac-rule-heavy);
+  border-width: 1.5px;
+  background: var(--paper-2);
+}
+
+:root[data-skin="almanac"] .option-list.rl-options > button.rl-option.correct {
+  border-color: var(--ok-text);
+  border-width: 1.5px;
+  background: var(--almanac-malachite-wash);
+}
+
+:root[data-skin="almanac"] .option-list.rl-options > button.rl-option.correct > .rl-option-key {
+  border-color: var(--ok-text);
+  background: var(--ok-text);
+  color: var(--lit-ink);
+}
+
+:root[data-skin="almanac"] .option-list.rl-options > button.rl-option.incorrect {
+  border-color: var(--signal);
+  border-width: 1.5px;
+  background: var(--almanac-cinnabar-wash);
+}
+
+:root[data-skin="almanac"] .option-list.rl-options > button.rl-option.incorrect > .rl-option-key {
+  border-color: var(--signal);
+  background: var(--signal);
+  color: var(--signal-ink);
+}
+
+/* Scholar's Marginalia feel for Answer & Concept Bridge Panels */
+:root[data-skin="almanac"] .answer-panel.rl-answer-panel {
+  border-radius: 2px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--almanac-rule-heavy);
+  background: var(--bone);
+  box-shadow: var(--shadow-xs);
+}
+
+:root[data-skin="almanac"] .answer-panel.rl-answer-panel:has(.incorrect-text) {
+  border-left-color: var(--signal);
+}
+
+:root[data-skin="almanac"] .answer-panel.rl-answer-panel:has(.correct-text) {
+  border-left-color: var(--ok-text);
+}
+
+:root[data-skin="almanac"] .answer-status.rl-answer-status {
+  border-bottom-style: dashed;
+}
+
+:root[data-skin="almanac"] .answer-status.rl-answer-status strong {
+  font-family: var(--almanac-font-kaiti);
+  font-size: 19px;
+  font-weight: 700;
+}
+
+:root[data-skin="almanac"] .rl-mistake-chip {
+  border-radius: 2px;
+  border-color: color-mix(in srgb, var(--almanac-rule-heavy) 50%, var(--line));
+  font-family: var(--almanac-font-serif);
+  font-weight: 700;
+}
+
+:root[data-skin="almanac"] .rl-mistake-chip.is-active {
+  border-color: var(--signal);
+  background: var(--signal);
+  color: var(--signal-ink);
+}
+
+:root[data-skin="almanac"] .rl-concept-bridge {
+  border-radius: 2px;
+  border-left: 3px solid var(--warn-text);
+}
+
+:root[data-skin="almanac"] .rl-keycap {
+  border-radius: 2px;
+  border-bottom-width: 2px;
+  font-family: var(--almanac-font-serif);
+  font-weight: 700;
+}
+
+:root[data-skin="almanac"] .rl-kbd {
+  border-radius: 2px;
+}
+
+/* ==========================================================================
+   10. Mobile & Compact Breakpoints (<= 760px)
+   ========================================================================== */
+
+@media (max-width: 760px) {
+  :root[data-skin="almanac"] .shell-v2 .mobile-nav {
+    border-top: 2px solid var(--almanac-rule-heavy);
+    background: var(--paper);
+  }
+
+  :root[data-skin="almanac"] .shell-v2 .mobile-nav a {
+    font-family: var(--almanac-font-serif);
+    font-weight: 700;
+  }
+
+  :root[data-skin="almanac"] .shell-v2 .mobile-nav a.active {
+    color: var(--signal-text);
+    background: var(--almanac-cinnabar-wash);
+    box-shadow: inset 0 2.5px 0 var(--signal);
+  }
+
+  :root[data-skin="almanac"] .question-palette.rl-palette {
+    border-right: 0;
+    border-bottom: 1px dashed var(--line);
+  }
+
+  :root[data-skin="almanac"] .study-tools.rl-tools {
+    border-left: 0;
+    border-top: 1px dashed var(--line);
+  }
+
+  :root[data-skin="almanac"] .knowledge-page .knowledge-detail-panel.is-drawer-open {
+    border-radius: 4px 4px 0 0;
+    border-top: 2px solid var(--almanac-rule-heavy);
+    box-shadow: var(--shadow-md);
+  }
+}

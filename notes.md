@@ -1,5 +1,18 @@
 # Notes
 
+## 2009 题包升版兼容性预检（2026-11-29）
+
+- 决定与发布是两件事：维护者已采纳 [2026-10-04 至 10-05 的 Codex 来源核对](docs/2009-source-audit-2026-10-04.md)（47/47，17 题修正）。Q44 只认 `parallel-5` / `split-6`；Q42、Q44–Q47 采用本地自评分规则，不代表命题机构。此次未重新复核，也未修改题包状态。
+- 只读复现：`node --import tsx --input-type=module -` 在内存中取真实 `cn408-2009-q01`，放入 11 月 28 日一条 `.3` 错答，使用领域函数计算 11 月 29 日的统计、错题筛选和日程。保持题目 ID、题面与作答不变，只将题面版本由 `2009.0-draft.3` 换成假设的 `.4`：原始作答均为 1 条；计入作答 / 错题 / 日程由 `1/1/1` 变为 `0/0/0`，新建计划原因由 `due` 变为 `unseen`。仓库学习包对应 2009 的概念映射从 47 条匹配变为 0 条。
+- 依据：`packages/content-schema/src/validate.ts` 要求题版与包版相同；`packages/domain/src/study.ts`、`review-plan.ts` 按题面版本筛选作答，`apps/web/src/app/StudyContext.tsx` 拒绝将旧会话提交给新版题面，`LearningProvider.tsx` 按版本匹配概念与卡片。普通题目笔记由 `packages/storage/src/repositories.ts` 按 `questionId` 读取，不因这次版本变化失联，不等同于绑定旧作答的错因笔记。
+- `npm test -- packages/domain/src/study.test.ts packages/domain/src/review-plan.test.ts`：2 文件，28/28 通过（包括排除旧题版的用例）。触发任务的停线条件；未改应用、题包或数据库，未做快照、发布、生产回读或浏览器验收，未运行发布用的内容校验、类型检查和 lint。下一步由组长决定审核元数据如何独立更新并兼容旧客户端，不应清除旧记录或关闭版本检查。
+
+## 2026-11-29 界面主题切换机制
+
+- `apps/web/src/components/skin.ts` 的 `SKINS` 是界面选项和浏览器栏昼夜色的共同来源。Vite 将清单内联到首帧脚本，不新增网络请求。`bitatlas.ui.skin` 是浏览器本地偏好，与昼夜、学习数据、账号同步和备份独立。
+- `npm test -- apps/web/src/components/skin.test.ts apps/web/src/components/AppShell.test.tsx apps/web/src/pages/SettingsPage.test.tsx`：3 文件、28/28 通过。覆盖默认与非法值、存储受限、四种首帧/切换取色、其他标签页变更及清空、设置选中态和顶栏切换。`npm run typecheck`、`npm run lint` 均通过。
+- 本任务未修改任何 CSS，未运行生产构建、浏览器 E2E 或截图，未备份、提交、推送或部署。组长整合时确认朱墨白天 `#F4EDE1`、夜间 `#1B1714` 是否沿用，并在真实页面验收。
+
 ## 2026-11-25 23:50 生产验收
 
 - 应用 `20261125-77725ddd` 与学习包 `.5` 已按顺序发布。分别使用生产 Chrome 打开旧 v1 和新 v2 的短讲解；管理员回读、17 套题包目录核对和匿名访问均通过。默认 E2E 246/246（1 worker），新服务器构建后 E2E 14/14（2 workers）。[待复核事项和回退](docs/learning/supplements-release-2026-11-25.md)

@@ -1,5 +1,5 @@
 import { ArrowRight, BookOpen, Database, Download, FileJson, HardDrive, ShieldCheck, Upload } from 'lucide-react';
-import { useRef, useState } from 'react';
+import { useRef, useState, useSyncExternalStore } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { BACKUP_DOWNLOAD_PREFIX } from '../app/brand';
 import { activeAccount } from '../app/account';
@@ -9,11 +9,13 @@ import { useAction } from '../app/useAction';
 import { storage } from '../app/storage';
 import { LearningDataTools } from '../components/LearningDataTools';
 import { AccountTools } from '../components/AccountTools';
+import { applySkin, currentSkin, SKINS, subscribeSkin } from '../components/skin';
 import { SERVER_MODE } from '../app/server-mode';
 
 export function SettingsPage() {
   const { packs, questions, attempts, notes, reviewSummary, contentIssues, exportBackup, importBackup, installVerifiedPack } = useStudy();
   const navigate = useNavigate();
+  const skin = useSyncExternalStore(subscribeSkin, currentSkin);
   const backupInput = useRef<HTMLInputElement>(null);
   const verifiedPackInput = useRef<HTMLInputElement>(null);
   const [status, setStatus] = useState<string | null>(null);
@@ -102,6 +104,20 @@ export function SettingsPage() {
 
       {action.error && <p className="sec-inline-alert" role="alert">{action.error}</p>}
       {status && <div className="status-message sec-inline-status" role="status">{status}</div>}
+
+      <section className="backup-band sec-band">
+        <div className="sec-band-copy">
+          <h2 id="interface-skin-heading">界面主题</h2>
+          <p>仅保存在当前浏览器，不随账号同步或学习备份导出。</p>
+        </div>
+        <div className="segmented-control" role="group" aria-labelledby="interface-skin-heading">
+          {SKINS.map(({ id, label }) => (
+            <button key={id} type="button" className={skin === id ? 'active' : ''} aria-pressed={skin === id} onClick={() => applySkin(id)}>
+              {label}{id === 'classic' ? '（默认）' : ''}
+            </button>
+          ))}
+        </div>
+      </section>
 
       {sourceAudit && (
         <section className="backup-band sec-band">

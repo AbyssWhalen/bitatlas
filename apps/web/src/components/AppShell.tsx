@@ -1,10 +1,11 @@
-import { BarChart3, BookOpenCheck, Clock3, Cpu, FileText, Home, Library, ListX, Moon, MoreHorizontal, Network, Settings, Sun, TriangleAlert } from 'lucide-react';
+import { BarChart3, BookOpenCheck, Clock3, Cpu, FileText, Home, Library, ListX, Moon, MoreHorizontal, Network, Palette, Settings, Sun, TriangleAlert } from 'lucide-react';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { PRODUCT_NAME } from '../app/brand';
 import { useStudy } from '../app/StudyContext';
 import { useSessionSyncStatus } from '../app/useSessionSyncStatus';
 import { ReadingPreferences } from './ReadingPreferences';
+import { applySkin, currentSkin, SKINS, storedSkin, subscribeSkin } from './skin';
 import { applyTheme, currentTheme, storedTheme, subscribeTheme, type Theme } from './theme';
 
 const primaryLinks = [
@@ -34,6 +35,18 @@ const SESSION_ROUTE = /^\/(practice\/[^/]+|review\/cards\/[^/]+|mock\/[^/]+)\/?$
 function isEditable(target: EventTarget | null) {
   return target instanceof HTMLElement
     && (target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName));
+}
+
+function SkinToggle() {
+  const skin = useSyncExternalStore(subscribeSkin, currentSkin);
+  useEffect(() => {
+    if (document.documentElement.dataset.skin === undefined) document.documentElement.dataset.skin = storedSkin();
+  }, []);
+  const next = SKINS[SKINS.findIndex(({ id }) => id === skin) + 1] ?? SKINS[0];
+  const label = `切换界面主题：${next.label}`;
+  return <button type="button" className="topbar-icon" aria-label={label} title={label} onClick={() => applySkin(next.id)}>
+    <Palette size={17} aria-hidden="true" />
+  </button>;
 }
 
 function ThemeToggle() {
@@ -152,6 +165,7 @@ export function AppShell() {
           <SyncChip />
           <span className={`status-chip tone-${status.tone}`}><i aria-hidden="true" />{status.text}</span>
           {!loading && !error && <ReadingPreferences />}
+          <SkinToggle />
           <ThemeToggle />
         </div>
       </header>

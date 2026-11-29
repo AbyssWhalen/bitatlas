@@ -5,6 +5,7 @@ import type { ContentPack } from '@408os/domain';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { SKIN_STORAGE_KEY } from '../components/skin';
 import { SettingsPage } from './SettingsPage';
 
 const study = vi.hoisted(() => ({
@@ -49,7 +50,23 @@ describe('SettingsPage content and backup imports', () => {
 
   afterEach(() => {
     cleanup();
+    window.localStorage.removeItem(SKIN_STORAGE_KEY);
+    delete document.documentElement.dataset.skin;
     vi.restoreAllMocks();
+  });
+
+  it('selects the local interface skin and follows changes made outside settings', async () => {
+    render(<MemoryRouter><SettingsPage /></MemoryRouter>);
+    const picker = within(screen.getByRole('group', { name: '界面主题' }));
+    const classic = picker.getByRole('button', { name: '经典（默认）', pressed: true });
+    const almanac = picker.getByRole('button', { name: '朱墨算经', pressed: false });
+    fireEvent.click(almanac);
+    await waitFor(() => expect(almanac).toHaveAttribute('aria-pressed', 'true'));
+    expect(classic).toHaveAttribute('aria-pressed', 'false');
+    expect(window.localStorage.getItem(SKIN_STORAGE_KEY)).toBe('almanac');
+
+    document.documentElement.dataset.skin = 'classic';
+    await waitFor(() => expect(classic).toHaveAttribute('aria-pressed', 'true'));
   });
 
   it('shows source checking and human approval as separate progress', () => {

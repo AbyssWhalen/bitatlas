@@ -3,6 +3,7 @@ import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { useStudy } from '../app/StudyContext';
 import { AppShell } from './AppShell';
+import { SKIN_STORAGE_KEY } from './skin';
 import { THEME_STORAGE_KEY } from './theme';
 
 vi.mock('../app/StudyContext', () => ({ useStudy: vi.fn() }));
@@ -26,7 +27,9 @@ beforeEach(() => {
   vi.mocked(useStudy).mockReturnValue({ loading: false, contentReady: true, error: '', packs: [{ year: 2009 }] } as unknown as ReturnType<typeof useStudy>);
   sync.value = { mode: 'local', loggedIn: null, pendingCount: null, offlineUntil: null, lastSuccessfulSyncAt: null };
   window.localStorage.removeItem(THEME_STORAGE_KEY);
+  window.localStorage.removeItem(SKIN_STORAGE_KEY);
   delete document.documentElement.dataset.theme;
+  delete document.documentElement.dataset.skin;
 });
 
 afterEach(() => cleanup());
@@ -115,6 +118,18 @@ describe('sync status', () => {
 });
 
 describe('theme toggle', () => {
+  it('cycles the saved skin from the toolbar without changing day/night mode', async () => {
+    window.localStorage.setItem(SKIN_STORAGE_KEY, 'almanac');
+    document.documentElement.dataset.theme = 'night';
+    renderShell();
+    expect(document.documentElement.dataset.skin).toBe('almanac');
+    fireEvent.click(await screen.findByRole('button', { name: '切换界面主题：经典' }));
+    expect(await screen.findByRole('button', { name: '切换界面主题：朱墨算经' })).toBeVisible();
+    expect(window.localStorage.getItem(SKIN_STORAGE_KEY)).toBe('classic');
+    expect(document.documentElement.dataset.theme).toBe('night');
+    expect(window.localStorage.getItem(THEME_STORAGE_KEY)).toBeNull();
+  });
+
   it('stores an explicit choice and follows changes made outside React', async () => {
     document.documentElement.dataset.theme = 'day';
     renderShell();
