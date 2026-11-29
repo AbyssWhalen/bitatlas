@@ -75,7 +75,9 @@ test('persists a draft across refresh and closes the wrong-question review loop'
   await expect(page.locator('.option-list > button').first()).toHaveClass(/selected/);
   await page.getByRole('button', { name: /提交答案/ }).click();
   await expect(page.getByText('回答错误', { exact: true })).toBeVisible();
-  await expect(page.getByText('正确选项 B', { exact: true })).toBeVisible();
+  const feedback = page.getByRole('status');
+  await expect(feedback).toContainText('你选了 A');
+  await expect(feedback).toContainText('正解 B');
 
   await page.getByRole('button', { name: '收藏' }).click();
   await expect(page.getByRole('button', { name: '取消收藏' })).toBeVisible();
