@@ -1,7 +1,8 @@
-import cytoscape, { type Core, type ElementDefinition } from 'cytoscape';
+import cytoscape, { type Core, type ElementDefinition, type StylesheetStyle } from 'cytoscape';
 import { useEffect, useMemo, useRef } from 'react';
 import type { KnowledgeForest, Subject } from '@408os/domain';
 import type { ConceptState } from '../app/concept-register';
+import { currentSkin, useSkin, type Skin } from './skin';
 
 interface KnowledgeGraphProps {
   forest: KnowledgeForest;
@@ -29,7 +30,28 @@ const NIGHT = {
   line: '#4A4A45',
 } as const;
 
+/*
+ * Almanac obsidian-gold lacquer scroll palette (乌金河图长卷):
+ * high-contrast warm ivory on deep walnut/lacquer ground, mud-gold prerequisite trails,
+ * cinnabar active/practicing highlights, and malachite stable nodes.
+ */
+const ALMANAC_SCROLL = {
+  ink: '#EFE5D6',
+  inkStrong: '#FBF5EC',
+  muted: '#C4B39D',
+  paper: '#221B17',
+  paper2: '#2B221C',
+  off: '#1F1915',
+  cinnabar: '#FF826E',
+  cinnabarWash: '#341A16',
+  gold: '#EBB94C',
+  goldMuted: '#B68E45',
+  malachite: '#5EE0A0',
+  line: '#6E5A43',
+} as const;
+
 const GRAPH_FONT = '"PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", system-ui, sans-serif';
+const ALMANAC_GRAPH_SERIF = '"Noto Serif SC", "Source Han Serif SC", "Songti SC", "STZhongsong", Georgia, serif';
 
 /*
  * Cytoscape sizes labels in graph units, so fitting a large subject would shrink them below
@@ -39,9 +61,214 @@ const GRAPH_FONT = '"PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", syste
 const LABEL_PX = 13;
 const ROOT_LABEL_PX = 15;
 
+function buildGraphStyles(skin: Skin, getZoom: () => number): StylesheetStyle[] {
+  if (skin === 'almanac') {
+    return [
+      {
+        selector: 'node',
+        style: {
+          width: 30,
+          height: 30,
+          shape: 'rectangle',
+          'background-color': ALMANAC_SCROLL.off,
+          'border-color': ALMANAC_SCROLL.muted,
+          'border-width': 1.5,
+          color: ALMANAC_SCROLL.ink,
+          label: 'data(label)',
+          'font-family': GRAPH_FONT,
+          'font-size': () => LABEL_PX / Math.min(1, getZoom()),
+          'font-weight': 600,
+          'text-valign': 'bottom',
+          'text-margin-y': 5,
+          'text-wrap': 'wrap',
+          'text-max-width': '96px',
+        },
+      },
+      {
+        selector: 'node[state = "practicing"]',
+        style: {
+          'background-color': ALMANAC_SCROLL.cinnabarWash,
+          'border-color': ALMANAC_SCROLL.cinnabar,
+          'border-width': 2,
+          'border-style': 'dashed',
+        },
+      },
+      {
+        selector: 'node[state = "consolidating"]',
+        style: {
+          'border-color': ALMANAC_SCROLL.gold,
+          'border-width': 2,
+          'background-fill': 'linear-gradient',
+          'background-gradient-direction': 'to-top',
+          'background-gradient-stop-colors': [ALMANAC_SCROLL.gold, ALMANAC_SCROLL.gold, ALMANAC_SCROLL.paper, ALMANAC_SCROLL.paper],
+          'background-gradient-stop-positions': ['0%', '50%', '50%', '100%'],
+        },
+      },
+      {
+        selector: 'node[state = "stable"]',
+        style: {
+          'background-color': ALMANAC_SCROLL.malachite,
+          'border-color': ALMANAC_SCROLL.inkStrong,
+          'border-width': 1.5,
+        },
+      },
+      {
+        selector: 'node[kind = "group"]',
+        style: {
+          width: 42,
+          height: 26,
+          'background-color': ALMANAC_SCROLL.paper2,
+          'border-color': ALMANAC_SCROLL.goldMuted,
+          'border-width': 1.5,
+          color: '#E6CFA0',
+        },
+      },
+      {
+        selector: 'node[kind = "root"]',
+        style: {
+          width: 'label',
+          height: 40,
+          'padding-left': '16px',
+          'padding-right': '16px',
+          'background-color': ALMANAC_SCROLL.paper2,
+          'border-color': ALMANAC_SCROLL.gold,
+          'border-width': 2.2,
+          color: ALMANAC_SCROLL.inkStrong,
+          'font-family': ALMANAC_GRAPH_SERIF,
+          'font-size': () => ROOT_LABEL_PX / Math.min(1, getZoom()),
+          'font-weight': 700,
+          'text-valign': 'center',
+          'text-margin-y': 0,
+          'text-max-width': '200px',
+        },
+      },
+      {
+        selector: 'node:selected',
+        style: {
+          'border-color': ALMANAC_SCROLL.cinnabar,
+          'border-width': 3,
+          'border-style': 'solid',
+          'underlay-color': ALMANAC_SCROLL.cinnabar,
+          'underlay-opacity': 0.24,
+          'underlay-padding': 7,
+        },
+      },
+      {
+        selector: 'edge',
+        style: {
+          width: 1.25,
+          'line-color': ALMANAC_SCROLL.line,
+          'target-arrow-color': ALMANAC_SCROLL.goldMuted,
+          'target-arrow-shape': 'triangle',
+          'arrow-scale': 0.78,
+          'curve-style': 'bezier',
+        },
+      },
+      {
+        selector: 'edge.is-ancestor-edge',
+        style: {
+          width: 2.2,
+          'line-color': ALMANAC_SCROLL.gold,
+          'target-arrow-color': ALMANAC_SCROLL.gold,
+          'z-index': 6,
+        },
+      },
+      {
+        selector: 'edge.is-descendant-edge',
+        style: {
+          width: 2.2,
+          'line-color': ALMANAC_SCROLL.cinnabar,
+          'target-arrow-color': ALMANAC_SCROLL.cinnabar,
+          'z-index': 7,
+        },
+      },
+    ];
+  }
+
+  return [
+    {
+      selector: 'node',
+      style: {
+        width: 30,
+        height: 30,
+        shape: 'round-rectangle',
+        'background-color': NIGHT.off,
+        'border-color': NIGHT.muted,
+        'border-width': 1.5,
+        color: NIGHT.ink,
+        label: 'data(label)',
+        'font-family': GRAPH_FONT,
+        'font-size': () => LABEL_PX / Math.min(1, getZoom()),
+        'font-weight': 600,
+        // Labels sit under the node on the canvas itself, so their contrast never depends on the fill.
+        'text-valign': 'bottom',
+        'text-margin-y': 5,
+        'text-wrap': 'wrap',
+        'text-max-width': '96px',
+      },
+    },
+    { selector: 'node[state = "practicing"]', style: { 'background-color': NIGHT.paper, 'border-color': NIGHT.inkStrong, 'border-style': 'dashed' } },
+    {
+      selector: 'node[state = "consolidating"]',
+      style: {
+        'border-color': NIGHT.inkStrong,
+        'background-fill': 'linear-gradient',
+        'background-gradient-direction': 'to-top',
+        'background-gradient-stop-colors': [NIGHT.lit, NIGHT.lit, NIGHT.paper, NIGHT.paper],
+        'background-gradient-stop-positions': ['0%', '50%', '50%', '100%'],
+      },
+    },
+    { selector: 'node[state = "stable"]', style: { 'background-color': NIGHT.lit, 'border-color': NIGHT.inkStrong } },
+    {
+      selector: 'node[kind = "group"]',
+      style: { width: 40, height: 26, 'background-color': NIGHT.paper2, 'border-color': NIGHT.muted, color: NIGHT.muted },
+    },
+    {
+      selector: 'node[kind = "root"]',
+      style: {
+        width: 'label',
+        height: 40,
+        'padding-left': '16px',
+        'padding-right': '16px',
+        'background-color': NIGHT.paper2,
+        'border-color': NIGHT.inkStrong,
+        color: NIGHT.inkStrong,
+        'font-size': () => ROOT_LABEL_PX / Math.min(1, getZoom()),
+        'font-weight': 700,
+        'text-valign': 'center',
+        'text-margin-y': 0,
+        'text-max-width': '200px',
+      },
+    },
+    {
+      selector: 'node:selected',
+      style: {
+        'border-color': NIGHT.inkStrong,
+        'border-width': 3,
+        'border-style': 'solid',
+        'underlay-color': NIGHT.inkStrong,
+        'underlay-opacity': 0.18,
+        'underlay-padding': 6,
+      },
+    },
+    {
+      selector: 'edge',
+      style: {
+        width: 1.25,
+        'line-color': NIGHT.line,
+        'target-arrow-color': NIGHT.line,
+        'target-arrow-shape': 'triangle',
+        'arrow-scale': 0.8,
+        'curve-style': 'bezier',
+      },
+    },
+  ];
+}
+
 export function KnowledgeGraph({ forest, states, subject, selectedId, onSelect }: KnowledgeGraphProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const graphRef = useRef<Core | null>(null);
+  const skin = useSkin();
 
   const graphData = useMemo(() => {
     const subjectNodes = forest.nodes.filter((node) => node.point.subject === subject);
@@ -128,84 +355,7 @@ export function KnowledgeGraph({ forest, states, subject, selectedId, onSelect }
       minZoom: 0.45,
       maxZoom: 2.4,
       wheelSensitivity: 0.18,
-      style: [
-        {
-          selector: 'node',
-          style: {
-            width: 30,
-            height: 30,
-            shape: 'round-rectangle',
-            'background-color': NIGHT.off,
-            'border-color': NIGHT.muted,
-            'border-width': 1.5,
-            color: NIGHT.ink,
-            label: 'data(label)',
-            'font-family': GRAPH_FONT,
-            'font-size': () => LABEL_PX / Math.min(1, graphRef.current?.zoom() ?? 1),
-            'font-weight': 600,
-            // Labels sit under the node on the canvas itself, so their contrast never depends on the fill.
-            'text-valign': 'bottom',
-            'text-margin-y': 5,
-            'text-wrap': 'wrap',
-            'text-max-width': '96px',
-          },
-        },
-        { selector: 'node[state = "practicing"]', style: { 'background-color': NIGHT.paper, 'border-color': NIGHT.inkStrong, 'border-style': 'dashed' } },
-        {
-          selector: 'node[state = "consolidating"]',
-          style: {
-            'border-color': NIGHT.inkStrong,
-            'background-fill': 'linear-gradient',
-            'background-gradient-direction': 'to-top',
-            'background-gradient-stop-colors': [NIGHT.lit, NIGHT.lit, NIGHT.paper, NIGHT.paper],
-            'background-gradient-stop-positions': ['0%', '50%', '50%', '100%'],
-          },
-        },
-        { selector: 'node[state = "stable"]', style: { 'background-color': NIGHT.lit, 'border-color': NIGHT.inkStrong } },
-        {
-          selector: 'node[kind = "group"]',
-          style: { width: 40, height: 26, 'background-color': NIGHT.paper2, 'border-color': NIGHT.muted, color: NIGHT.muted },
-        },
-        {
-          selector: 'node[kind = "root"]',
-          style: {
-            width: 'label',
-            height: 40,
-            'padding-left': '16px',
-            'padding-right': '16px',
-            'background-color': NIGHT.paper2,
-            'border-color': NIGHT.inkStrong,
-            color: NIGHT.inkStrong,
-            'font-size': () => ROOT_LABEL_PX / Math.min(1, graphRef.current?.zoom() ?? 1),
-            'font-weight': 700,
-            'text-valign': 'center',
-            'text-margin-y': 0,
-            'text-max-width': '200px',
-          },
-        },
-        {
-          selector: 'node:selected',
-          style: {
-            'border-color': NIGHT.inkStrong,
-            'border-width': 3,
-            'border-style': 'solid',
-            'underlay-color': NIGHT.inkStrong,
-            'underlay-opacity': 0.18,
-            'underlay-padding': 6,
-          },
-        },
-        {
-          selector: 'edge',
-          style: {
-            width: 1.25,
-            'line-color': NIGHT.line,
-            'target-arrow-color': NIGHT.line,
-            'target-arrow-shape': 'triangle',
-            'arrow-scale': 0.8,
-            'curve-style': 'bezier',
-          },
-        },
-      ],
+      style: buildGraphStyles(currentSkin(), () => graphRef.current?.zoom() ?? 1),
       layout: { name: 'preset', fit: true, padding: 32 },
     });
 
@@ -235,11 +385,22 @@ export function KnowledgeGraph({ forest, states, subject, selectedId, onSelect }
   useEffect(() => {
     const graph = graphRef.current;
     if (!graph) return;
+    graph.style(buildGraphStyles(skin, () => graphRef.current?.zoom() ?? 1));
+    graph.style().update();
+  }, [skin]);
+
+  useEffect(() => {
+    const graph = graphRef.current;
+    if (!graph) return;
     graph.$(':selected').unselect();
+    graph.edges().removeClass('is-ancestor-edge is-descendant-edge');
     if (!selectedId) return;
     const target = graph.getElementById(selectedId);
     if (target.nonempty()) {
       target.select();
+      // Mark ancestor trail (mud-gold) and descendant connections (cinnabar) for Almanac scroll styling.
+      target.predecessors('edge').addClass('is-ancestor-edge');
+      target.outgoers('edge').addClass('is-descendant-edge');
       // Keep the whole subject in view; only pan when the selection is outside the visible area.
       const box = target.renderedBoundingBox({ includeLabels: true });
       const margin = 24;

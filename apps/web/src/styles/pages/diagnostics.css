@@ -13,6 +13,7 @@
 .diagnostic-filter-label {
   color: var(--muted);
   font-size: 13px;
+  font-weight: 700;
   margin-right: 4px;
 }
 .diagnostic-filter-group button {
@@ -23,30 +24,72 @@
   min-height: 36px;
   padding: 6px 12px;
   border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
+  border-bottom: 2.5px solid color-mix(in srgb, var(--ink-strong) 42%, var(--line));
+  border-radius: 5px;
   background: var(--paper);
   color: var(--ink);
   font: inherit;
   font-size: 13px;
+  font-weight: 600;
   cursor: pointer;
+  transition: transform 80ms var(--ease), border-color 120ms ease, background-color 120ms ease, color 120ms ease, border-bottom-width 80ms ease;
+}
+.diagnostic-filter-group button .subject-shape {
+  fill: currentColor;
+}
+.diagnostic-filter-group button:hover:not([aria-pressed="true"]) {
+  border-color: var(--ink-strong);
+  background: var(--bone);
+  color: var(--ink-strong);
+}
+.diagnostic-filter-group button:active {
+  transform: translateY(1px);
+  border-bottom-width: 1.5px;
 }
 .diagnostic-filter-group button[aria-pressed="true"] {
-  background: var(--lit);
-  color: var(--lit-ink);
-  border-color: var(--ink);
+  background: var(--ink-strong);
+  color: var(--paper);
+  border-color: var(--ink-strong);
+  border-bottom: 1.5px solid var(--ink-strong);
   font-weight: 700;
+  transform: translateY(1px);
+}
+.diagnostic-mistake-group button.diagnostic-reason-chip[aria-pressed="true"] {
+  border-color: var(--signal-text);
+  border-bottom: 1.5px solid var(--signal-text);
+  background: color-mix(in srgb, var(--signal-text) 10%, var(--paper));
+  color: var(--signal-text);
+  font-weight: 700;
+  transform: translateY(1px);
 }
 .diagnostic-filter-group button:focus-visible,
 .diagnostic-note summary:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 3px;
+  outline: 2px solid var(--signal-text);
+  outline-offset: 2px;
 }
 .diagnostic-reason {
-  color: var(--ink);
-  background: var(--paper-2);
+  color: var(--signal-text);
+  border: 1px solid color-mix(in srgb, var(--signal-text) 35%, var(--line));
+  background: color-mix(in srgb, var(--signal-text) 8%, var(--paper));
   border-radius: var(--radius-sm);
-  padding: 3px 7px;
-  font-size: 12px;
+  padding: 2px 7px;
+  font-size: 12.5px;
+  font-weight: 650;
+}
+.diagnostic-reason.is-unmarked {
+  color: var(--muted);
+  border-color: var(--line);
+  background: var(--paper-2);
+  font-weight: 500;
+}
+@media (prefers-reduced-motion: reduce) {
+  .diagnostic-filter-group button,
+  .diagnostic-filter-group button:active,
+  .diagnostic-filter-group button[aria-pressed="true"],
+  .diagnostic-mistake-group button.diagnostic-reason-chip[aria-pressed="true"] {
+    transition: none;
+    transform: none;
+  }
 }
 .diagnostic-note {
   min-width: 0;

@@ -141,11 +141,17 @@ export function PracticeConceptBridge({ question, onOpenLab }: PracticeConceptBr
         <details className="rl-concept-article">
           <summary>展开概念短讲解：{activeRow.name}</summary>
           <div className="rl-concept-article-body">
-            <LazyContentRenderer blocks={article.explanation} />
-            <h4>跟着算一遍</h4>
-            <LazyContentRenderer blocks={article.workedExample} />
-            <h4>容易弄错的地方</h4>
-            <LazyContentRenderer blocks={article.commonMistake} />
+            <div className="rl-concept-article-lead">
+              <LazyContentRenderer blocks={article.explanation} />
+            </div>
+            <div className="rl-concept-article-example">
+              <h4>跟着算一遍</h4>
+              <LazyContentRenderer blocks={article.workedExample} />
+            </div>
+            <div className="rl-concept-article-mistake">
+              <h4>容易弄错的地方</h4>
+              <LazyContentRenderer blocks={article.commonMistake} />
+            </div>
             <p className="rl-concept-audit">
               版本 {article.version} · AI 辅助原创讲解 · 待审核
             </p>

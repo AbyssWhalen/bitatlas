@@ -490,9 +490,17 @@ export function KnowledgePage() {
 
       {article && <article className="study-panel concept-article" aria-labelledby="concept-article-title">
         <h2 id="concept-article-title">{selectedNode?.point.name} · 短讲解</h2>
-        <LazyContentRenderer blocks={article.explanation} />
-        <h3>跟着算一遍</h3><LazyContentRenderer blocks={article.workedExample} />
-        <h3>容易弄错的地方</h3><LazyContentRenderer blocks={article.commonMistake} />
+        <div className="concept-article-lead">
+          <LazyContentRenderer blocks={article.explanation} />
+        </div>
+        <section className="concept-article-example" aria-label="跟着算一遍">
+          <h3>跟着算一遍</h3>
+          <LazyContentRenderer blocks={article.workedExample} />
+        </section>
+        <section className="concept-article-mistake" aria-label="容易弄错的地方">
+          <h3>容易弄错的地方</h3>
+          <LazyContentRenderer blocks={article.commonMistake} />
+        </section>
         <div className="command-row">
           <Link to={`/review?concept=${article.conceptId}`}>复习相关卡片</Link>
           {article.labPath && <Link to={article.labPath}>进入相关实验</Link>}

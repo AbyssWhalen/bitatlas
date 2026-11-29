@@ -95,7 +95,7 @@ export function WrongPage() {
       </header>
 
       <div className="diagnostic-filters">
-        <div className="diagnostic-filter-group" role="group" aria-label="错题科目">
+        <div className="diagnostic-filter-group diagnostic-subject-group" role="group" aria-label="错题科目">
           <span className="diagnostic-filter-label">科目</span>
           <button type="button" aria-pressed={subject === 'all'} onClick={() => setSubject('all')}>全部</button>
           {SUBJECTS.map((value) => (
@@ -104,11 +104,19 @@ export function WrongPage() {
             </button>
           ))}
         </div>
-        <div className="diagnostic-filter-group" role="group" aria-label="错因筛选">
+        <div className="diagnostic-filter-group diagnostic-mistake-group" role="group" aria-label="错因筛选">
           <span className="diagnostic-filter-label">错因</span>
           {mistakeFilters.map((value) => (
-            <button key={value} type="button" aria-pressed={mistake === value} onClick={() => setMistake(value)}>
-              {value === 'all' ? '全部' : value === 'unmarked' ? '未标错因' : mistakeLabels[value]}
+            <button
+              key={value}
+              type="button"
+              className="diagnostic-reason-chip"
+              aria-pressed={mistake === value}
+              onClick={() => setMistake(value)}
+            >
+              <span className="diagnostic-chip-label">
+                {value === 'all' ? '全部' : value === 'unmarked' ? '未标错因' : mistakeLabels[value]}
+              </span>
             </button>
           ))}
         </div>
@@ -150,7 +158,9 @@ export function WrongPage() {
                     <span className="sec-q-year">{question.year}</span>
                     <span className="sec-wrong-tally">当前题面错误 <strong className="sec-mono-num">{entry?.wrongCount ?? 0}</strong> 次</span>
                     <span className={`mastery-chip mastery-${mastery}`}>{masteryLabels[mastery]}</span>
-                    <span className="diagnostic-reason">{diagnosis?.mistakeReason ? `错因：${mistakeLabels[diagnosis.mistakeReason]}` : '未标错因'}</span>
+                    <span className={diagnosis?.mistakeReason ? 'diagnostic-reason' : 'diagnostic-reason is-unmarked'}>
+                      {diagnosis?.mistakeReason ? `错因：${mistakeLabels[diagnosis.mistakeReason]}` : '未标错因'}
+                    </span>
                   </div>
                   <LazyContentRenderer blocks={question.stem.filter((block) => block.type !== 'image').slice(0, 1)} compact />
                   {excerpts.map((note) => (
