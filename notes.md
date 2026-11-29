@@ -1,5 +1,12 @@
 # Notes
 
+## 2026-11-29 23:15 · 生产恢复旧地图图标
+
+- `daad6c2` → `20261129-a966b413`，北京时间 23:11:54 原子切换，只重启应用。主题第 4 块保留；未发布内容，无 schema、数据版本、备份格式变化。
+- `npm run lint`、`npm run typecheck`、`npm run test -- --maxWorkers=3`（138 文件，1538/1538）、`npm run build:server`、`npm run test:e2e`（含本地构建，246/246，1 worker）、`npm exec --offline -- playwright test --config playwright.server.config.ts`（新服务器构建，14/14，2 workers）一次通过，未修测试。
+- Linux 安装后 HTTP 15/15，切换前仅做一次加密在线快照（400 对象、SQLite 核验通过）。回环、公网各 12/12，旧图标和 manifest 与候选一致。首次公网 Chrome 等待主 JS 超时；确认生产首页引用正确后，同版 Chrome 1440、390 验收通过。已有图标缓存可能按响应的 4 小时 TTL 保留。
+- [发布记录和代码回退](docs/server/release-2026-11-29-d.md)：回退到 `20261129-fc2c2669`，不恢复生产数据。未回退、未登录生产账号、未提交或推送。
+
 ## 2026-11-29 22:28 · 主题第 4 块及新品牌图标上线
 
 - 应用 `875fdf0` → `20261129-fc2c2669`，22:27:28 仅切换应用。SQLite schema、数据版本和备份格式不变，没有发布题包或学习包。
