@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { computeLearningPackHash, parseLearningPack } from '@408os/content-schema';
 import { concepts, prefixes } from '../../../content/learning/catalog.mjs';
 import { articleDrafts } from '../../../content/learning/articles.mjs';
+import { buildMemberDraft } from './member-learning-draft.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
 const sourceDir = path.join(root, 'content', 'learning');
@@ -97,15 +98,36 @@ const destination = path.join(publicDir, 'learning.json');
 if (process.argv.includes('--check')) {
   if (await readFile(destination, 'utf8') !== json) throw new Error('Learning pack differs from deterministic source build');
 } else { await writeFile(destination, json); }
+const member = buildMemberDraft(pack, questions);
+const memberDir = path.join(root, 'output', 'content-2026-11-30');
+const memberFile = path.join(memberDir, 'learning.json');
+const memberJson = `${JSON.stringify(member)}\n`;
+if (process.argv.includes('--check')) {
+  try {
+    if (await readFile(memberFile, 'utf8') !== memberJson) throw new Error('Member draft differs from deterministic source build');
+  } catch (error) {
+    if (error.code !== 'ENOENT') throw error;
+  }
+} else {
+  await mkdir(memberDir, { recursive: true });
+  await writeFile(memberFile, memberJson);
+}
 const coverage = concepts.filter((item) => item.level === 'concept').map((concept) => ({
   ...concept,
-  questions: mappings.filter((mapping) => mapping.conceptIds.includes(concept.id)).map((mapping) => mapping.questionId),
+  questions: member.mappings.filter((mapping) => mapping.conceptIds.includes(concept.id)).map((mapping) => mapping.questionId),
   cards: cards.filter((card) => card.conceptIds.includes(concept.id)).map((card) => card.id),
 }));
 await mkdir(path.join(root, 'docs', 'learning'), { recursive: true });
-await writeFile(path.join(root, 'docs', 'learning', 'coverage.json'), JSON.stringify({
-  version: pack.version, sha256: pack.sha256, questionCount: mappings.length, cardCount: cards.length, articleCount: articles.length,
-  articleConceptIds: articles.map((article) => article.conceptId), humanReviewedArticles: 0,
+const coverageFile = path.join(root, 'docs', 'learning', 'coverage.json');
+const report = JSON.stringify({
+  scope: 'local-member-draft', version: member.version, sha256: member.sha256,
+  publicStatic: { version: pack.version, sha256: pack.sha256, articleCount: articles.length },
+  memberBaseline: { version: '2026.11.26.1', articleCount: 47 },
+  questionCount: mappings.length, cardCount: cards.length, articleCount: member.articles.length,
+  articleConceptIds: member.articles.map((article) => article.conceptId), humanReviewedArticles: 0,
   mappedCoverage: 1, humanReviewedMappings: 0, humanReviewedCards: 0, reviewStatus: 'needs-review', concepts: coverage,
-}, null, 2));
-console.log(`Learning pack: ${mappings.length} questions, ${cards.length} cards, ${articles.length} articles, ${coverage.length} leaf concepts, sha256 ${pack.sha256}`);
+}, null, 2);
+if (process.argv.includes('--check')) {
+  if (await readFile(coverageFile, 'utf8') !== report) throw new Error('Draft coverage differs from source');
+} else { await writeFile(coverageFile, report); }
+console.log(`Static v1: ${articles.length} articles. Local member v2: ${member.articles.length} articles, ${member.questionSupplements.length} supplements/errata, sha256 ${member.sha256}`);

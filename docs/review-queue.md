@@ -32,6 +32,9 @@
 | R1-15（批次） | 2024 年 40 条补充解析（Q01–Q40，摩卡编写） | 逐条核对答案、逐题推导、干扰项及页码；Q20 核带宽计算口径，Q36 核来源卷时间单位错印；组长已抽查 Q05、Q12 | 私有输入 `output/supplements-release/input.json` 的 40 条 supplement（各自绑定题页和答案总表第 1 页）；草稿 `content/learning/drafts/supplements-2024-draft-2026-11-25.mjs`；草稿说明 `docs/learning/supplements-2024-draft-2026-11-25.md` | 已上线（学习包 2026.11.25.5），needs-review，待独立 AI 复核 | docs/learning/supplements-release-2026-11-25.md、提交 6b497ef |
 | R1-16（批次） | 2025 年 40 条补充解析（Q01–Q40，拿铁编写） | 逐条核对答案、推导和干扰项辨析；6 条 doubts 重点核：Q12、Q13、Q33 的上标在题包被展平，Q20 的 MT/s 口径，Q36 的 DHCPREQUEST yiaddr，Q37 的端口转换与 UDP 校验惯例；组长已抽查 Q07、Q23、Q38 | 草稿 `content/learning/drafts/supplements-2025-draft-2026-11-26.mjs`（与上线内容相同，每条带 sources 与 doubts）；草稿说明 `docs/learning/supplements-2025-draft-2026-11-26.md`；答案总表 `apps/web/public/content/cn408-2025/source/answers-1.jpg` | 已上线（学习包 2026.11.26.1），needs-review，待独立 AI 复核 | docs/learning/supplements-release-2026-11-26.md、提交 ebd3357 |
 
+| R1-17 | R1-2、R1-5～R1-12 所列 10 题 | 对照原图与推导；9 条新勘误，2022 Q31 原解析可成立、不增条。2013 Q42 改的是题干数字，借答案段定位；PSW 不作跨架构断言 | [逐题页码与结论](learning/member-drafts-2026-11-30.md)；`content/learning/drafts/errata-2026-11-30.mjs` 的 `sourceNotes` | 本地草稿 needs-review，未发布 | GPT 实施会话，2026-11-30，未提交 |
+| R1-18 | R1-13 的 2019/2021/2024/2025 四卷 | 22 条 OCR 清读，用逐题原图核字符、数值与图表，不把检出标点都当错误 | [扫描范围和逐题页码](learning/member-drafts-2026-11-30.md)；同一草稿文件 `ocrNotes` | 本地草稿 needs-review，未发布 | GPT 实施会话，2026-11-30，未提交 |
+
 ## 二、答案键
 
 | 编号 | 对象 | 要核什么 | 证据位置 | 当前状态 | 引入来源 |
@@ -53,6 +56,10 @@
 | R4-1 | 原 20 篇 | 正文、workedExample、commonMistake 与依据题、题包解析的一致性 | content/learning/articles.mjs | agent 已对照题包逐项核对，人工审核率 0 | docs/server/content-review.md |
 | R4-2 | 第一批 12 篇（已并入，学习包 2026.11.25.3，共 32 篇） | 逐篇核对正文、示例与依据题；10 条存疑逐项确认；7 个 labPath 已随学习包 2026.11.25.5 恢复实验链接并升版 | docs/learning/article-drafts-2026-11-25.md；发布记录 docs/learning/article-release-2026-11-25.md、docs/learning/supplements-release-2026-11-25.md | 已发布，needs-review | docs/learning/article-release-2026-11-25.md |
 | R4-3 | 第二批 15 篇（已随学习包 2026.11.25.5 上线） | 逐篇核对例题、推导、引用题面和实验链接；逐条处理草稿 doubts（10 篇含存疑说明共 12 条） | docs/learning/article-drafts-2026-11-25-b.md；草稿 content/learning/drafts/articles-draft-2026-11-25-b.mjs；发布记录 docs/learning/supplements-release-2026-11-25.md | 已发布，待复核；组长已验收草稿 | docs/learning/article-drafts-2026-11-25-b.md、docs/learning/supplements-release-2026-11-25.md、提交 6b497ef |
+
+| R4-4 | 数据结构 16 篇 | 核对例题、边界、来源映射，特别是 KMP 下标和外部归并两种模型 | `content/learning/drafts/articles-2026-11-30-ds.mjs`；每篇第 2 列为依据题，生成包 article.sources 有题版与页码 | 本地草稿 needs-review | GPT 实施会话，2026-11-30，未提交 |
+| R4-5 | 组成原理 9 篇、操作系统 9 篇 | 核对计时单位、管程语义、寻道等距规则与原题适用条件 | `content/learning/drafts/articles-2026-11-30-systems.mjs`；来源同上 | 本地草稿 needs-review | GPT 实施会话，2026-11-30，未提交 |
+| R4-6 | 计算机网络 21 篇 | 核对协议分层和示例；重点检查 2012 Q33 新增的 PPP 次映射、2025 Q47 仅支持安全背景而非认证原理 | `content/learning/drafts/articles-2026-11-30-network.mjs`；[外部依据和证据边界](learning/member-drafts-2026-11-30.md) | 本地草稿 needs-review | GPT 实施会话，2026-11-30，未提交 |
 
 ## 五、概念映射
 
