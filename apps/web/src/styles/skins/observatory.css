@@ -1,0 +1,2012 @@
+/*
+ * BitAtlas Skin: 子夜天文台 (Nocturne Observatory / Brass Astrolabe & Star Atlas)
+ * Scope: strictly under :root[data-skin="observatory"] so classic, almanac, and splitflap stay untouched.
+ * Design language: 19th-century European Royal Observatory celestial atlases & brass astrolabes —
+ * antique ivory star charts with deep celestial indigo and brushed brass by day; zenith midnight
+ * dome with starlight ivory, gilded gold, nebula cyan, and Mars crimson by night.
+ * Lab exhibit canvases (.lab-exhibit-canvas) keep their dark instrument tokens untouched.
+ */
+
+/* ==========================================================================
+   1. Semantic Tokens — Day Edition (星图观测手记)
+   ========================================================================== */
+
+:root[data-skin="observatory"] {
+  --bone: #F1EFE8;
+  --paper: #FAF8F2;
+  --paper-2: #E6E2D5;
+  --ink: #222C42;
+  --ink-strong: #131B2E;
+  --muted: #586278;
+  --line: #C8C0AA;
+  --signal: #B53538;
+  --signal-ink: #FFFDF9;
+  --signal-text: #A62E32;
+  --ok-text: #156965;
+  --warn-text: #946614;
+  --lit: #156965;
+  --lit-ink: #F7FFFE;
+  --off: #E2DDD0;
+  --theme-color-scheme: light;
+
+  --radius-sm: 3px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --shadow: 0 8px 24px rgba(19, 27, 46, 0.11);
+  --shadow-xs: 0 1px 0 rgba(19, 27, 46, 0.08);
+  --shadow-sm: 0 3px 10px rgba(19, 27, 46, 0.1), 0 1px 0 rgba(19, 27, 46, 0.08);
+  --shadow-md: 0 12px 28px rgba(19, 27, 46, 0.15);
+
+  /* Observatory auxiliary tokens */
+  --obs-brass: #9A6C18;
+  --obs-brass-ink: #FFFDF8;
+  --obs-brass-wash: #F4EAD3;
+  --obs-crimson-wash: #F8E2E3;
+  --obs-nebula-wash: #DDF0EE;
+  --obs-rule-heavy: #202B44;
+  --obs-dot: rgba(25, 35, 56, 0.085);
+  --obs-glow: rgba(154, 108, 24, 0.08);
+
+  /* Midnight celestial dome surfaces (used in star atlas cards & graph frame) */
+  --obs-dome-bg: #0C1425;
+  --obs-dome-canvas: #080E1A;
+  --obs-dome-ink: #F2ECE0;
+  --obs-dome-muted: #98A6C2;
+  --obs-dome-gold: #E8BA58;
+  --obs-dome-crimson: #F06A5C;
+  --obs-dome-nebula: #5CE0D2;
+  --obs-dome-line: rgba(232, 186, 88, 0.28);
+
+  /* 4-step star magnitude heatmap scale */
+  --obs-heat-0: #E4DFD2;
+  --obs-heat-1: #DFC98E;
+  --obs-heat-2: #B9872B;
+  --obs-heat-3: #B53538;
+  --obs-heat-4: #156965;
+
+  --obs-font-serif: "Cormorant Garamond", Georgia, "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", serif;
+  --obs-font-num: Georgia, "Constantia", "Times New Roman", serif;
+  --obs-font-sans: "PingFang SC", "Noto Sans SC", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, sans-serif;
+  --obs-font-mono: "Cascadia Mono", "JetBrains Mono", Consolas, monospace;
+
+  font-family: var(--obs-font-sans);
+}
+
+/* ==========================================================================
+   2. Semantic Tokens — Night Edition (子夜观星穹顶)
+   ========================================================================== */
+
+:root[data-skin="observatory"][data-theme="night"] {
+  --bone: #080E1A;
+  --paper: #10192B;
+  --paper-2: #17243D;
+  --ink: #DDD7C7;
+  --ink-strong: #F7F2E6;
+  --muted: #95A3BD;
+  --line: #283652;
+  --signal: #F06A5C;
+  --signal-ink: #220705;
+  --signal-text: #FF8275;
+  --ok-text: #5CE0D2;
+  --warn-text: #E8BA58;
+  --lit: #5CE0D2;
+  --lit-ink: #04211E;
+  --off: #162138;
+  --theme-color-scheme: dark;
+
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+  --shadow-xs: 0 1px 0 rgba(0, 0, 0, 0.45);
+  --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.52);
+  --shadow-md: 0 16px 36px rgba(0, 0, 0, 0.68), 0 0 0 1px rgba(232, 186, 88, 0.14);
+
+  --obs-brass: #E8BA58;
+  --obs-brass-ink: #120E04;
+  --obs-brass-wash: rgba(232, 186, 88, 0.15);
+  --obs-crimson-wash: rgba(240, 106, 92, 0.16);
+  --obs-nebula-wash: rgba(92, 224, 210, 0.14);
+  --obs-rule-heavy: #D9B05B;
+  --obs-dot: rgba(232, 186, 88, 0.16);
+  --obs-glow: rgba(232, 186, 88, 0.08);
+
+  --obs-dome-bg: #0D1629;
+  --obs-dome-canvas: #070C17;
+  --obs-dome-ink: #F7F2E6;
+  --obs-dome-muted: #95A3BD;
+  --obs-dome-gold: #E8BA58;
+  --obs-dome-crimson: #F06A5C;
+  --obs-dome-nebula: #5CE0D2;
+  --obs-dome-line: rgba(232, 186, 88, 0.26);
+
+  --obs-heat-0: #162138;
+  --obs-heat-1: #4B3E1E;
+  --obs-heat-2: #9C792C;
+  --obs-heat-3: #C9554A;
+  --obs-heat-4: #5CE0D2;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-skin="observatory"]:not([data-theme]) {
+    --bone: #080E1A;
+    --paper: #10192B;
+    --paper-2: #17243D;
+    --ink: #DDD7C7;
+    --ink-strong: #F7F2E6;
+    --muted: #95A3BD;
+    --line: #283652;
+    --signal: #F06A5C;
+    --signal-ink: #220705;
+    --signal-text: #FF8275;
+    --ok-text: #5CE0D2;
+    --warn-text: #E8BA58;
+    --lit: #5CE0D2;
+    --lit-ink: #04211E;
+    --off: #162138;
+    --theme-color-scheme: dark;
+
+    --shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+    --shadow-xs: 0 1px 0 rgba(0, 0, 0, 0.45);
+    --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.52);
+    --shadow-md: 0 16px 36px rgba(0, 0, 0, 0.68), 0 0 0 1px rgba(232, 186, 88, 0.14);
+
+    --obs-brass: #E8BA58;
+    --obs-brass-ink: #120E04;
+    --obs-brass-wash: rgba(232, 186, 88, 0.15);
+    --obs-crimson-wash: rgba(240, 106, 92, 0.16);
+    --obs-nebula-wash: rgba(92, 224, 210, 0.14);
+    --obs-rule-heavy: #D9B05B;
+    --obs-dot: rgba(232, 186, 88, 0.16);
+    --obs-glow: rgba(232, 186, 88, 0.08);
+
+    --obs-dome-bg: #0D1629;
+    --obs-dome-canvas: #070C17;
+    --obs-dome-ink: #F7F2E6;
+    --obs-dome-muted: #95A3BD;
+    --obs-dome-gold: #E8BA58;
+    --obs-dome-crimson: #F06A5C;
+    --obs-dome-nebula: #5CE0D2;
+    --obs-dome-line: rgba(232, 186, 88, 0.26);
+
+    --obs-heat-0: #162138;
+    --obs-heat-1: #4B3E1E;
+    --obs-heat-2: #9C792C;
+    --obs-heat-3: #C9554A;
+    --obs-heat-4: #5CE0D2;
+  }
+}
+
+/* ==========================================================================
+   3. Celestial Coordinate Ground & Classical Star-Atlas Typography
+   ========================================================================== */
+
+:root[data-skin="observatory"] body,
+:root[data-skin="observatory"] .shell-v2 .main-area,
+:root[data-skin="observatory"] .practice-shell.rl-practice,
+:root[data-skin="observatory"] .page.card-review-page.rl-card-page,
+:root[data-skin="observatory"] .sec-auth-shell,
+:root[data-skin="observatory"] .mock-overview-page {
+  background-color: var(--bone);
+  background-image:
+    radial-gradient(920px 440px at 88% 0%, var(--obs-glow), transparent 68%),
+    radial-gradient(circle, var(--obs-dot) 1px, transparent 1px);
+  background-size: 100% 100%, 34px 34px;
+}
+
+:root[data-skin="observatory"][data-theme="night"] body,
+:root[data-skin="observatory"][data-theme="night"] .shell-v2 .main-area,
+:root[data-skin="observatory"][data-theme="night"] .practice-shell.rl-practice,
+:root[data-skin="observatory"][data-theme="night"] .page.card-review-page.rl-card-page,
+:root[data-skin="observatory"][data-theme="night"] .sec-auth-shell,
+:root[data-skin="observatory"][data-theme="night"] .mock-overview-page {
+  background-image:
+    radial-gradient(880px 420px at 84% 0%, rgba(232, 186, 88, 0.1), transparent 66%),
+    radial-gradient(1.1px 1.1px at 14% 22%, rgba(247, 242, 230, 0.45) 100%, transparent),
+    radial-gradient(1px 1px at 56% 12%, rgba(232, 186, 88, 0.5) 100%, transparent),
+    radial-gradient(1.1px 1.1px at 82% 38%, rgba(92, 224, 210, 0.4) 100%, transparent);
+  background-size: 100% 100%, 320px 260px, 280px 220px, 360px 280px;
+}
+
+:root[data-skin="observatory"] h1,
+:root[data-skin="observatory"] h2,
+:root[data-skin="observatory"] h3,
+:root[data-skin="observatory"] .today-statement,
+:root[data-skin="observatory"] .sec-statement,
+:root[data-skin="observatory"] .topbar .brand-block strong,
+:root[data-skin="observatory"] .sec-auth-brand h1 {
+  font-family: var(--obs-font-serif);
+  font-synthesis: weight;
+}
+
+:root[data-skin="observatory"] .today-statement b,
+:root[data-skin="observatory"] .sec-statement b,
+:root[data-skin="observatory"] .metric-grid article strong,
+:root[data-skin="observatory"] .data-summary article strong,
+:root[data-skin="observatory"] .task-count {
+  font-family: var(--obs-font-num);
+  font-style: italic;
+  font-weight: 700;
+}
+
+:root[data-skin="observatory"] .today-statement b,
+:root[data-skin="observatory"] .sec-statement b {
+  color: var(--obs-brass);
+  padding-inline: 0.05em;
+}
+
+/* Protect dark instrument lab canvases strictly */
+:root[data-skin="observatory"] .lab-exhibit-canvas {
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --ease: cubic-bezier(.3, .7, .4, 1);
+  font-family: Inter, "Segoe UI", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+}
+
+:root[data-skin="observatory"] .lab-exhibit-canvas h1,
+:root[data-skin="observatory"] .lab-exhibit-canvas h2,
+:root[data-skin="observatory"] .lab-exhibit-canvas h3,
+:root[data-skin="observatory"] .lab-exhibit-canvas h4 {
+  font-family: inherit;
+  letter-spacing: 0;
+}
+
+/* ==========================================================================
+   4. Observatory Topbar & Brass Meridian Navigation
+   ========================================================================== */
+
+:root[data-skin="observatory"] .topbar {
+  background: var(--paper);
+  border-bottom: 1.5px solid var(--obs-brass);
+  box-shadow: var(--shadow-xs);
+}
+
+:root[data-skin="observatory"] .topbar .brand-block strong {
+  font-size: 18px;
+  letter-spacing: 0.05em;
+}
+
+:root[data-skin="observatory"] .topbar .brand-mark,
+:root[data-skin="observatory"] .sec-auth-mark {
+  border-radius: 4px;
+  border: 1.5px solid var(--obs-brass);
+  background: var(--obs-brass-wash);
+  padding: 1px;
+}
+
+:root[data-skin="observatory"] .topnav .keycap {
+  border-radius: 3px;
+  border: 1px solid transparent;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--obs-font-serif);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+:root[data-skin="observatory"] .topnav .keycap:hover {
+  color: var(--obs-brass);
+  background: transparent;
+  border-color: transparent;
+  border-bottom-color: var(--line);
+}
+
+:root[data-skin="observatory"] .topnav .keycap.active {
+  color: var(--obs-brass);
+  background: var(--obs-brass-wash);
+  border-color: color-mix(in srgb, var(--obs-brass) 45%, transparent);
+  border-bottom-color: var(--obs-brass);
+}
+
+:root[data-skin="observatory"] .topnav .keycap.active kbd {
+  background: var(--paper);
+  color: var(--obs-brass);
+  border: 1px solid color-mix(in srgb, var(--obs-brass) 55%, var(--line));
+}
+
+:root[data-skin="observatory"] .topnav-menu {
+  border: 1px solid var(--obs-brass);
+  border-radius: 4px;
+  background: var(--paper);
+  box-shadow: var(--shadow-md);
+}
+
+:root[data-skin="observatory"] .topnav-menu a.active {
+  background: var(--obs-brass-wash);
+  color: var(--obs-brass);
+  box-shadow: inset 3px 0 0 var(--obs-brass);
+}
+
+:root[data-skin="observatory"] .topbar-icon,
+:root[data-skin="observatory"] .reading-size select {
+  border-radius: 4px;
+  border-color: var(--line);
+}
+
+:root[data-skin="observatory"] .topbar-icon:hover,
+:root[data-skin="observatory"] .reading-size select:hover {
+  border-color: var(--obs-brass);
+  background: var(--obs-brass-wash);
+  color: var(--ink-strong);
+}
+
+:root[data-skin="observatory"] .status-chip i {
+  border-radius: 50%;
+  border-color: var(--obs-brass);
+}
+
+:root[data-skin="observatory"] .status-chip.tone-ready i {
+  background: var(--ok-text);
+  border-color: var(--ok-text);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--ok-text) 55%, transparent);
+}
+
+/* ==========================================================================
+   5. Celestial Folio Panels, Mastheads & Controls
+   ========================================================================== */
+
+:root[data-skin="observatory"] .today-hero,
+:root[data-skin="observatory"] .sec-header,
+:root[data-skin="observatory"] .page-header,
+:root[data-skin="observatory"] .lab-exhibit-header {
+  padding-bottom: 16px;
+  border-bottom: 1.5px solid var(--obs-brass);
+}
+
+:root[data-skin="observatory"] .today-hero h1,
+:root[data-skin="observatory"] .sec-header h1,
+:root[data-skin="observatory"] .lab-exhibit-kicker {
+  color: var(--obs-brass);
+  font-family: var(--obs-font-serif);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+:root[data-skin="observatory"] .eyebrow::before {
+  width: 6px;
+  height: 6px;
+  background: var(--obs-brass);
+  transform: rotate(45deg);
+}
+
+:root[data-skin="observatory"] .sec-panel,
+:root[data-skin="observatory"] .study-panel,
+:root[data-skin="observatory"] .task-board,
+:root[data-skin="observatory"] .register,
+:root[data-skin="observatory"] .knowledge-detail-panel,
+:root[data-skin="observatory"] .backup-band.sec-band,
+:root[data-skin="observatory"] .questions-page.sec-questions .filter-band.sec-filter-panel,
+:root[data-skin="observatory"] .filter-band,
+:root[data-skin="observatory"] .storage-facts.sec-facts-list,
+:root[data-skin="observatory"] .question-list.sec-q-list,
+:root[data-skin="observatory"] .document-list.sec-doc-list,
+:root[data-skin="observatory"] .mock-rule-grid,
+:root[data-skin="observatory"] .mock-history-list,
+:root[data-skin="observatory"] .mock-empty-state,
+:root[data-skin="observatory"] .lab-exhibit-control-card,
+:root[data-skin="observatory"] .lab-exhibit-steps .step-explorer,
+:root[data-skin="observatory"] .lab-exhibit-page .lab-section-nav,
+:root[data-skin="observatory"] .lab-exhibit-page .lab-tabs,
+:root[data-skin="observatory"] .pwa-update-notice {
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  box-shadow: var(--shadow-xs);
+}
+
+:root[data-skin="observatory"] .study-panel.today-explore {
+  border: 0;
+  border-top: 1.5px solid var(--obs-brass);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+:root[data-skin="observatory"] .metric-grid article,
+:root[data-skin="observatory"] .data-summary article,
+:root[data-skin="observatory"] .more-grid.sec-more-grid a.sec-more-card,
+:root[data-skin="observatory"] .review-page.sec-review .memory-preview.sec-card-item {
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  border-top: 2px solid color-mix(in srgb, var(--obs-brass) 58%, var(--line));
+  background: var(--paper);
+  box-shadow: var(--shadow-xs);
+}
+
+:root[data-skin="observatory"] .metric-grid article:hover,
+:root[data-skin="observatory"] .data-summary article:hover,
+:root[data-skin="observatory"] .more-grid.sec-more-grid a.sec-more-card:hover {
+  border-color: var(--obs-brass);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Gilded Brass Buttons & Controls */
+:root[data-skin="observatory"] .primary-command,
+:root[data-skin="observatory"] .rl-primary-btn,
+:root[data-skin="observatory"] .rl-primary-link {
+  border-radius: 4px;
+  border: 1px solid var(--obs-brass);
+  background: var(--obs-brass);
+  color: var(--obs-brass-ink);
+  font-family: var(--obs-font-serif);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  box-shadow: 0 2px 0 color-mix(in srgb, var(--obs-brass) 45%, #000);
+}
+
+:root[data-skin="observatory"] .primary-command:hover:not(:disabled),
+:root[data-skin="observatory"] .rl-primary-btn:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--obs-brass) 88%, var(--ink-strong));
+  border-color: color-mix(in srgb, var(--obs-brass) 88%, var(--ink-strong));
+  color: var(--obs-brass-ink);
+}
+
+:root[data-skin="observatory"] .primary-command:active:not(:disabled),
+:root[data-skin="observatory"] .rl-primary-btn:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+:root[data-skin="observatory"] .secondary-command:not(:disabled),
+:root[data-skin="observatory"] .rl-secondary-btn:not(:disabled) {
+  border-radius: 4px;
+  border-color: color-mix(in srgb, var(--obs-brass) 48%, var(--line));
+  background: var(--paper);
+  color: var(--ink-strong);
+}
+
+:root[data-skin="observatory"] .secondary-command:hover:not(:disabled),
+:root[data-skin="observatory"] .rl-secondary-btn:hover:not(:disabled) {
+  border-color: var(--obs-brass);
+  background: var(--obs-brass-wash);
+}
+
+:root[data-skin="observatory"] .segmented-control {
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  background: var(--bone);
+}
+
+:root[data-skin="observatory"] .segmented-control button.active,
+:root[data-skin="observatory"] .knowledge-page .knowledge-toolbar .segmented-control button.active,
+:root[data-skin="observatory"] .knowledge-page .knowledge-quota-control button.active,
+:root[data-skin="observatory"] .sec-mode-tab.is-active,
+:root[data-skin="observatory"] .mastery-control.rl-mastery button.active {
+  background: var(--obs-dome-bg);
+  color: var(--obs-dome-ink);
+  box-shadow: inset 0 -2.5px 0 var(--obs-dome-gold);
+}
+
+:root[data-skin="observatory"] .register-filter-chip.is-active {
+  border-color: var(--obs-brass);
+  background: var(--obs-brass);
+  color: var(--obs-brass-ink);
+}
+
+/* ==========================================================================
+   6. Today Page Celestial Dome, Astrolabe Orbits & Shooting Star Easter Egg
+   ========================================================================== */
+
+:root[data-skin="observatory"] .page.today-page.is-observatory {
+  width: min(1360px, 100%);
+  padding: 26px 30px 48px;
+}
+
+:root[data-skin="observatory"] .obs-dome {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+:root[data-skin="observatory"] .obs-skybar {
+  position: relative;
+  overflow: hidden;
+  padding: 15px 18px;
+  border: 1px solid color-mix(in srgb, var(--obs-brass) 48%, var(--line));
+  border-top: 2px solid var(--obs-brass);
+  border-radius: 5px;
+  background: var(--paper);
+  box-shadow: var(--shadow-xs);
+}
+
+/* Delicate concentric brass orbital arc watermarks */
+:root[data-skin="observatory"] .obs-skybar::before {
+  content: "";
+  position: absolute;
+  top: -72px;
+  right: -40px;
+  width: 210px;
+  height: 210px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--obs-brass) 28%, transparent);
+  pointer-events: none;
+}
+
+:root[data-skin="observatory"] .obs-skybar::after {
+  content: "";
+  position: absolute;
+  top: -42px;
+  right: -10px;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  border: 1px dashed color-mix(in srgb, var(--obs-brass) 22%, transparent);
+  pointer-events: none;
+}
+
+:root[data-skin="observatory"] .obs-sky-fx {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 3;
+}
+
+:root[data-skin="observatory"] .obs-shooting-star {
+  position: absolute;
+  top: 10px;
+  left: 6%;
+  width: 140px;
+  height: 2px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, transparent, var(--obs-brass), var(--ink-strong));
+  opacity: 0;
+}
+
+:root[data-skin="observatory"] .obs-skybar-row {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+}
+
+:root[data-skin="observatory"] .obs-skybar-id {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  min-width: 0;
+}
+
+:root[data-skin="observatory"] .obs-astrolabe-emblem {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1.5px solid var(--obs-brass);
+  background: var(--obs-brass-wash);
+  color: var(--obs-brass);
+  font-size: 12px;
+  line-height: 1;
+}
+
+:root[data-skin="observatory"] .obs-skybar-title {
+  margin: 0;
+  font-family: var(--obs-font-serif);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ink-strong);
+}
+
+:root[data-skin="observatory"] .obs-skybar-coords {
+  font-family: var(--obs-font-mono);
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+  font-variant-numeric: tabular-nums;
+}
+
+:root[data-skin="observatory"] .obs-skybar-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+:root[data-skin="observatory"] .obs-meteor-btn {
+  appearance: none;
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--obs-brass);
+  border-radius: 4px;
+  background: var(--obs-dome-bg);
+  color: var(--obs-dome-gold);
+  font-family: var(--obs-font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: border-color 140ms ease, background-color 140ms ease, transform 120ms ease;
+}
+
+:root[data-skin="observatory"] .obs-meteor-btn:hover {
+  border-color: var(--obs-dome-nebula);
+  color: var(--obs-dome-ink);
+  transform: translateY(-1px);
+}
+
+:root[data-skin="observatory"] .obs-sound-btn {
+  appearance: none;
+  min-height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--bone);
+  color: var(--muted);
+  font-family: var(--obs-font-mono);
+  font-size: 12px;
+  font-weight: 650;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+:root[data-skin="observatory"] .obs-sound-btn:hover {
+  border-color: var(--obs-brass);
+  color: var(--ink-strong);
+}
+
+:root[data-skin="observatory"] .obs-sound-btn.is-on {
+  border-color: var(--ok-text);
+  background: var(--obs-nebula-wash);
+  color: var(--ok-text);
+}
+
+/* Main Dome Grid */
+:root[data-skin="observatory"] .obs-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(320px, 0.96fr);
+  gap: 24px;
+  align-items: start;
+}
+
+:root[data-skin="observatory"] .obs-grid.obs-grid--no-atlas {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+:root[data-skin="observatory"] .obs-main {
+  min-width: 0;
+}
+
+:root[data-skin="observatory"] .obs-stat-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 22px;
+  flex-wrap: wrap;
+  padding: 18px 20px;
+  margin-bottom: 16px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--paper);
+  box-shadow: var(--shadow-xs);
+}
+
+:root[data-skin="observatory"] .obs-stat-main {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-wrap: wrap;
+  min-width: 0;
+  flex: 1 1 320px;
+}
+
+:root[data-skin="observatory"] .obs-degree-num {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  flex: 0 0 auto;
+}
+
+:root[data-skin="observatory"] .obs-degree-num span {
+  position: relative;
+  font-family: var(--obs-font-num);
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(62px, 5.6vw, 88px);
+  line-height: 0.86;
+  color: var(--obs-brass);
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  padding-right: 0.24em;
+}
+
+:root[data-skin="observatory"] .obs-degree-num span::after {
+  content: "°";
+  position: absolute;
+  top: 0.04em;
+  right: 0;
+  font-size: 0.42em;
+  font-style: normal;
+  color: var(--obs-brass);
+}
+
+:root[data-skin="observatory"] .obs-degree-num.is-complete span,
+:root[data-skin="observatory"] .obs-degree-num.is-complete span::after {
+  color: var(--ok-text);
+}
+
+:root[data-skin="observatory"] .obs-degree-num.is-empty span,
+:root[data-skin="observatory"] .obs-degree-num.is-empty span::after {
+  color: var(--muted);
+}
+
+:root[data-skin="observatory"] .obs-degree-num small {
+  font-family: var(--obs-font-serif);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+}
+
+:root[data-skin="observatory"] .obs-degree-num.is-complete small {
+  padding: 2px 7px;
+  border: 1px solid var(--ok-text);
+  border-radius: 3px;
+  background: var(--obs-nebula-wash);
+  color: var(--ok-text);
+}
+
+:root[data-skin="observatory"] .obs-stat-prose {
+  min-width: 0;
+  flex: 1 1 220px;
+}
+
+:root[data-skin="observatory"] .obs-stat-prose .today-statement {
+  font-size: clamp(22px, 2.2vw, 30px);
+  line-height: 1.24;
+}
+
+:root[data-skin="observatory"] .obs-stat-prose .today-breakdown {
+  margin-top: 8px;
+}
+
+/* ==========================================================================
+   7. Weekly Study Strip — Seven-Day Lunar Phase Track (七日月相轨)
+   ========================================================================== */
+
+:root[data-skin="observatory"] .weekly-strip {
+  padding: 16px 18px;
+  margin-bottom: 16px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--paper);
+  box-shadow: var(--shadow-xs);
+}
+
+:root[data-skin="observatory"] .weekly-strip-head h2 {
+  font-family: var(--obs-font-serif);
+  font-size: 15.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+:root[data-skin="observatory"] .weekly-day {
+  min-height: 62px;
+  padding: 8px 4px 7px;
+  border: 1px solid var(--line);
+  border-bottom-width: 1px;
+  border-radius: 4px;
+  background: var(--bone);
+  gap: 5px;
+}
+
+:root[data-skin="observatory"] .weekly-day:hover {
+  border-color: var(--obs-brass);
+  background: var(--paper);
+}
+
+:root[data-skin="observatory"] .weekly-day-name {
+  font-family: var(--obs-font-serif);
+  font-weight: 700;
+}
+
+:root[data-skin="observatory"] .weekly-day-seal {
+  display: none;
+}
+
+:root[data-skin="observatory"] .weekly-day-led {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1.5px solid color-mix(in srgb, var(--muted) 68%, var(--line));
+  background: transparent;
+}
+
+:root[data-skin="observatory"] .weekly-day.is-studied {
+  border-color: var(--obs-brass);
+  background: var(--obs-brass-wash);
+}
+
+:root[data-skin="observatory"] .weekly-day.is-studied .weekly-day-led {
+  border-color: var(--obs-brass);
+  background: var(--obs-brass);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--obs-brass) 58%, transparent);
+}
+
+:root[data-skin="observatory"] .weekly-day.is-studied .weekly-day-led::after {
+  content: "✦";
+  font-size: 9px;
+  line-height: 1;
+  color: var(--obs-brass-ink);
+}
+
+:root[data-skin="observatory"] .weekly-day.is-today {
+  border-color: var(--obs-rule-heavy);
+}
+
+:root[data-skin="observatory"] .weekly-day.is-today::after {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--signal);
+}
+
+:root[data-skin="observatory"] .weekly-day.is-selected {
+  border-color: var(--obs-brass);
+  box-shadow: inset 0 -2.5px 0 var(--obs-brass);
+}
+
+:root[data-skin="observatory"] .weekly-detail {
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--obs-brass);
+  background: var(--bone);
+}
+
+:root[data-skin="observatory"] .weekly-detail-badge.is-studied {
+  border-color: var(--ok-text);
+  background: var(--obs-nebula-wash);
+  color: var(--ok-text);
+}
+
+/* ==========================================================================
+   8. Daily Tasks — Celestial Observation Schedule & Brass Astrolabe Lock
+   ========================================================================== */
+
+:root[data-skin="observatory"] .task-meter {
+  height: 5px;
+  border-radius: 99px;
+  background: var(--off);
+}
+
+:root[data-skin="observatory"] .task-meter span {
+  background: linear-gradient(90deg, var(--obs-brass), var(--ok-text));
+}
+
+:root[data-skin="observatory"] .task-board.task-board--broadsheet {
+  padding: 18px 20px 20px;
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--paper);
+  box-shadow: var(--shadow-xs);
+}
+
+:root[data-skin="observatory"] .task-board.task-board--broadsheet .task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+:root[data-skin="observatory"] .task-board .task-list li.task-ticket {
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  border-bottom-width: 1px;
+  background: var(--bone);
+}
+
+:root[data-skin="observatory"] .task-board .task-list li.task-ticket:not(.is-blocked):hover {
+  border-color: var(--obs-brass);
+  background: var(--paper);
+}
+
+:root[data-skin="observatory"] .task-board .task-list li.task-ticket.is-next {
+  border-color: color-mix(in srgb, var(--obs-brass) 70%, var(--line));
+  box-shadow: inset 3.5px 0 0 var(--obs-brass);
+}
+
+:root[data-skin="observatory"] .task-ticket .task-index {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 46px;
+  font-family: var(--obs-font-num);
+  font-style: italic;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--obs-brass);
+  border-right: 1px dashed var(--line);
+}
+
+:root[data-skin="observatory"] .task-ticket .task-index::after {
+  content: "°";
+  font-style: normal;
+  font-size: 12px;
+  line-height: 1;
+  margin-left: 1px;
+  transform: translateY(-0.22em);
+}
+
+:root[data-skin="observatory"] .task-ticket.is-done .task-index {
+  color: var(--ok-text);
+}
+
+:root[data-skin="observatory"] .task-ticket .task-name {
+  font-family: var(--obs-font-serif);
+  font-weight: 700;
+}
+
+:root[data-skin="observatory"] .task-ticket.is-done .task-name {
+  text-decoration: line-through;
+  text-decoration-color: color-mix(in srgb, var(--ok-text) 55%, transparent);
+}
+
+:root[data-skin="observatory"] .task-ticket .task-state {
+  padding: 3px 9px;
+  border-radius: 3px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  font-family: var(--obs-font-serif);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+:root[data-skin="observatory"] .task-ticket.is-due .task-state {
+  border-color: var(--obs-brass);
+  background: var(--obs-brass-wash);
+  color: var(--obs-brass);
+}
+
+:root[data-skin="observatory"] .task-ticket.is-done .task-state {
+  border-color: var(--ok-text);
+  background: var(--obs-nebula-wash);
+  color: var(--ok-text);
+}
+
+:root[data-skin="observatory"] .task-ticket.is-done .task-state::before {
+  content: "✦ ";
+}
+
+/* ==========================================================================
+   9. Right Column: Four-Constellation Midnight Star Atlas
+   ========================================================================== */
+
+:root[data-skin="observatory"] .obs-atlas {
+  padding: 18px;
+  border: 1px solid color-mix(in srgb, var(--obs-brass) 48%, var(--line));
+  border-top: 2px solid var(--obs-brass);
+  border-radius: 5px;
+  background: var(--paper);
+  box-shadow: var(--shadow-xs);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+@media (min-width: 1080px) {
+  :root[data-skin="observatory"] .obs-atlas {
+    position: sticky;
+    top: 76px;
+  }
+}
+
+:root[data-skin="observatory"] .obs-atlas-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+:root[data-skin="observatory"] .obs-atlas-head h2 {
+  margin: 0;
+  font-family: var(--obs-font-serif);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ink-strong);
+}
+
+:root[data-skin="observatory"] .obs-atlas-head h2 span {
+  font-family: var(--obs-font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+:root[data-skin="observatory"] .obs-atlas-head a {
+  color: var(--obs-brass);
+  font-family: var(--obs-font-serif);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+:root[data-skin="observatory"] .obs-constellations {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+:root[data-skin="observatory"] .obs-constellation {
+  padding: 10px 12px 11px;
+  border-radius: 4px;
+  border: 1px solid var(--obs-dome-line);
+  background-color: var(--obs-dome-bg);
+  background-image:
+    radial-gradient(1px 1px at 20% 30%, rgba(242, 236, 224, 0.35) 100%, transparent),
+    radial-gradient(1px 1px at 78% 24%, rgba(232, 186, 88, 0.45) 100%, transparent);
+  color: var(--obs-dome-ink);
+}
+
+:root[data-skin="observatory"] .obs-constellation-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 9px;
+}
+
+:root[data-skin="observatory"] .obs-constellation-code {
+  font-family: var(--obs-font-mono);
+  font-size: 10.5px;
+  font-weight: 750;
+  letter-spacing: 0.1em;
+  color: var(--obs-dome-gold);
+}
+
+:root[data-skin="observatory"] .obs-constellation-title {
+  color: var(--obs-dome-ink);
+  font-family: var(--obs-font-serif);
+  font-size: 13.5px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+:root[data-skin="observatory"] .obs-constellation-title small {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--obs-dome-muted);
+}
+
+:root[data-skin="observatory"] .obs-constellation-title:hover {
+  color: var(--obs-dome-gold);
+}
+
+:root[data-skin="observatory"] .obs-constellation-meta {
+  margin-left: auto;
+  font-family: var(--obs-font-mono);
+  font-size: 11px;
+  color: var(--obs-dome-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+:root[data-skin="observatory"] .obs-star-field {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 15px);
+  gap: 6px;
+}
+
+/* Celestial Star Nodes inside Atlas & Legend */
+:root[data-skin="observatory"] .almanac-bead {
+  appearance: none;
+  position: relative;
+  width: 15px;
+  height: 15px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1.5px solid rgba(152, 166, 194, 0.48);
+  background: #13203A;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: transform 160ms var(--ease), border-color 140ms ease, background-color 140ms ease;
+}
+
+:root[data-skin="observatory"] .almanac-bead::after {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: transparent;
+}
+
+:root[data-skin="observatory"] .almanac-bead.is-practicing {
+  border-color: var(--obs-dome-crimson);
+  background: rgba(240, 106, 92, 0.2);
+}
+
+:root[data-skin="observatory"] .almanac-bead.is-practicing::after {
+  background: var(--obs-dome-crimson);
+}
+
+:root[data-skin="observatory"] .almanac-bead.is-consolidating {
+  border-color: var(--obs-dome-gold);
+  background: linear-gradient(to top, var(--obs-dome-gold) 50%, #13203A 50%);
+}
+
+:root[data-skin="observatory"] .almanac-bead.is-stable {
+  border-color: var(--obs-dome-nebula);
+  background: var(--obs-dome-nebula);
+  box-shadow: 0 0 7px rgba(92, 224, 210, 0.55);
+}
+
+:root[data-skin="observatory"] .almanac-bead.is-stable::after {
+  width: 4px;
+  height: 4px;
+  background: #042421;
+}
+
+:root[data-skin="observatory"] .almanac-bead.is-today {
+  box-shadow: 0 0 0 1.5px var(--obs-dome-bg), 0 0 0 3px var(--obs-dome-gold);
+}
+
+:root[data-skin="observatory"] .almanac-bead.is-active,
+:root[data-skin="observatory"] .almanac-bead:hover {
+  transform: scale(1.26);
+  z-index: 2;
+}
+
+:root[data-skin="observatory"] .almanac-bead[aria-pressed="true"] {
+  box-shadow: 0 0 0 1.5px var(--obs-dome-bg), 0 0 0 3px var(--obs-dome-ink);
+}
+
+:root[data-skin="observatory"] .obs-ephemeris {
+  padding: 11px 12px;
+  border-radius: 4px;
+  border: 1px dashed var(--line);
+  background: var(--bone);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+:root[data-skin="observatory"] .obs-ephemeris-copy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+:root[data-skin="observatory"] .obs-ephemeris-sky {
+  font-family: var(--obs-font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+:root[data-skin="observatory"] .obs-ephemeris-copy strong {
+  font-family: var(--obs-font-serif);
+  font-size: 14px;
+  color: var(--ink-strong);
+}
+
+:root[data-skin="observatory"] .obs-ephemeris-state {
+  padding: 1px 6px;
+  border-radius: 3px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  font-family: var(--obs-font-serif);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+:root[data-skin="observatory"] .obs-ephemeris-state.is-practicing {
+  border-color: var(--signal);
+  background: var(--obs-crimson-wash);
+  color: var(--signal-text);
+}
+
+:root[data-skin="observatory"] .obs-ephemeris-state.is-consolidating {
+  border-color: var(--obs-brass);
+  background: var(--obs-brass-wash);
+  color: var(--obs-brass);
+}
+
+:root[data-skin="observatory"] .obs-ephemeris-state.is-stable {
+  border-color: var(--ok-text);
+  background: var(--obs-nebula-wash);
+  color: var(--ok-text);
+}
+
+:root[data-skin="observatory"] .obs-ephemeris-nums {
+  font-family: var(--obs-font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+:root[data-skin="observatory"] .obs-ephemeris-link {
+  align-self: flex-start;
+  font-family: var(--obs-font-serif);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--obs-brass);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+:root[data-skin="observatory"] .obs-star-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin: 0;
+  padding: 10px 0 0;
+  border-top: 1px dashed var(--line);
+  list-style: none;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+:root[data-skin="observatory"] .obs-star-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+:root[data-skin="observatory"] .obs-star-legend .almanac-bead {
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+}
+
+:root[data-skin="observatory"] .obs-star-legend .almanac-bead.is-today {
+  box-shadow: 0 0 0 1px var(--paper), 0 0 0 2.5px var(--obs-brass);
+}
+
+/* ==========================================================================
+   10. Practice, Parallax Mistake Markup & Starburst Concept Ignition
+   ========================================================================== */
+
+:root[data-skin="observatory"] .practice-topbar.rl-topbar {
+  border-bottom: 1.5px solid var(--obs-brass);
+  background: color-mix(in srgb, var(--paper) 94%, transparent);
+}
+
+:root[data-skin="observatory"] .question-index.rl-question-num {
+  border-radius: 50%;
+  border: 1.5px solid var(--obs-brass);
+  background: var(--obs-brass-wash);
+  color: var(--obs-brass);
+  font-family: var(--obs-font-num);
+  font-style: italic;
+  font-weight: 700;
+}
+
+:root[data-skin="observatory"] .palette-grid.rl-palette-grid button.current {
+  background: var(--obs-brass);
+  border-color: var(--obs-brass);
+  color: var(--obs-brass-ink);
+}
+
+:root[data-skin="observatory"] .option-list.rl-options > button.rl-option {
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+
+:root[data-skin="observatory"] .option-list.rl-options > button.rl-option:hover:not(:disabled) {
+  border-color: var(--obs-brass);
+  background: var(--obs-brass-wash);
+}
+
+:root[data-skin="observatory"] .option-list.rl-options > button.rl-option.correct {
+  border-color: var(--ok-text);
+  background: var(--obs-nebula-wash);
+}
+
+:root[data-skin="observatory"] .option-list.rl-options > button.rl-option.correct > .rl-option-key {
+  border-color: var(--ok-text);
+  background: var(--ok-text);
+  color: var(--lit-ink);
+}
+
+:root[data-skin="observatory"] .option-list.rl-options > button.rl-option.incorrect {
+  border-color: var(--signal);
+  background: var(--obs-crimson-wash);
+}
+
+:root[data-skin="observatory"] .option-list.rl-options > button.rl-option.incorrect > .rl-option-key {
+  border-color: var(--signal);
+  background: var(--signal);
+  color: var(--signal-ink);
+}
+
+/* Answer Panel & Vernier Parallax Markup */
+:root[data-skin="observatory"] .answer-panel.rl-answer-panel {
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  border-left: 3.5px solid var(--obs-brass);
+  background: var(--bone);
+}
+
+:root[data-skin="observatory"] .answer-panel.rl-answer-panel.is-correction,
+:root[data-skin="observatory"] .answer-panel.rl-answer-panel.is-wrong,
+:root[data-skin="observatory"] .answer-panel.rl-answer-panel:has(.incorrect-text) {
+  border-left-color: var(--signal);
+  background: color-mix(in srgb, var(--obs-crimson-wash) 28%, var(--paper));
+}
+
+:root[data-skin="observatory"] .answer-panel.rl-answer-panel.is-correct,
+:root[data-skin="observatory"] .answer-panel.rl-answer-panel:has(.correct-text) {
+  border-left-color: var(--ok-text);
+  background: color-mix(in srgb, var(--obs-nebula-wash) 24%, var(--paper));
+}
+
+:root[data-skin="observatory"] .rl-correction-kicker {
+  border-radius: 3px;
+  border: 1px solid var(--signal);
+  background: var(--signal);
+  color: var(--signal-ink);
+  font-family: var(--obs-font-serif);
+  letter-spacing: 0.14em;
+}
+
+:root[data-skin="observatory"] .rl-compare-item.is-picked .rl-compare-key {
+  border: 1.5px solid var(--signal);
+  background: var(--obs-crimson-wash);
+  color: var(--signal-text);
+}
+
+:root[data-skin="observatory"] .rl-compare-item.is-answer .rl-compare-key {
+  border: 1.5px solid var(--ok-text);
+  background: var(--obs-nebula-wash);
+  color: var(--ok-text);
+}
+
+:root[data-skin="observatory"] .rl-mistake-panel {
+  border-radius: 4px;
+  border: 1px dashed color-mix(in srgb, var(--signal) 48%, var(--line));
+  border-left: 3px solid var(--signal);
+  background: color-mix(in srgb, var(--obs-crimson-wash) 34%, var(--paper));
+}
+
+:root[data-skin="observatory"] .rl-mistake-chip,
+:root[data-skin="observatory"] .diagnostic-mistake-group button.diagnostic-reason-chip {
+  border-radius: 3px;
+  border: 1px solid color-mix(in srgb, var(--obs-brass) 45%, var(--line));
+  border-bottom-width: 1px;
+  background: var(--paper);
+  color: var(--ink-strong);
+  font-family: var(--obs-font-serif);
+  font-weight: 700;
+  padding: 0 11px;
+}
+
+:root[data-skin="observatory"] .rl-mistake-chip::before,
+:root[data-skin="observatory"] .diagnostic-mistake-group button.diagnostic-reason-chip::before {
+  content: "✦" / "";
+  font-size: 9px;
+  color: var(--obs-brass);
+  opacity: 0.7;
+}
+
+:root[data-skin="observatory"] .rl-mistake-chip:hover:not(:disabled):not(.is-active),
+:root[data-skin="observatory"] .diagnostic-mistake-group button.diagnostic-reason-chip:hover:not([aria-pressed="true"]) {
+  border-color: var(--signal);
+  background: var(--obs-crimson-wash);
+  color: var(--signal-text);
+}
+
+:root[data-skin="observatory"] .rl-mistake-chip.is-active,
+:root[data-skin="observatory"] .diagnostic-mistake-group button.diagnostic-reason-chip[aria-pressed="true"] {
+  border: 1.5px solid var(--signal);
+  background: var(--obs-crimson-wash);
+  color: var(--signal-text);
+  box-shadow: 0 0 0 1px var(--paper), 0 0 0 2.2px var(--signal);
+  transform: none;
+}
+
+:root[data-skin="observatory"] .rl-mistake-chip.is-active::before,
+:root[data-skin="observatory"] .diagnostic-mistake-group button.diagnostic-reason-chip[aria-pressed="true"]::before {
+  color: var(--signal-text);
+  opacity: 1;
+}
+
+/* Concept Register & Star Ignition */
+:root[data-skin="observatory"] .register-meter span {
+  border-radius: 99px;
+}
+
+:root[data-skin="observatory"] .register-meter .is-stable { background: var(--ok-text); }
+:root[data-skin="observatory"] .register-meter .is-consolidating { background: var(--obs-brass); }
+:root[data-skin="observatory"] .register-meter .is-practicing {
+  background: repeating-linear-gradient(90deg, var(--signal) 0 2px, transparent 2px 5px);
+}
+
+:root[data-skin="observatory"] .bit,
+:root[data-skin="observatory"] .rl-concept-bit {
+  border-radius: 50%;
+  border-width: 1.5px;
+  border-color: color-mix(in srgb, var(--obs-brass) 45%, var(--line));
+  background: var(--off);
+}
+
+:root[data-skin="observatory"] .bit.is-practicing,
+:root[data-skin="observatory"] .rl-concept-bit.is-practicing {
+  border-color: var(--signal);
+  background: var(--obs-crimson-wash);
+}
+
+:root[data-skin="observatory"] .bit.is-practicing::before,
+:root[data-skin="observatory"] .rl-concept-bit.is-practicing::after {
+  background: var(--signal);
+}
+
+:root[data-skin="observatory"] .bit.is-consolidating,
+:root[data-skin="observatory"] .rl-concept-bit.is-consolidating {
+  border-color: var(--obs-brass);
+  background: linear-gradient(to top, var(--obs-brass) 50%, var(--obs-brass-wash) 50%);
+}
+
+:root[data-skin="observatory"] .bit.is-stable,
+:root[data-skin="observatory"] .rl-concept-bit.is-stable {
+  border-color: var(--ok-text);
+  background: var(--ok-text);
+}
+
+:root[data-skin="observatory"] .bit.is-today {
+  box-shadow: 0 0 0 1.5px var(--paper), 0 0 0 3px var(--obs-brass);
+}
+
+:root[data-skin="observatory"] .bit.is-today::after {
+  content: none;
+}
+
+:root[data-skin="observatory"] .concept-light-mark.is-concept-promoted {
+  box-shadow: 0 0 0 1.5px var(--paper), 0 0 0 3px var(--obs-brass);
+}
+
+:root[data-skin="observatory"] .concept-light-pulse {
+  inset: -6px;
+  border-radius: 50%;
+  border: 1.5px solid var(--obs-brass);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--obs-brass) 65%, transparent);
+  background:
+    linear-gradient(90deg, transparent 44%, var(--obs-brass) 49%, var(--obs-brass) 51%, transparent 56%),
+    linear-gradient(0deg, transparent 44%, var(--obs-brass) 49%, var(--obs-brass) 51%, transparent 56%);
+}
+
+:root[data-skin="observatory"] .concept-promotion-badge {
+  border-radius: 3px;
+  border-color: var(--ok-text);
+  background: var(--obs-nebula-wash);
+  font-family: var(--obs-font-serif);
+}
+
+:root[data-skin="observatory"] .concept-promotion-badge.is-to-practicing {
+  border-color: var(--signal);
+  background: var(--obs-crimson-wash);
+}
+
+:root[data-skin="observatory"] .concept-promotion-badge.is-to-consolidating {
+  border-color: var(--obs-brass);
+  background: var(--obs-brass-wash);
+}
+
+:root[data-skin="observatory"] .concept-promotion-dot {
+  border-radius: 50%;
+}
+
+/* ==========================================================================
+   11. Card Review — Star-Atlas Folio Unfold & Astrolabe Rating Cards
+   ========================================================================== */
+
+:root[data-skin="observatory"] .study-panel.flashcard.rl-flashcard {
+  border: 1px solid color-mix(in srgb, var(--obs-brass) 45%, var(--line));
+  border-top: 2.5px solid var(--obs-brass);
+  border-radius: 5px;
+  background: var(--paper);
+  box-shadow: var(--shadow-sm);
+}
+
+:root[data-skin="observatory"] .rl-card-phase.is-revealed {
+  border-color: var(--obs-brass);
+  background: var(--obs-brass-wash);
+  color: var(--obs-brass);
+}
+
+:root[data-skin="observatory"] .rl-card-divider {
+  font-family: var(--obs-font-serif);
+  letter-spacing: 0.14em;
+  color: var(--obs-brass);
+}
+
+:root[data-skin="observatory"] .rl-keycap {
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  border-bottom: 2.5px solid var(--rating-accent, var(--obs-brass));
+  background: var(--bone);
+  font-family: var(--obs-font-serif);
+  font-weight: 700;
+}
+
+:root[data-skin="observatory"] .rl-rating-again { --rating-accent: var(--signal); }
+:root[data-skin="observatory"] .rl-rating-again:hover:not(:disabled) {
+  border-color: var(--signal);
+  background: var(--obs-crimson-wash);
+  color: var(--signal-text);
+}
+
+:root[data-skin="observatory"] .rl-rating-fuzzy { --rating-accent: var(--obs-brass); }
+:root[data-skin="observatory"] .rl-rating-fuzzy:hover:not(:disabled) {
+  border-color: var(--obs-brass);
+  background: var(--obs-brass-wash);
+  color: var(--obs-brass);
+}
+
+:root[data-skin="observatory"] .rl-rating-good { --rating-accent: var(--ok-text); }
+:root[data-skin="observatory"] .rl-rating-good:hover:not(:disabled) {
+  border-color: var(--ok-text);
+  background: var(--obs-nebula-wash);
+  color: var(--ok-text);
+}
+
+/* ==========================================================================
+   12. Celestial Micro-Animations (Shooting Star, Astrolabe Lock, Starburst)
+   ========================================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-skin="observatory"] .obs-shooting-star {
+    animation: obs-meteor-streak 880ms cubic-bezier(0.18, 0.88, 0.32, 1) forwards;
+  }
+
+  :root[data-skin="observatory"] .obs-meteor-label {
+    display: inline-block;
+    animation: obs-ephemeris-fade 280ms var(--ease) both;
+  }
+
+  :root[data-skin="observatory"] .task-ticket.is-just-done .task-state {
+    animation: obs-astrolabe-lock 580ms var(--ease) both;
+  }
+
+  :root[data-skin="observatory"] .rl-mistake-chip.is-just-stamped {
+    animation: obs-vernier-snap 320ms var(--ease) both;
+  }
+
+  :root[data-skin="observatory"] .concept-light-mark.is-concept-lit {
+    animation: obs-star-ignite 920ms var(--ease) both;
+  }
+
+  :root[data-skin="observatory"] .concept-light-mark.is-concept-lit .concept-light-pulse {
+    animation: obs-starburst-ring 920ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  :root[data-skin="observatory"] .rl-card-back-wrap {
+    animation: obs-folio-unfold 340ms var(--ease) both;
+  }
+}
+
+@keyframes obs-meteor-streak {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(9deg) scaleX(0.25);
+  }
+  20% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(620px, 64px) rotate(9deg) scaleX(1.1);
+  }
+}
+
+@keyframes obs-ephemeris-fade {
+  from { opacity: 0; transform: translateY(-3px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes obs-astrolabe-lock {
+  0% {
+    opacity: 0.25;
+    transform: scale(1.38) rotate(-22deg);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--obs-brass) 65%, transparent);
+  }
+  52% {
+    opacity: 1;
+    transform: scale(0.95) rotate(3deg);
+    box-shadow: 0 0 0 7px transparent;
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes obs-vernier-snap {
+  0% { transform: scale(1.09); }
+  55% { transform: scale(0.97); }
+  100% { transform: scale(1); }
+}
+
+@keyframes obs-star-ignite {
+  0% {
+    transform: scale(0.88);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--obs-brass) 75%, transparent);
+  }
+  38% {
+    transform: scale(1.32);
+    box-shadow: 0 0 0 2px var(--paper), 0 0 14px color-mix(in srgb, var(--obs-brass) 85%, transparent);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 1.5px var(--paper), 0 0 0 3px var(--obs-brass);
+  }
+}
+
+@keyframes obs-starburst-ring {
+  0% {
+    opacity: 0.95;
+    transform: scale(0.45) rotate(0deg);
+  }
+  45% {
+    opacity: 0.82;
+    transform: scale(1.55) rotate(22deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.2) rotate(45deg);
+  }
+}
+
+@keyframes obs-folio-unfold {
+  0% { opacity: 0; transform: translateY(-6px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-skin="observatory"] .obs-shooting-star,
+  :root[data-skin="observatory"] .obs-meteor-label,
+  :root[data-skin="observatory"] .task-ticket.is-just-done .task-state,
+  :root[data-skin="observatory"] .rl-mistake-chip.is-just-stamped,
+  :root[data-skin="observatory"] .concept-light-mark.is-concept-lit,
+  :root[data-skin="observatory"] .concept-light-mark.is-concept-lit .concept-light-pulse,
+  :root[data-skin="observatory"] .rl-card-back-wrap {
+    animation: none;
+    transform: none;
+  }
+
+  :root[data-skin="observatory"] .obs-shooting-star {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   13. Knowledge Star Chart, Stats Heatmap, Secondary Pages & Lab Outer Shell
+   ========================================================================== */
+
+:root[data-skin="observatory"] .knowledge-graph-panel {
+  display: flex;
+  flex-direction: column;
+  background: var(--obs-dome-bg);
+  color: var(--obs-dome-ink);
+  border: 1px solid var(--obs-dome-line);
+  border-top: 3px solid var(--obs-dome-gold);
+  border-radius: 5px;
+  padding: 20px 18px 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+:root[data-skin="observatory"] .knowledge-graph-panel .section-heading {
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--obs-dome-line);
+}
+
+:root[data-skin="observatory"] .knowledge-graph-panel .section-heading h2 {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--obs-dome-ink);
+  font-family: var(--obs-font-serif);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+:root[data-skin="observatory"] .knowledge-graph-panel .section-heading h2::before {
+  content: "✦";
+  font-size: 13px;
+  color: var(--obs-dome-gold);
+}
+
+:root[data-skin="observatory"] .knowledge-graph-panel .knowledge-root-command {
+  border-radius: 3px;
+  border: 1px solid var(--obs-dome-gold);
+  background: transparent;
+  color: var(--obs-dome-gold);
+  font-family: var(--obs-font-serif);
+  font-weight: 700;
+}
+
+:root[data-skin="observatory"] .knowledge-graph-panel .knowledge-root-command:hover:not(:disabled),
+:root[data-skin="observatory"] .knowledge-graph-panel .knowledge-root-command[aria-pressed="true"] {
+  background: rgba(232, 186, 88, 0.18);
+  color: var(--obs-dome-ink);
+}
+
+:root[data-skin="observatory"] .knowledge-graph-canvas {
+  flex: 1 1 500px;
+  background-color: var(--obs-dome-canvas);
+  background-image:
+    radial-gradient(circle at 50% 48%, rgba(232, 186, 88, 0.08), transparent 64%),
+    radial-gradient(1px 1px at 18% 24%, rgba(247, 242, 230, 0.45) 100%, transparent),
+    radial-gradient(1px 1px at 76% 18%, rgba(232, 186, 88, 0.45) 100%, transparent),
+    radial-gradient(1px 1px at 62% 82%, rgba(92, 224, 210, 0.4) 100%, transparent);
+  background-size: 100% 100%, 220px 180px, 260px 210px, 240px 200px;
+  border: 1px solid var(--obs-dome-line);
+  border-radius: 4px;
+}
+
+:root[data-skin="observatory"] .knowledge-graph-panel .knowledge-graph-legend {
+  border-top: 1px dashed var(--obs-dome-line);
+  color: var(--obs-dome-muted);
+}
+
+:root[data-skin="observatory"] .knowledge-graph-panel .knowledge-graph-legend .bit.is-unstarted {
+  border-color: var(--obs-dome-muted);
+  background: #13203A;
+}
+
+:root[data-skin="observatory"] .knowledge-graph-panel .knowledge-graph-legend .bit.is-practicing {
+  border-color: var(--obs-dome-crimson);
+  background: rgba(240, 106, 92, 0.22);
+}
+
+:root[data-skin="observatory"] .knowledge-graph-panel .knowledge-graph-legend .bit.is-practicing::before {
+  background: var(--obs-dome-crimson);
+}
+
+:root[data-skin="observatory"] .knowledge-graph-panel .knowledge-graph-legend .bit.is-consolidating {
+  border-color: var(--obs-dome-gold);
+  background: linear-gradient(to top, var(--obs-dome-gold) 50%, #13203A 50%);
+}
+
+:root[data-skin="observatory"] .knowledge-graph-panel .knowledge-graph-legend .bit.is-stable {
+  border-color: var(--obs-dome-ink);
+  background: var(--obs-dome-nebula);
+}
+
+:root[data-skin="observatory"] .knowledge-graph-panel .knowledge-graph-legend .graph-legend-group {
+  border-color: var(--obs-dome-gold);
+  background: #1A2742;
+}
+
+/* Concept Detail & Monograph Short Article */
+:root[data-skin="observatory"] .knowledge-page .knowledge-detail-panel .evidence-question-list a {
+  border-radius: 3px;
+  border: 1px solid color-mix(in srgb, var(--obs-brass) 42%, var(--line));
+  border-left: 3px solid var(--obs-brass);
+  background: var(--bone);
+  font-family: var(--obs-font-mono);
+  font-weight: 700;
+}
+
+:root[data-skin="observatory"] .knowledge-page .concept-article {
+  border-radius: 5px;
+  border: 1px solid var(--line);
+  border-top: 2.5px solid var(--obs-brass);
+  background: var(--paper);
+}
+
+:root[data-skin="observatory"] .knowledge-page .concept-article .concept-article-example,
+:root[data-skin="observatory"] .rl-concept-article-example {
+  margin: 18px 0;
+  padding: 15px 18px;
+  border: 1px dashed color-mix(in srgb, var(--obs-brass) 52%, var(--line));
+  border-left: 3px solid var(--obs-brass);
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--obs-brass-wash) 42%, var(--paper));
+}
+
+:root[data-skin="observatory"] .knowledge-page .concept-article .concept-article-example h3::before,
+:root[data-skin="observatory"] .rl-concept-article-example h4::before {
+  content: "✦ " / "";
+  color: var(--obs-brass);
+}
+
+:root[data-skin="observatory"] .knowledge-page .concept-article .concept-article-mistake,
+:root[data-skin="observatory"] .rl-concept-article-mistake {
+  margin: 18px 0 4px;
+  padding: 15px 18px;
+  border: 1px dashed color-mix(in srgb, var(--signal) 48%, var(--line));
+  border-left: 3px solid var(--signal);
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--obs-crimson-wash) 38%, var(--paper));
+}
+
+:root[data-skin="observatory"] .knowledge-page .concept-article .concept-article-mistake h3::before,
+:root[data-skin="observatory"] .rl-concept-article-mistake h4::before {
+  content: "✦ " / "";
+  color: var(--signal-text);
+}
+
+/* WrongPage Filters */
+:root[data-skin="observatory"] .diagnostic-filters {
+  padding: 16px 18px;
+  margin-bottom: 18px;
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--obs-brass);
+  border-radius: 5px;
+  background: var(--paper);
+}
+
+:root[data-skin="observatory"] .diagnostic-subject-group button[aria-pressed="true"] {
+  border-color: var(--obs-brass);
+  background: var(--obs-dome-bg);
+  color: var(--obs-dome-ink);
+  box-shadow: inset 0 -2px 0 var(--obs-dome-gold);
+}
+
+:root[data-skin="observatory"] .diagnostic-reason {
+  border-radius: 3px;
+  border: 1px solid color-mix(in srgb, var(--signal) 48%, var(--line));
+  background: var(--obs-crimson-wash);
+  color: var(--signal-text);
+  font-family: var(--obs-font-serif);
+  font-weight: 700;
+}
+
+/* Stats Heatmap & Bars */
+:root[data-skin="observatory"] .heatmap span,
+:root[data-skin="observatory"] .heatmap-legend i {
+  border-radius: 50%;
+  background: var(--obs-heat-0);
+}
+
+:root[data-skin="observatory"] .heatmap span[data-level="1"],
+:root[data-skin="observatory"] .heatmap-legend i[data-level="1"] { background: var(--obs-heat-1) !important; }
+:root[data-skin="observatory"] .heatmap span[data-level="2"],
+:root[data-skin="observatory"] .heatmap-legend i[data-level="2"] { background: var(--obs-heat-2) !important; }
+:root[data-skin="observatory"] .heatmap span[data-level="3"],
+:root[data-skin="observatory"] .heatmap-legend i[data-level="3"] { background: var(--obs-heat-3) !important; }
+:root[data-skin="observatory"] .heatmap span[data-level="4"],
+:root[data-skin="observatory"] .heatmap-legend i[data-level="4"] { background: var(--obs-heat-4) !important; }
+:root[data-skin="observatory"] .heatmap span[data-future="true"] { background: transparent !important; }
+
+:root[data-skin="observatory"] .sec-bar-ds { background: var(--ok-text); }
+:root[data-skin="observatory"] .sec-bar-co { background: var(--obs-brass); }
+:root[data-skin="observatory"] .sec-bar-os { background: var(--signal); }
+:root[data-skin="observatory"] .sec-bar-cn { background: var(--obs-rule-heavy); }
+
+/* Questions & Lab Outer Shell */
+:root[data-skin="observatory"] .question-list.sec-q-list .question-number {
+  border-radius: 50%;
+  border: 1px solid var(--obs-brass);
+  background: var(--obs-brass-wash);
+  color: var(--ink-strong);
+  font-family: var(--obs-font-num);
+  font-style: italic;
+}
+
+:root[data-skin="observatory"] .question-list.sec-q-list .question-number:hover:not(:disabled) {
+  background: var(--obs-brass);
+  color: var(--obs-brass-ink);
+}
+
+:root[data-skin="observatory"] .lab-exhibit-page .lab-section-nav a.active {
+  background: var(--obs-dome-bg);
+  color: var(--obs-dome-ink);
+  box-shadow: inset 0 -3px 0 var(--obs-dome-gold);
+}
+
+:root[data-skin="observatory"] .lab-exhibit-page .lab-section-nav a.active small {
+  color: var(--obs-dome-muted);
+}
+
+:root[data-skin="observatory"] .lab-exhibit-page .lab-tabs button.active,
+:root[data-skin="observatory"] .lab-exhibit-page .lab-tabs a.active {
+  color: var(--obs-brass);
+  background: var(--obs-brass-wash);
+  box-shadow: inset 0 -2.5px 0 var(--obs-brass);
+}
+
+:root[data-skin="observatory"] .lab-exhibit-steps .step-list li.current {
+  border-left: 3.5px solid var(--obs-brass);
+  background: color-mix(in srgb, var(--obs-brass-wash) 44%, var(--paper));
+}
+
+/* ==========================================================================
+   14. Responsive Breakpoints (<= 1079px & <= 760px)
+   ========================================================================== */
+
+@media (max-width: 1079px) {
+  :root[data-skin="observatory"] .obs-grid,
+  :root[data-skin="observatory"] .obs-grid.obs-grid--no-atlas {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+}
+
+@media (max-width: 760px) {
+  :root[data-skin="observatory"] .page.today-page.is-observatory {
+    padding: 16px 14px 32px;
+  }
+
+  :root[data-skin="observatory"] .obs-skybar {
+    padding: 12px 14px;
+  }
+
+  :root[data-skin="observatory"] .obs-skybar-coords {
+    width: 100%;
+    font-size: 11px;
+  }
+
+  :root[data-skin="observatory"] .obs-stat-row {
+    padding: 14px;
+  }
+
+  :root[data-skin="observatory"] .obs-degree-num span {
+    font-size: 58px;
+  }
+
+  :root[data-skin="observatory"] .weekly-strip {
+    padding: 12px;
+  }
+
+  :root[data-skin="observatory"] .weekly-day {
+    min-height: 54px;
+    padding: 6px 2px;
+  }
+
+  :root[data-skin="observatory"] .weekly-day-date {
+    display: none;
+  }
+
+  :root[data-skin="observatory"] .task-board.task-board--broadsheet {
+    padding: 14px 12px;
+  }
+
+  :root[data-skin="observatory"] .obs-atlas {
+    padding: 14px 12px;
+  }
+
+  :root[data-skin="observatory"] .obs-star-field {
+    grid-template-columns: repeat(auto-fill, 17px);
+    gap: 6px;
+  }
+
+  :root[data-skin="observatory"] .almanac-bead {
+    width: 17px;
+    height: 17px;
+  }
+
+  :root[data-skin="observatory"] .shell-v2 .mobile-nav {
+    border-top: 1.5px solid var(--obs-brass);
+    background: var(--paper);
+  }
+
+  :root[data-skin="observatory"] .shell-v2 .mobile-nav a.active {
+    color: var(--obs-brass);
+    background: var(--obs-brass-wash);
+    box-shadow: inset 0 2.5px 0 var(--obs-brass);
+  }
+
+  :root[data-skin="observatory"] .settings-page .backup-band .segmented-control {
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+  }
+
+  :root[data-skin="observatory"] .settings-page .backup-band .segmented-control button {
+    flex: 1 1 auto;
+  }
+}

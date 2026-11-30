@@ -10,6 +10,8 @@ import { AlmanacBookSpines } from '../components/AlmanacBookSpines';
 import { DailyTasks } from '../components/DailyTasks';
 import { STATE_LABELS, STATE_ORDER, SUBJECT_MARKS } from '../components/concept-labels';
 import { useSkin } from '../components/skin';
+import { ObservatorySkyBar, ObservatoryStarAtlas } from '../components/ObservatoryBoard';
+import { SplitFlapConceptRack, SplitFlapConsoleBar, SplitFlapCounter } from '../components/SplitFlapBoard';
 import { SubjectShape } from '../components/SubjectShape';
 import { formatAlmanacDateMeta, summarizeDailyPlanProgress } from '../components/today-interactions';
 import { WeeklyStudyStrip } from '../components/WeeklyStudyStrip';
@@ -17,6 +19,8 @@ import { WeeklyStudyStrip } from '../components/WeeklyStudyStrip';
 export function DashboardPage() {
   const skin = useSkin();
   const isAlmanac = skin === 'almanac';
+  const isSplitFlap = skin === 'splitflap';
+  const isObservatory = skin === 'observatory';
   const today = useBeijingDate();
   const { questions, attempts, currentProgress, assets } = useStudy();
   const availableQuestions = questions.filter((question) => questionAvailability(question, assets).practice);
@@ -80,8 +84,10 @@ export function DashboardPage() {
       ? String(planSummary.remainingTotal).padStart(2, '0')
       : '00';
 
+  const stableConceptsCount = register.subjects.reduce((sum, entry) => sum + entry.stable, 0);
+
   return (
-    <div className={`page dashboard-page today-page${isAlmanac ? ' is-almanac' : ''}`}>
+    <div className={`page dashboard-page today-page${isAlmanac ? ' is-almanac' : ''}${isSplitFlap ? ' is-splitflap' : ''}${isObservatory ? ' is-observatory' : ''}`}>
       {isAlmanac ? (
         <div className={`almanac-broadsheet${hasConcepts ? '' : ' almanac-broadsheet--no-shelf'}`}>
           <aside className="almanac-masthead" aria-label="今日卷目">
@@ -148,6 +154,151 @@ export function DashboardPage() {
               todayConceptIds={register.todayPlan.conceptIds}
             />
           )}
+        </div>
+      ) : isSplitFlap ? (
+        <div className="splitflap-console">
+          <SplitFlapConsoleBar
+            dateLabel={almanacDate.dottedDate}
+            weekdayZh={almanacDate.weekdayZh}
+            weekdayEn={almanacDate.weekdayEn}
+            doneCount={planSummary.doneCount}
+            totalCount={planSummary.total}
+            allCompleted={planSummary.allCompleted}
+            stableConcepts={stableConceptsCount}
+            totalConcepts={register.concepts.length}
+            weeklyStudyDays={register.weeklyStudyDays}
+          />
+
+          <div className={`splitflap-grid${hasConcepts ? '' : ' splitflap-grid--no-rack'}`}>
+            <div className="splitflap-main">
+              <header className="splitflap-stat-row">
+                <div className="splitflap-stat-main">
+                  <SplitFlapCounter
+                    value={giantNumber}
+                    allCompleted={planSummary.allCompleted}
+                    isEmpty={!planSummary.total}
+                    ariaLabel={planSummary.total > 0 ? `今日剩余 ${planSummary.remainingTotal} 项` : '今日暂无待办'}
+                  />
+                  <div className="splitflap-stat-prose">
+                    {planSummary.total > 0 ? (
+                      <p className="today-statement">
+                        今天 <b>{planSummary.total}</b> 项
+                        {register.todayPlan.conceptIds.length > 0 && (
+                          <> · 涉及 <b>{register.todayPlan.conceptIds.length}</b> 个概念</>
+                        )}
+                      </p>
+                    ) : (
+                      <p className="today-statement">
+                        {loading ? '正在准备今天的计划' : '今天没有排定的任务'}
+                      </p>
+                    )}
+                    {planSummary.total > 0 ? (
+                      <p className="today-breakdown">
+                        <span>题目 {planSummary.questionTotal}</span>
+                        <span>记忆卡 {planSummary.cardTotal}</span>
+                        <span>已完成 {planSummary.doneCount} / {planSummary.total}</span>
+                        {hasConcepts && <span>本周已学 {register.weeklyStudyDays} 天</span>}
+                      </p>
+                    ) : !loading && (
+                      <p className="today-breakdown">
+                        <Link to="/questions">去题库选题</Link>
+                        <Link to="/lab">做一个实验</Link>
+                      </p>
+                    )}
+                    {newbieGuide}
+                  </div>
+                </div>
+                {continuationControl && (
+                  <div className="splitflap-stat-action">{continuationControl}</div>
+                )}
+              </header>
+
+              {action.error && <p className="sec-inline-alert" role="alert">{action.error}</p>}
+              <WeeklyStudyStrip />
+              <DailyTasks variant="broadsheet" enableSpaceShortcut />
+            </div>
+
+            {hasConcepts && (
+              <SplitFlapConceptRack
+                concepts={register.concepts}
+                subjects={register.subjects}
+                todayConceptIds={register.todayPlan.conceptIds}
+              />
+            )}
+          </div>
+        </div>
+      ) : isObservatory ? (
+        <div className="obs-dome">
+          <ObservatorySkyBar
+            dateLabel={almanacDate.dottedDate}
+            weekdayZh={almanacDate.weekdayZh}
+            weekdayEn={almanacDate.weekdayEn}
+            doneCount={planSummary.doneCount}
+            totalCount={planSummary.total}
+            allCompleted={planSummary.allCompleted}
+            stableConcepts={stableConceptsCount}
+            totalConcepts={register.concepts.length}
+            weeklyStudyDays={register.weeklyStudyDays}
+          />
+
+          <div className={`obs-grid${hasConcepts ? '' : ' obs-grid--no-atlas'}`}>
+            <div className="obs-main">
+              <header className="obs-stat-row">
+                <div className="obs-stat-main">
+                  <div
+                    className={`obs-degree-num${planSummary.allCompleted ? ' is-complete' : ''}${!planSummary.total ? ' is-empty' : ''}`}
+                    aria-label={planSummary.total > 0 ? `今日剩余 ${planSummary.remainingTotal} 项` : '今日暂无待办'}
+                  >
+                    <span>{giantNumber}</span>
+                    <small>{planSummary.allCompleted ? '已全定标' : '待观测项'}</small>
+                  </div>
+                  <div className="obs-stat-prose">
+                    {planSummary.total > 0 ? (
+                      <p className="today-statement">
+                        今天 <b>{planSummary.total}</b> 项
+                        {register.todayPlan.conceptIds.length > 0 && (
+                          <> · 涉及 <b>{register.todayPlan.conceptIds.length}</b> 个星位</>
+                        )}
+                      </p>
+                    ) : (
+                      <p className="today-statement">
+                        {loading ? '正在校准今夜星历' : '今天没有排定的观测任务'}
+                      </p>
+                    )}
+                    {planSummary.total > 0 ? (
+                      <p className="today-breakdown">
+                        <span>题目 {planSummary.questionTotal}</span>
+                        <span>记忆卡 {planSummary.cardTotal}</span>
+                        <span>已完成 {planSummary.doneCount} / {planSummary.total}</span>
+                        {hasConcepts && <span>本周已学 {register.weeklyStudyDays} 天</span>}
+                      </p>
+                    ) : !loading && (
+                      <p className="today-breakdown">
+                        <Link to="/questions">去题库选题</Link>
+                        <Link to="/lab">做一个实验</Link>
+                      </p>
+                    )}
+                    {newbieGuide}
+                  </div>
+                </div>
+                {continuationControl && (
+                  <div className="obs-stat-action">{continuationControl}</div>
+                )}
+              </header>
+
+              {action.error && <p className="sec-inline-alert" role="alert">{action.error}</p>}
+              <WeeklyStudyStrip />
+              <DailyTasks variant="broadsheet" enableSpaceShortcut />
+            </div>
+
+            {hasConcepts && (
+              <ObservatoryStarAtlas
+                concepts={register.concepts}
+                subjects={register.subjects}
+                todayConceptIds={register.todayPlan.conceptIds}
+              />
+            )}
+          </div>
         </div>
       ) : (
         <>

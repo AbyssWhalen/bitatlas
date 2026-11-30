@@ -1,6 +1,7 @@
 import { MISTAKE_REASONS, type MistakeReason } from '@408os/domain';
 import { Check } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
+import { playSkinSound } from './ui-sound';
 
 const SHORT_MISTAKE_LABELS: Record<MistakeReason, string> = {
   concept: '概念',
@@ -97,6 +98,7 @@ export function PracticeMistakePanel({
               disabled={disabled || busy}
               onClick={() => {
                 if (!active) {
+                  playSkinSound('stamp');
                   setStampedReason(reason);
                   if (stampTimerRef.current !== null) clearTimeout(stampTimerRef.current);
                   stampTimerRef.current = setTimeout(() => {
@@ -104,6 +106,7 @@ export function PracticeMistakePanel({
                     setStampedReason(null);
                   }, 460);
                 } else {
+                  playSkinSound('tap');
                   setStampedReason(null);
                 }
                 onSelect(active ? null : reason);

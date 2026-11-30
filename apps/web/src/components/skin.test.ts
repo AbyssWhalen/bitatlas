@@ -22,6 +22,12 @@ describe('skin preference', () => {
     applySkin('almanac');
     expect(currentSkin()).toBe('almanac');
     expect(storedSkin()).toBe('almanac');
+    applySkin('splitflap');
+    expect(currentSkin()).toBe('splitflap');
+    expect(storedSkin()).toBe('splitflap');
+    applySkin('observatory');
+    expect(currentSkin()).toBe('observatory');
+    expect(storedSkin()).toBe('observatory');
   });
 
   it('still applies a page-local choice when storage is unavailable', () => {
@@ -49,6 +55,16 @@ describe('skin preference', () => {
     tab.dispatchEvent(new StorageEvent('storage', { key: THEME_STORAGE_KEY }));
     await Promise.resolve();
     expect([dataset.skin, dataset.theme, meta.content]).toEqual(['almanac', 'day', SKINS[1].colors.day]);
+
+    window.localStorage.setItem(SKIN_STORAGE_KEY, 'splitflap');
+    tab.dispatchEvent(new StorageEvent('storage', { key: SKIN_STORAGE_KEY }));
+    await Promise.resolve();
+    expect([dataset.skin, dataset.theme, meta.content]).toEqual(['splitflap', 'day', SKINS[2].colors.day]);
+
+    window.localStorage.setItem(SKIN_STORAGE_KEY, 'observatory');
+    tab.dispatchEvent(new StorageEvent('storage', { key: SKIN_STORAGE_KEY }));
+    await Promise.resolve();
+    expect([dataset.skin, dataset.theme, meta.content]).toEqual(['observatory', 'day', SKINS[3].colors.day]);
 
     window.localStorage.setItem(SKIN_STORAGE_KEY, 'constructor');
     tab.dispatchEvent(new StorageEvent('storage', { key: SKIN_STORAGE_KEY }));

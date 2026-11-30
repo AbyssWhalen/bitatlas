@@ -15,6 +15,7 @@ import {
 } from '../components/card-rating-preview';
 import { ReadingImageLightbox, type LightboxImage } from '../components/ReadingImageLightbox';
 import { isInteractiveTarget, shouldIgnoreReadingShortcut } from '../components/readingKeyboard';
+import { playSkinSound } from '../components/ui-sound';
 
 export function CardReviewPage() {
   const { roundId } = useParams();
@@ -65,6 +66,7 @@ function CardRound({ id }: { id: string }) {
 
   const rate = async (rating: CardRating) => {
     if (!round) return;
+    playSkinSound(rating === 1 ? 'complete' : rating === 0.5 ? 'tap' : 'wrong');
     const option = CARD_RATING_OPTIONS.find((item) => item.rating === rating);
     setPressingRating(rating);
     if (option) {
@@ -102,7 +104,10 @@ function CardRound({ id }: { id: string }) {
       busy: action.busy,
       lightboxOpen: Boolean(lightboxImage),
       onReveal: () => {
-        if (round) setRevealedIndex(round.cursor);
+        if (round) {
+          playSkinSound('flip');
+          setRevealedIndex(round.cursor);
+        }
       },
       onRate: (rating) => {
         void action.run(() => rate(rating));
@@ -306,7 +311,10 @@ function CardRound({ id }: { id: string }) {
                     className="primary-command rl-primary-btn rl-reveal-btn"
                     aria-label="查看解释"
                     aria-keyshortcuts="Space Enter"
-                    onClick={() => setRevealedIndex(round.cursor)}
+                    onClick={() => {
+                      playSkinSound('flip');
+                      setRevealedIndex(round.cursor);
+                    }}
                   >
                     <span>查看解释</span>
                   </button>

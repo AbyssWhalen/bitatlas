@@ -123,6 +123,12 @@ describe('theme toggle', () => {
     document.documentElement.dataset.theme = 'night';
     renderShell();
     expect(document.documentElement.dataset.skin).toBe('almanac');
+    fireEvent.click(await screen.findByRole('button', { name: '切换界面主题：翻页时刻台' }));
+    expect(await screen.findByRole('button', { name: '切换界面主题：子夜天文台' })).toBeVisible();
+    expect(window.localStorage.getItem(SKIN_STORAGE_KEY)).toBe('splitflap');
+    fireEvent.click(await screen.findByRole('button', { name: '切换界面主题：子夜天文台' }));
+    expect(await screen.findByRole('button', { name: '切换界面主题：经典' })).toBeVisible();
+    expect(window.localStorage.getItem(SKIN_STORAGE_KEY)).toBe('observatory');
     fireEvent.click(await screen.findByRole('button', { name: '切换界面主题：经典' }));
     expect(await screen.findByRole('button', { name: '切换界面主题：朱墨算经' })).toBeVisible();
     expect(window.localStorage.getItem(SKIN_STORAGE_KEY)).toBe('classic');

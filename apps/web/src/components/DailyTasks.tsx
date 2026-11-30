@@ -13,6 +13,7 @@ import {
   subscribeJustCompletedTickets,
   syncCompletedTickets,
 } from './today-interactions';
+import { playSkinSound } from './ui-sound';
 import { useDailyCardRound } from './useDailyCardRound';
 
 export interface DailyTasksProps {
@@ -183,8 +184,15 @@ export function DailyTasks({ variant = 'classic', enableSpaceShortcut = false }:
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [loading, doneSignature]);
 
+  useEffect(() => {
+    if (justCompletedKeys.size > 0) {
+      playSkinSound('complete');
+    }
+  }, [justCompletedKeys]);
+
   const openTicket = async (ticket: TicketView) => {
     if (!ticket.clickable || !plan) return;
+    playSkinSound('tap');
     if (ticket.item.kind === 'question') {
       const targetId = ticket.item.targetId;
       if (openDailyPractice && openDailyPractice.questionIds.includes(targetId)) {

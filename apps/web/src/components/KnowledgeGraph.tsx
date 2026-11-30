@@ -50,6 +50,46 @@ const ALMANAC_SCROLL = {
   line: '#6E5A43',
 } as const;
 
+/*
+ * Split-Flap & Braun Atelier instrument graph palette:
+ * matte charcoal chassis, circular flip-dot leaf nodes, aviation signal-orange active trails,
+ * chrome-amber ancestor prerequisites, and boarding-emerald stable LED discs.
+ */
+const SPLITFLAP_BENCH = {
+  ink: '#E2DFD6',
+  inkStrong: '#F7F5EE',
+  muted: '#9E9B92',
+  paper: '#1D1D1B',
+  paper2: '#272724',
+  off: '#232320',
+  orange: '#FF622E',
+  orangeWash: '#3B1E14',
+  amber: '#F5BD2E',
+  amberMuted: '#B58E2C',
+  emerald: '#3AD67B',
+  line: '#55544E',
+} as const;
+
+/*
+ * Nocturne Observatory celestial star-chart palette:
+ * deep zenith navy dome, radiant circular star nodes, gilded astrolabe prerequisite arcs,
+ * Mars-crimson practicing/descendant trails, and nebula-cyan stable stars.
+ */
+const OBSERVATORY_CHART = {
+  ink: '#E2DCCD',
+  inkStrong: '#F8F3E6',
+  muted: '#97A5C2',
+  paper: '#111B2E',
+  paper2: '#1A2742',
+  off: '#142038',
+  gold: '#E8BA58',
+  goldMuted: '#A8863F',
+  crimson: '#F06A5C',
+  crimsonWash: '#3B1C22',
+  nebula: '#5CE0D2',
+  line: '#445578',
+} as const;
+
 const GRAPH_FONT = '"PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", system-ui, sans-serif';
 const ALMANAC_GRAPH_SERIF = '"Noto Serif SC", "Source Han Serif SC", "Songti SC", "STZhongsong", Georgia, serif';
 
@@ -179,6 +219,256 @@ function buildGraphStyles(skin: Skin, getZoom: () => number): StylesheetStyle[] 
           width: 2.2,
           'line-color': ALMANAC_SCROLL.cinnabar,
           'target-arrow-color': ALMANAC_SCROLL.cinnabar,
+          'z-index': 7,
+        },
+      },
+    ];
+  }
+
+  if (skin === 'splitflap') {
+    return [
+      {
+        selector: 'node',
+        style: {
+          width: 28,
+          height: 28,
+          shape: 'ellipse',
+          'background-color': SPLITFLAP_BENCH.off,
+          'border-color': SPLITFLAP_BENCH.muted,
+          'border-width': 1.5,
+          color: SPLITFLAP_BENCH.ink,
+          label: 'data(label)',
+          'font-family': GRAPH_FONT,
+          'font-size': () => LABEL_PX / Math.min(1, getZoom()),
+          'font-weight': 650,
+          'text-valign': 'bottom',
+          'text-margin-y': 5,
+          'text-wrap': 'wrap',
+          'text-max-width': '96px',
+        },
+      },
+      {
+        selector: 'node[state = "practicing"]',
+        style: {
+          'background-color': SPLITFLAP_BENCH.orangeWash,
+          'border-color': SPLITFLAP_BENCH.orange,
+          'border-width': 2,
+          'border-style': 'dashed',
+        },
+      },
+      {
+        selector: 'node[state = "consolidating"]',
+        style: {
+          'border-color': SPLITFLAP_BENCH.amber,
+          'border-width': 2,
+          'background-fill': 'linear-gradient',
+          'background-gradient-direction': 'to-top',
+          'background-gradient-stop-colors': [SPLITFLAP_BENCH.amber, SPLITFLAP_BENCH.amber, SPLITFLAP_BENCH.paper, SPLITFLAP_BENCH.paper],
+          'background-gradient-stop-positions': ['0%', '50%', '50%', '100%'],
+        },
+      },
+      {
+        selector: 'node[state = "stable"]',
+        style: {
+          'background-color': SPLITFLAP_BENCH.emerald,
+          'border-color': SPLITFLAP_BENCH.inkStrong,
+          'border-width': 1.5,
+        },
+      },
+      {
+        selector: 'node[kind = "group"]',
+        style: {
+          width: 42,
+          height: 26,
+          shape: 'round-rectangle',
+          'background-color': SPLITFLAP_BENCH.paper2,
+          'border-color': SPLITFLAP_BENCH.amberMuted,
+          'border-width': 1.5,
+          color: SPLITFLAP_BENCH.ink,
+        },
+      },
+      {
+        selector: 'node[kind = "root"]',
+        style: {
+          width: 'label',
+          height: 40,
+          shape: 'round-rectangle',
+          'padding-left': '16px',
+          'padding-right': '16px',
+          'background-color': SPLITFLAP_BENCH.paper,
+          'border-color': SPLITFLAP_BENCH.orange,
+          'border-width': 2.2,
+          color: SPLITFLAP_BENCH.inkStrong,
+          'font-family': GRAPH_FONT,
+          'font-size': () => ROOT_LABEL_PX / Math.min(1, getZoom()),
+          'font-weight': 750,
+          'text-valign': 'center',
+          'text-margin-y': 0,
+          'text-max-width': '200px',
+        },
+      },
+      {
+        selector: 'node:selected',
+        style: {
+          'border-color': SPLITFLAP_BENCH.orange,
+          'border-width': 3,
+          'border-style': 'solid',
+          'underlay-color': SPLITFLAP_BENCH.orange,
+          'underlay-opacity': 0.25,
+          'underlay-padding': 7,
+        },
+      },
+      {
+        selector: 'edge',
+        style: {
+          width: 1.25,
+          'line-color': SPLITFLAP_BENCH.line,
+          'target-arrow-color': SPLITFLAP_BENCH.muted,
+          'target-arrow-shape': 'triangle',
+          'arrow-scale': 0.78,
+          'curve-style': 'bezier',
+        },
+      },
+      {
+        selector: 'edge.is-ancestor-edge',
+        style: {
+          width: 2.2,
+          'line-color': SPLITFLAP_BENCH.amber,
+          'target-arrow-color': SPLITFLAP_BENCH.amber,
+          'z-index': 6,
+        },
+      },
+      {
+        selector: 'edge.is-descendant-edge',
+        style: {
+          width: 2.2,
+          'line-color': SPLITFLAP_BENCH.orange,
+          'target-arrow-color': SPLITFLAP_BENCH.orange,
+          'z-index': 7,
+        },
+      },
+    ];
+  }
+
+  if (skin === 'observatory') {
+    return [
+      {
+        selector: 'node',
+        style: {
+          width: 26,
+          height: 26,
+          shape: 'ellipse',
+          'background-color': OBSERVATORY_CHART.off,
+          'border-color': OBSERVATORY_CHART.muted,
+          'border-width': 1.5,
+          color: OBSERVATORY_CHART.ink,
+          label: 'data(label)',
+          'font-family': GRAPH_FONT,
+          'font-size': () => LABEL_PX / Math.min(1, getZoom()),
+          'font-weight': 600,
+          'text-valign': 'bottom',
+          'text-margin-y': 5,
+          'text-wrap': 'wrap',
+          'text-max-width': '96px',
+        },
+      },
+      {
+        selector: 'node[state = "practicing"]',
+        style: {
+          'background-color': OBSERVATORY_CHART.crimsonWash,
+          'border-color': OBSERVATORY_CHART.crimson,
+          'border-width': 2,
+          'border-style': 'dashed',
+        },
+      },
+      {
+        selector: 'node[state = "consolidating"]',
+        style: {
+          'border-color': OBSERVATORY_CHART.gold,
+          'border-width': 2,
+          'background-fill': 'linear-gradient',
+          'background-gradient-direction': 'to-top',
+          'background-gradient-stop-colors': [OBSERVATORY_CHART.gold, OBSERVATORY_CHART.gold, OBSERVATORY_CHART.paper, OBSERVATORY_CHART.paper],
+          'background-gradient-stop-positions': ['0%', '50%', '50%', '100%'],
+        },
+      },
+      {
+        selector: 'node[state = "stable"]',
+        style: {
+          'background-color': OBSERVATORY_CHART.nebula,
+          'border-color': OBSERVATORY_CHART.inkStrong,
+          'border-width': 1.5,
+        },
+      },
+      {
+        selector: 'node[kind = "group"]',
+        style: {
+          width: 40,
+          height: 26,
+          shape: 'diamond',
+          'background-color': OBSERVATORY_CHART.paper2,
+          'border-color': OBSERVATORY_CHART.goldMuted,
+          'border-width': 1.5,
+          color: OBSERVATORY_CHART.gold,
+        },
+      },
+      {
+        selector: 'node[kind = "root"]',
+        style: {
+          width: 'label',
+          height: 42,
+          shape: 'round-rectangle',
+          'padding-left': '18px',
+          'padding-right': '18px',
+          'background-color': OBSERVATORY_CHART.paper2,
+          'border-color': OBSERVATORY_CHART.gold,
+          'border-width': 2.2,
+          color: OBSERVATORY_CHART.inkStrong,
+          'font-family': ALMANAC_GRAPH_SERIF,
+          'font-size': () => ROOT_LABEL_PX / Math.min(1, getZoom()),
+          'font-weight': 700,
+          'text-valign': 'center',
+          'text-margin-y': 0,
+          'text-max-width': '200px',
+        },
+      },
+      {
+        selector: 'node:selected',
+        style: {
+          'border-color': OBSERVATORY_CHART.gold,
+          'border-width': 3,
+          'border-style': 'solid',
+          'underlay-color': OBSERVATORY_CHART.gold,
+          'underlay-opacity': 0.28,
+          'underlay-padding': 8,
+        },
+      },
+      {
+        selector: 'edge',
+        style: {
+          width: 1.15,
+          'line-color': OBSERVATORY_CHART.line,
+          'target-arrow-color': OBSERVATORY_CHART.goldMuted,
+          'target-arrow-shape': 'triangle',
+          'arrow-scale': 0.72,
+          'curve-style': 'bezier',
+        },
+      },
+      {
+        selector: 'edge.is-ancestor-edge',
+        style: {
+          width: 2.2,
+          'line-color': OBSERVATORY_CHART.gold,
+          'target-arrow-color': OBSERVATORY_CHART.gold,
+          'z-index': 6,
+        },
+      },
+      {
+        selector: 'edge.is-descendant-edge',
+        style: {
+          width: 2.2,
+          'line-color': OBSERVATORY_CHART.crimson,
+          'target-arrow-color': OBSERVATORY_CHART.crimson,
           'z-index': 7,
         },
       },

@@ -6,6 +6,7 @@ import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-li
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { SKIN_STORAGE_KEY } from '../components/skin';
+import { resetSoundStateForTest, SOUND_STORAGE_KEY } from '../components/ui-sound';
 import { SettingsPage } from './SettingsPage';
 
 const study = vi.hoisted(() => ({
@@ -51,22 +52,42 @@ describe('SettingsPage content and backup imports', () => {
   afterEach(() => {
     cleanup();
     window.localStorage.removeItem(SKIN_STORAGE_KEY);
+    window.localStorage.removeItem(SOUND_STORAGE_KEY);
+    resetSoundStateForTest();
     delete document.documentElement.dataset.skin;
     vi.restoreAllMocks();
   });
 
-  it('selects the local interface skin and follows changes made outside settings', async () => {
+  it('selects the local interface skin and sound toggle and follows changes made outside settings', async () => {
     render(<MemoryRouter><SettingsPage /></MemoryRouter>);
     const picker = within(screen.getByRole('group', { name: '界面主题' }));
     const classic = picker.getByRole('button', { name: '经典（默认）', pressed: true });
     const almanac = picker.getByRole('button', { name: '朱墨算经', pressed: false });
+    const splitflap = picker.getByRole('button', { name: '翻页时刻台', pressed: false });
+    const observatory = picker.getByRole('button', { name: '子夜天文台', pressed: false });
     fireEvent.click(almanac);
     await waitFor(() => expect(almanac).toHaveAttribute('aria-pressed', 'true'));
     expect(classic).toHaveAttribute('aria-pressed', 'false');
     expect(window.localStorage.getItem(SKIN_STORAGE_KEY)).toBe('almanac');
 
+    fireEvent.click(splitflap);
+    await waitFor(() => expect(splitflap).toHaveAttribute('aria-pressed', 'true'));
+    expect(window.localStorage.getItem(SKIN_STORAGE_KEY)).toBe('splitflap');
+
+    fireEvent.click(observatory);
+    await waitFor(() => expect(observatory).toHaveAttribute('aria-pressed', 'true'));
+    expect(window.localStorage.getItem(SKIN_STORAGE_KEY)).toBe('observatory');
+
     document.documentElement.dataset.skin = 'classic';
     await waitFor(() => expect(classic).toHaveAttribute('aria-pressed', 'true'));
+
+    const soundPicker = within(screen.getByRole('group', { name: '交互微音' }));
+    const soundOff = soundPicker.getByRole('button', { name: '关闭（默认）', pressed: true });
+    const soundOn = soundPicker.getByRole('button', { name: '开启', pressed: false });
+    fireEvent.click(soundOn);
+    await waitFor(() => expect(soundOn).toHaveAttribute('aria-pressed', 'true'));
+    expect(soundOff).toHaveAttribute('aria-pressed', 'false');
+    expect(window.localStorage.getItem(SOUND_STORAGE_KEY)).toBe('on');
   });
 
   it('shows source checking and human approval as separate progress', () => {

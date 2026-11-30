@@ -3586,8 +3586,12 @@
   }
 
   :root[data-skin="almanac"] .settings-page .backup-band .segmented-control {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    display: flex;
+    flex-wrap: wrap;
     width: 100%;
+  }
+
+  :root[data-skin="almanac"] .settings-page .backup-band .segmented-control button {
+    flex: 1 1 auto;
   }
 }

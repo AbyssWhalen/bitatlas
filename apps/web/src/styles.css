@@ -29,3 +29,5 @@
 @import "./styles/pages/library.css";
 @import "./styles/pages/diagnostics.css";
 @import "./styles/skins/almanac.css";
+@import "./styles/skins/splitflap.css";
+@import "./styles/skins/observatory.css";

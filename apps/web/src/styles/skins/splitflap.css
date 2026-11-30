@@ -1,0 +1,2074 @@
+/*
+ * BitAtlas Skin: 翻页时刻台 (Split-Flap & Braun Atelier)
+ * Scope: strictly under :root[data-skin="splitflap"] so classic and almanac skins remain untouched.
+ * Design language: 1960s Milan Solari split-flap departure boards meets Dieter Rams Ulm/Braun
+ * industrial instruments — matte anodized aluminum, perforated speaker grilles, 3D split-flap
+ * numerals, concave ET66 tactile keys with circular LEDs, and electromagnetic flip-dot matrices.
+ * Lab exhibit canvases (.lab-exhibit-canvas) keep their dark instrument tokens untouched.
+ */
+
+/* ==========================================================================
+   1. Semantic Tokens — Day Edition (雾铝机箱白昼)
+   ========================================================================== */
+
+:root[data-skin="splitflap"] {
+  --bone: #E5E3DC;
+  --paper: #F4F3EE;
+  --paper-2: #DBD8CF;
+  --ink: #222220;
+  --ink-strong: #121211;
+  --muted: #585751;
+  --line: #C0BDB3;
+  --signal: #E64815;
+  --signal-ink: #FFFFFF;
+  --signal-text: #C63B0F;
+  --ok-text: #147545;
+  --warn-text: #996600;
+  --lit: #18864F;
+  --lit-ink: #FFFFFF;
+  --off: #D3D0C6;
+  --theme-color-scheme: light;
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --shadow: 0 8px 24px rgba(18, 18, 17, 0.12);
+  --shadow-xs: inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 1px 0 rgba(18, 18, 17, 0.08);
+  --shadow-sm: inset 0 1px 0 rgba(255, 255, 255, 0.72), 0 2px 0 rgba(18, 18, 17, 0.12);
+  --shadow-md: 0 10px 28px rgba(18, 18, 17, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+
+  /* Split-Flap & Braun auxiliary tokens */
+  --sf-chassis-edge: #1A1A18;
+  --sf-bezel-hi: rgba(255, 255, 255, 0.7);
+  --sf-grille-dot: rgba(24, 24, 23, 0.22);
+  --sf-flap-bg: #171715;
+  --sf-flap-border: #33332F;
+  --sf-flap-ink: #F6F4EE;
+  --sf-flap-hinge: rgba(0, 0, 0, 0.78);
+  --sf-flap-led: #3AD67B;
+  --sf-bed-bg: #1B1B19;
+  --sf-bed-border: #343430;
+  --sf-orange-wash: #FCE5DC;
+  --sf-amber-wash: #F8EDD0;
+  --sf-emerald-wash: #DCF3E6;
+  --sf-key-depth: #A9A69C;
+
+  /* 4-step LED intensity heatmap scale */
+  --sf-heat-0: #DDDAD0;
+  --sf-heat-1: #E9C76A;
+  --sf-heat-2: #E68A2E;
+  --sf-heat-3: #E64815;
+  --sf-heat-4: #147545;
+
+  /* Dark instrument graph shell */
+  --sf-scope-bg: #161614;
+  --sf-scope-canvas: #121210;
+  --sf-scope-ink: #F4F2EA;
+  --sf-scope-muted: #A4A198;
+  --sf-scope-orange: #FF622E;
+  --sf-scope-amber: #F5BD2E;
+  --sf-scope-emerald: #3AD67B;
+  --sf-scope-line: rgba(244, 242, 234, 0.16);
+
+  --sf-font-sans: "Helvetica Neue", Inter, "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, sans-serif;
+  --sf-font-mono: "Cascadia Mono", "JetBrains Mono", Consolas, "Courier New", monospace;
+
+  font-family: var(--sf-font-sans);
+}
+
+/* ==========================================================================
+   2. Semantic Tokens — Night Edition (哑黑阳极氧化夜班)
+   ========================================================================== */
+
+:root[data-skin="splitflap"][data-theme="night"] {
+  --bone: #131312;
+  --paper: #1D1D1B;
+  --paper-2: #272724;
+  --ink: #DFDCD4;
+  --ink-strong: #F6F4EE;
+  --muted: #9E9B92;
+  --line: #373732;
+  --signal: #FF622E;
+  --signal-ink: #1C0700;
+  --signal-text: #FF7647;
+  --ok-text: #3AD67B;
+  --warn-text: #F5BD2E;
+  --lit: #3AD67B;
+  --lit-ink: #042110;
+  --off: #2A2A27;
+  --theme-color-scheme: dark;
+
+  --shadow: 0 12px 30px rgba(0, 0, 0, 0.56);
+  --shadow-xs: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 1px 0 rgba(0, 0, 0, 0.55);
+  --shadow-sm: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 2px 0 rgba(0, 0, 0, 0.65);
+  --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+
+  --sf-chassis-edge: #D5D1C7;
+  --sf-bezel-hi: rgba(255, 255, 255, 0.07);
+  --sf-grille-dot: rgba(246, 244, 238, 0.16);
+  --sf-flap-bg: #0D0D0C;
+  --sf-flap-border: #3E3E38;
+  --sf-flap-ink: #F7F5EE;
+  --sf-flap-hinge: rgba(0, 0, 0, 0.9);
+  --sf-flap-led: #3AD67B;
+  --sf-bed-bg: #10100F;
+  --sf-bed-border: #2F2F2B;
+  --sf-orange-wash: rgba(255, 98, 46, 0.17);
+  --sf-amber-wash: rgba(245, 189, 46, 0.15);
+  --sf-emerald-wash: rgba(58, 214, 123, 0.15);
+  --sf-key-depth: #090908;
+
+  --sf-heat-0: #232320;
+  --sf-heat-1: #6E5316;
+  --sf-heat-2: #B5731D;
+  --sf-heat-3: #E65526;
+  --sf-heat-4: #3AD67B;
+
+  --sf-scope-bg: #141413;
+  --sf-scope-canvas: #0E0E0D;
+  --sf-scope-ink: #F6F4EE;
+  --sf-scope-muted: #9E9B92;
+  --sf-scope-orange: #FF622E;
+  --sf-scope-amber: #F5BD2E;
+  --sf-scope-emerald: #3AD67B;
+  --sf-scope-line: rgba(246, 244, 238, 0.14);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-skin="splitflap"]:not([data-theme]) {
+    --bone: #131312;
+    --paper: #1D1D1B;
+    --paper-2: #272724;
+    --ink: #DFDCD4;
+    --ink-strong: #F6F4EE;
+    --muted: #9E9B92;
+    --line: #373732;
+    --signal: #FF622E;
+    --signal-ink: #1C0700;
+    --signal-text: #FF7647;
+    --ok-text: #3AD67B;
+    --warn-text: #F5BD2E;
+    --lit: #3AD67B;
+    --lit-ink: #042110;
+    --off: #2A2A27;
+    --theme-color-scheme: dark;
+
+    --shadow: 0 12px 30px rgba(0, 0, 0, 0.56);
+    --shadow-xs: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 1px 0 rgba(0, 0, 0, 0.55);
+    --shadow-sm: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 2px 0 rgba(0, 0, 0, 0.65);
+    --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+
+    --sf-chassis-edge: #D5D1C7;
+    --sf-bezel-hi: rgba(255, 255, 255, 0.07);
+    --sf-grille-dot: rgba(246, 244, 238, 0.16);
+    --sf-flap-bg: #0D0D0C;
+    --sf-flap-border: #3E3E38;
+    --sf-flap-ink: #F7F5EE;
+    --sf-flap-hinge: rgba(0, 0, 0, 0.9);
+    --sf-flap-led: #3AD67B;
+    --sf-bed-bg: #10100F;
+    --sf-bed-border: #2F2F2B;
+    --sf-orange-wash: rgba(255, 98, 46, 0.17);
+    --sf-amber-wash: rgba(245, 189, 46, 0.15);
+    --sf-emerald-wash: rgba(58, 214, 123, 0.15);
+    --sf-key-depth: #090908;
+
+    --sf-heat-0: #232320;
+    --sf-heat-1: #6E5316;
+    --sf-heat-2: #B5731D;
+    --sf-heat-3: #E65526;
+    --sf-heat-4: #3AD67B;
+
+    --sf-scope-bg: #141413;
+    --sf-scope-canvas: #0E0E0D;
+    --sf-scope-ink: #F6F4EE;
+    --sf-scope-muted: #9E9B92;
+    --sf-scope-orange: #FF622E;
+    --sf-scope-amber: #F5BD2E;
+    --sf-scope-emerald: #3AD67B;
+    --sf-scope-line: rgba(246, 244, 238, 0.14);
+  }
+}
+
+/* ==========================================================================
+   3. Anodized Chassis Surface & Typography
+   ========================================================================== */
+
+:root[data-skin="splitflap"] body,
+:root[data-skin="splitflap"] .shell-v2 .main-area,
+:root[data-skin="splitflap"] .practice-shell.rl-practice,
+:root[data-skin="splitflap"] .page.card-review-page.rl-card-page,
+:root[data-skin="splitflap"] .sec-auth-shell,
+:root[data-skin="splitflap"] .mock-overview-page {
+  background-color: var(--bone);
+  background-image: linear-gradient(180deg, var(--sf-bezel-hi) 0%, transparent 160px);
+}
+
+:root[data-skin="splitflap"] h1,
+:root[data-skin="splitflap"] h2,
+:root[data-skin="splitflap"] h3,
+:root[data-skin="splitflap"] .today-statement,
+:root[data-skin="splitflap"] .sec-statement,
+:root[data-skin="splitflap"] .topbar .brand-block strong,
+:root[data-skin="splitflap"] .sec-auth-brand h1 {
+  font-family: var(--sf-font-sans);
+  letter-spacing: -0.015em;
+}
+
+:root[data-skin="splitflap"] .today-statement b,
+:root[data-skin="splitflap"] .sec-statement b,
+:root[data-skin="splitflap"] .metric-grid article strong,
+:root[data-skin="splitflap"] .data-summary article strong,
+:root[data-skin="splitflap"] .task-count {
+  font-family: var(--sf-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Protect dark instrument lab canvases strictly */
+:root[data-skin="splitflap"] .lab-exhibit-canvas {
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --ease: cubic-bezier(.3, .7, .4, 1);
+  font-family: Inter, "Segoe UI", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+}
+
+:root[data-skin="splitflap"] .lab-exhibit-canvas h1,
+:root[data-skin="splitflap"] .lab-exhibit-canvas h2,
+:root[data-skin="splitflap"] .lab-exhibit-canvas h3,
+:root[data-skin="splitflap"] .lab-exhibit-canvas h4 {
+  font-family: inherit;
+  letter-spacing: 0;
+}
+
+/* ==========================================================================
+   4. Instrument Topbar & Molded Keycap Navigation
+   ========================================================================== */
+
+:root[data-skin="splitflap"] .topbar {
+  background: var(--paper);
+  border-bottom: 1.5px solid var(--line);
+  box-shadow: inset 0 1px 0 var(--sf-bezel-hi), 0 1px 0 rgba(0, 0, 0, 0.06);
+}
+
+:root[data-skin="splitflap"] .topbar .brand-mark,
+:root[data-skin="splitflap"] .sec-auth-mark {
+  border-radius: 5px;
+  border: 1px solid var(--line);
+  background: var(--bone);
+  box-shadow: var(--shadow-xs);
+}
+
+:root[data-skin="splitflap"] .topnav .keycap {
+  border-radius: 5px;
+  border: 1px solid var(--line);
+  border-bottom: 2.5px solid var(--sf-key-depth);
+  background: var(--bone);
+  color: var(--ink);
+  box-shadow: inset 0 1px 0 var(--sf-bezel-hi);
+}
+
+:root[data-skin="splitflap"] .topnav .keycap:hover {
+  border-color: var(--muted);
+  background: var(--paper);
+  color: var(--ink-strong);
+}
+
+:root[data-skin="splitflap"] .topnav .keycap:active {
+  transform: translateY(1.5px);
+  border-bottom-width: 1px;
+  margin-bottom: 1.5px;
+}
+
+:root[data-skin="splitflap"] .topnav .keycap.active {
+  border-color: var(--sf-flap-border);
+  border-bottom-color: var(--signal);
+  background: var(--sf-flap-bg);
+  color: var(--sf-flap-ink);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+:root[data-skin="splitflap"] .topnav .keycap.active kbd {
+  background: var(--signal);
+  color: var(--signal-ink);
+}
+
+:root[data-skin="splitflap"] .topnav-menu {
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--paper);
+  box-shadow: var(--shadow-md);
+}
+
+:root[data-skin="splitflap"] .topnav-menu a.active {
+  background: var(--sf-orange-wash);
+  color: var(--signal-text);
+  box-shadow: inset 3px 0 0 var(--signal);
+}
+
+:root[data-skin="splitflap"] .topbar-icon,
+:root[data-skin="splitflap"] .reading-size select {
+  border-radius: 5px;
+  border-color: var(--line);
+  border-bottom-width: 2px;
+  background: var(--bone);
+  box-shadow: inset 0 1px 0 var(--sf-bezel-hi);
+}
+
+:root[data-skin="splitflap"] .topbar-icon:hover,
+:root[data-skin="splitflap"] .reading-size select:hover {
+  border-color: var(--signal);
+  background: var(--paper);
+  color: var(--ink-strong);
+}
+
+:root[data-skin="splitflap"] .status-chip i {
+  border-radius: 50%;
+  border-color: var(--muted);
+}
+
+:root[data-skin="splitflap"] .status-chip.tone-ready i {
+  border-color: var(--ok-text);
+  background: var(--ok-text);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--ok-text) 55%, transparent);
+}
+
+/* ==========================================================================
+   5. Molded Instrument Panels, Headers & Controls
+   ========================================================================== */
+
+:root[data-skin="splitflap"] .today-hero,
+:root[data-skin="splitflap"] .sec-header,
+:root[data-skin="splitflap"] .page-header,
+:root[data-skin="splitflap"] .lab-exhibit-header {
+  padding-bottom: 16px;
+  border-bottom: 1.5px solid var(--line);
+}
+
+:root[data-skin="splitflap"] .today-hero h1,
+:root[data-skin="splitflap"] .sec-header h1,
+:root[data-skin="splitflap"] .lab-exhibit-kicker {
+  color: var(--signal-text);
+  font-family: var(--sf-font-mono);
+  font-weight: 750;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+:root[data-skin="splitflap"] .eyebrow {
+  font-family: var(--sf-font-mono);
+  letter-spacing: 0.08em;
+}
+
+:root[data-skin="splitflap"] .eyebrow::before {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--signal);
+}
+
+:root[data-skin="splitflap"] .sec-panel,
+:root[data-skin="splitflap"] .study-panel,
+:root[data-skin="splitflap"] .task-board,
+:root[data-skin="splitflap"] .register,
+:root[data-skin="splitflap"] .knowledge-detail-panel,
+:root[data-skin="splitflap"] .backup-band.sec-band,
+:root[data-skin="splitflap"] .questions-page.sec-questions .filter-band.sec-filter-panel,
+:root[data-skin="splitflap"] .filter-band,
+:root[data-skin="splitflap"] .storage-facts.sec-facts-list,
+:root[data-skin="splitflap"] .question-list.sec-q-list,
+:root[data-skin="splitflap"] .document-list.sec-doc-list,
+:root[data-skin="splitflap"] .mock-rule-grid,
+:root[data-skin="splitflap"] .mock-history-list,
+:root[data-skin="splitflap"] .mock-empty-state,
+:root[data-skin="splitflap"] .lab-exhibit-control-card,
+:root[data-skin="splitflap"] .lab-exhibit-steps .step-explorer,
+:root[data-skin="splitflap"] .lab-exhibit-page .lab-section-nav,
+:root[data-skin="splitflap"] .lab-exhibit-page .lab-tabs,
+:root[data-skin="splitflap"] .pwa-update-notice {
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  box-shadow: var(--shadow-xs);
+}
+
+:root[data-skin="splitflap"] .study-panel.today-explore {
+  border: 0;
+  border-top: 1.5px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+:root[data-skin="splitflap"] .metric-grid article,
+:root[data-skin="splitflap"] .data-summary article,
+:root[data-skin="splitflap"] .more-grid.sec-more-grid a.sec-more-card,
+:root[data-skin="splitflap"] .review-page.sec-review .memory-preview.sec-card-item {
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  border-bottom: 2px solid var(--sf-key-depth);
+  background: var(--paper);
+  box-shadow: var(--shadow-xs);
+}
+
+:root[data-skin="splitflap"] .metric-grid article:hover,
+:root[data-skin="splitflap"] .data-summary article:hover,
+:root[data-skin="splitflap"] .more-grid.sec-more-grid a.sec-more-card:hover {
+  border-color: var(--signal);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Tactile Braun Buttons & Segmented Switches */
+:root[data-skin="splitflap"] .primary-command,
+:root[data-skin="splitflap"] .rl-primary-btn,
+:root[data-skin="splitflap"] .rl-primary-link {
+  border-radius: 6px;
+  border: 1px solid var(--signal);
+  border-bottom: 3px solid color-mix(in srgb, var(--signal) 58%, #000);
+  background: var(--signal);
+  color: var(--signal-ink);
+  font-weight: 700;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+:root[data-skin="splitflap"] .primary-command:hover:not(:disabled),
+:root[data-skin="splitflap"] .rl-primary-btn:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--signal) 90%, #000);
+  border-color: color-mix(in srgb, var(--signal) 85%, #000);
+  color: var(--signal-ink);
+}
+
+:root[data-skin="splitflap"] .primary-command:active:not(:disabled),
+:root[data-skin="splitflap"] .rl-primary-btn:active:not(:disabled) {
+  transform: translateY(2px);
+  border-bottom-width: 1px;
+  box-shadow: none;
+}
+
+:root[data-skin="splitflap"] .secondary-command:not(:disabled),
+:root[data-skin="splitflap"] .rl-secondary-btn:not(:disabled) {
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  border-bottom: 2.5px solid var(--sf-key-depth);
+  background: var(--bone);
+  color: var(--ink-strong);
+  box-shadow: inset 0 1px 0 var(--sf-bezel-hi);
+}
+
+:root[data-skin="splitflap"] .secondary-command:hover:not(:disabled),
+:root[data-skin="splitflap"] .rl-secondary-btn:hover:not(:disabled) {
+  border-color: var(--muted);
+  background: var(--paper);
+}
+
+:root[data-skin="splitflap"] .secondary-command:active:not(:disabled),
+:root[data-skin="splitflap"] .rl-secondary-btn:active:not(:disabled) {
+  transform: translateY(1.5px);
+  border-bottom-width: 1px;
+}
+
+:root[data-skin="splitflap"] .segmented-control {
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--bone);
+}
+
+:root[data-skin="splitflap"] .segmented-control button.active,
+:root[data-skin="splitflap"] .knowledge-page .knowledge-toolbar .segmented-control button.active,
+:root[data-skin="splitflap"] .knowledge-page .knowledge-quota-control button.active,
+:root[data-skin="splitflap"] .sec-mode-tab.is-active,
+:root[data-skin="splitflap"] .mastery-control.rl-mastery button.active {
+  background: var(--sf-flap-bg);
+  color: var(--sf-flap-ink);
+  box-shadow: inset 0 -2.5px 0 var(--signal);
+}
+
+:root[data-skin="splitflap"] .register-filter-chip.is-active {
+  border-color: var(--signal);
+  background: var(--signal);
+  color: var(--signal-ink);
+}
+
+/* ==========================================================================
+   6. Today Page Departure Console, 3D Split-Flap Digits & Flip-Dot Rack
+   ========================================================================== */
+
+:root[data-skin="splitflap"] .page.today-page.is-splitflap {
+  width: min(1360px, 100%);
+  padding: 26px 30px 48px;
+}
+
+:root[data-skin="splitflap"] .splitflap-console {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+/* Braun Atelier Speaker-Grille Bezel Bar */
+:root[data-skin="splitflap"] .splitflap-bezel {
+  padding: 12px 16px 14px;
+  border: 1px solid var(--line);
+  border-bottom: 2.5px solid var(--sf-key-depth);
+  border-radius: 8px;
+  background: var(--paper);
+  box-shadow: var(--shadow-xs);
+}
+
+:root[data-skin="splitflap"] .splitflap-grille {
+  height: 11px;
+  margin: 0 0 11px;
+  background-image: radial-gradient(var(--sf-grille-dot) 1.25px, transparent 1.25px);
+  background-size: 6px 5.5px;
+}
+
+:root[data-skin="splitflap"] .splitflap-bezel-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+}
+
+:root[data-skin="splitflap"] .splitflap-bezel-id {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  min-width: 0;
+}
+
+:root[data-skin="splitflap"] .splitflap-led-pip {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--signal);
+  box-shadow: 0 0 7px color-mix(in srgb, var(--signal) 60%, transparent), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+  flex: 0 0 9px;
+}
+
+:root[data-skin="splitflap"] .splitflap-console-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--ink-strong);
+}
+
+:root[data-skin="splitflap"] .splitflap-date-readout {
+  font-family: var(--sf-font-mono);
+  font-size: 12.5px;
+  font-weight: 650;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+:root[data-skin="splitflap"] .splitflap-bezel-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Interactive Flight-Status Split-Flap Easter Egg */
+:root[data-skin="splitflap"] .splitflap-status-flap {
+  appearance: none;
+  position: relative;
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--sf-flap-border);
+  border-radius: 4px;
+  background: var(--sf-flap-bg);
+  color: var(--sf-flap-ink);
+  font-family: var(--sf-font-mono);
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  overflow: hidden;
+  perspective: 260px;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+:root[data-skin="splitflap"] .splitflap-status-flap::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: rgba(0, 0, 0, 0.28);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.07);
+  pointer-events: none;
+}
+
+:root[data-skin="splitflap"] .splitflap-status-flap:hover {
+  border-color: var(--signal);
+}
+
+:root[data-skin="splitflap"] .splitflap-status-face {
+  display: inline-block;
+  transform-origin: center;
+}
+
+:root[data-skin="splitflap"] .splitflap-sound-btn {
+  appearance: none;
+  min-height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-bottom: 2.5px solid var(--sf-key-depth);
+  border-radius: 5px;
+  background: var(--bone);
+  color: var(--muted);
+  font-family: var(--sf-font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 var(--sf-bezel-hi);
+}
+
+:root[data-skin="splitflap"] .splitflap-sound-btn:hover {
+  border-color: var(--muted);
+  color: var(--ink-strong);
+}
+
+:root[data-skin="splitflap"] .splitflap-sound-btn.is-on {
+  border-color: var(--ok-text);
+  border-bottom-width: 1.5px;
+  transform: translateY(1px);
+  background: var(--sf-emerald-wash);
+  color: var(--ok-text);
+}
+
+/* Main Console Grid */
+:root[data-skin="splitflap"] .splitflap-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(320px, 0.96fr);
+  gap: 24px;
+  align-items: start;
+}
+
+:root[data-skin="splitflap"] .splitflap-grid.splitflap-grid--no-rack {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+:root[data-skin="splitflap"] .splitflap-main {
+  min-width: 0;
+}
+
+:root[data-skin="splitflap"] .splitflap-stat-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 20px;
+  flex-wrap: wrap;
+  padding: 18px 20px;
+  margin-bottom: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  box-shadow: var(--shadow-xs);
+}
+
+:root[data-skin="splitflap"] .splitflap-stat-main {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  min-width: 0;
+  flex: 1 1 320px;
+}
+
+/* Authentic 3D Split-Flap Digit Tiles */
+:root[data-skin="splitflap"] .splitflap-counter {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+
+:root[data-skin="splitflap"] .splitflap-digits {
+  display: inline-flex;
+  gap: 5px;
+}
+
+:root[data-skin="splitflap"] .splitflap-digit-slot {
+  position: relative;
+  width: 54px;
+  height: 74px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 6px;
+  border: 1.5px solid var(--sf-flap-border);
+  background: linear-gradient(180deg, #21211E 0%, var(--sf-flap-bg) 49%, #121210 51%, #1B1B18 100%);
+  color: var(--sf-flap-ink);
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  perspective: 320px;
+  overflow: hidden;
+}
+
+:root[data-skin="splitflap"] .splitflap-digit-slot::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 2px;
+  background: var(--sf-flap-hinge);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.12);
+  pointer-events: none;
+}
+
+:root[data-skin="splitflap"] .splitflap-digit-face {
+  display: inline-block;
+  font-family: var(--sf-font-mono);
+  font-size: 48px;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  transform-origin: center;
+}
+
+:root[data-skin="splitflap"] .splitflap-counter.is-complete .splitflap-digit-face {
+  color: var(--sf-flap-led);
+}
+
+:root[data-skin="splitflap"] .splitflap-counter.is-empty .splitflap-digit-face {
+  color: var(--muted);
+}
+
+:root[data-skin="splitflap"] .splitflap-counter small {
+  font-family: var(--sf-font-mono);
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+}
+
+:root[data-skin="splitflap"] .splitflap-counter.is-complete small {
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: var(--sf-flap-bg);
+  color: var(--sf-flap-led);
+}
+
+:root[data-skin="splitflap"] .splitflap-stat-prose {
+  min-width: 0;
+  flex: 1 1 220px;
+}
+
+:root[data-skin="splitflap"] .splitflap-stat-prose .today-statement {
+  font-size: clamp(22px, 2.2vw, 30px);
+  line-height: 1.24;
+}
+
+:root[data-skin="splitflap"] .splitflap-stat-prose .today-breakdown {
+  margin-top: 8px;
+}
+
+/* ==========================================================================
+   7. Weekly Study Strip — Braun ET66 Recessed LED Keys (本周七日实体灯键)
+   ========================================================================== */
+
+:root[data-skin="splitflap"] .weekly-strip {
+  padding: 16px 18px;
+  margin-bottom: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  box-shadow: var(--shadow-xs);
+}
+
+:root[data-skin="splitflap"] .weekly-day {
+  min-height: 62px;
+  padding: 8px 4px 7px;
+  border: 1px solid var(--line);
+  border-bottom: 3px solid var(--sf-key-depth);
+  border-radius: 6px;
+  background: var(--bone);
+  box-shadow: inset 0 1px 0 var(--sf-bezel-hi);
+  gap: 5px;
+}
+
+:root[data-skin="splitflap"] .weekly-day:hover {
+  border-color: var(--signal);
+  background: var(--paper);
+}
+
+:root[data-skin="splitflap"] .weekly-day:active {
+  transform: translateY(2px);
+  border-bottom-width: 1px;
+}
+
+:root[data-skin="splitflap"] .weekly-day-seal {
+  display: none;
+}
+
+:root[data-skin="splitflap"] .weekly-day-led {
+  display: block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1.5px solid var(--muted);
+  background: var(--paper-2);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+:root[data-skin="splitflap"] .weekly-day.is-studied {
+  transform: translateY(1.5px);
+  border-color: color-mix(in srgb, var(--ok-text) 55%, var(--line));
+  border-bottom-width: 1.5px;
+  background: var(--paper);
+}
+
+:root[data-skin="splitflap"] .weekly-day.is-studied .weekly-day-led {
+  border-color: var(--ok-text);
+  background: var(--ok-text);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--ok-text) 62%, transparent), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+}
+
+:root[data-skin="splitflap"] .weekly-day.is-today {
+  border-color: var(--ink-strong);
+}
+
+:root[data-skin="splitflap"] .weekly-day.is-today::after {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--signal);
+  box-shadow: 0 0 5px color-mix(in srgb, var(--signal) 65%, transparent);
+}
+
+:root[data-skin="splitflap"] .weekly-day.is-selected {
+  border-color: var(--signal);
+  border-bottom-color: var(--signal);
+  box-shadow: inset 0 -2px 0 var(--signal);
+}
+
+:root[data-skin="splitflap"] .weekly-detail {
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  border-left: 3.5px solid var(--signal);
+  background: var(--bone);
+}
+
+:root[data-skin="splitflap"] .weekly-detail-badge.is-studied {
+  border-color: var(--ok-text);
+  background: var(--sf-emerald-wash);
+  color: var(--ok-text);
+}
+
+/* ==========================================================================
+   8. Daily Tasks — Departure-Gate Slots & 3D X-Axis Status Flap Flip
+   ========================================================================== */
+
+:root[data-skin="splitflap"] .task-meter {
+  height: 7px;
+  border-radius: 99px;
+  background: var(--off);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.16);
+}
+
+:root[data-skin="splitflap"] .task-meter span {
+  background: linear-gradient(90deg, var(--signal), var(--ok-text));
+}
+
+:root[data-skin="splitflap"] .task-board.task-board--broadsheet {
+  padding: 18px 20px 20px;
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  box-shadow: var(--shadow-xs);
+}
+
+:root[data-skin="splitflap"] .task-board.task-board--broadsheet .task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+:root[data-skin="splitflap"] .task-board .task-list li.task-ticket {
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  border-bottom: 2.5px solid var(--sf-key-depth);
+  background: var(--bone);
+  box-shadow: inset 0 1px 0 var(--sf-bezel-hi);
+}
+
+:root[data-skin="splitflap"] .task-board .task-list li.task-ticket:not(.is-blocked):hover {
+  border-color: var(--muted);
+  background: var(--paper);
+}
+
+:root[data-skin="splitflap"] .task-board .task-list li.task-ticket.is-next {
+  border-color: color-mix(in srgb, var(--signal) 65%, var(--line));
+  box-shadow: inset 4px 0 0 var(--signal), inset 0 1px 0 var(--sf-bezel-hi);
+}
+
+:root[data-skin="splitflap"] .task-ticket .task-index {
+  min-width: 38px;
+  font-family: var(--sf-font-mono);
+  font-weight: 750;
+  color: var(--muted);
+  border-right: 1px solid var(--line);
+}
+
+:root[data-skin="splitflap"] .task-ticket.is-next .task-index {
+  color: var(--signal-text);
+}
+
+:root[data-skin="splitflap"] .task-ticket.is-done .task-index {
+  color: var(--ok-text);
+}
+
+:root[data-skin="splitflap"] .task-ticket .task-state {
+  position: relative;
+  padding: 4px 9px;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  font-family: var(--sf-font-mono);
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: 0.04em;
+}
+
+:root[data-skin="splitflap"] .task-ticket.is-due .task-state {
+  border-color: var(--warn-text);
+  background: var(--sf-amber-wash);
+  color: var(--warn-text);
+}
+
+:root[data-skin="splitflap"] .task-ticket.is-done {
+  border-bottom-width: 1.5px;
+  background: color-mix(in srgb, var(--paper) 75%, var(--bone));
+}
+
+:root[data-skin="splitflap"] .task-ticket.is-done .task-name {
+  text-decoration: line-through;
+  text-decoration-color: color-mix(in srgb, var(--ok-text) 55%, transparent);
+}
+
+:root[data-skin="splitflap"] .task-ticket.is-done .task-state {
+  border-color: var(--sf-flap-border);
+  background: var(--sf-flap-bg);
+  color: var(--sf-flap-led);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+:root[data-skin="splitflap"] .task-ticket.is-done .task-state::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   9. Right Column: Four-Channel Electromagnetic Flip-Dot Concept Rack
+   ========================================================================== */
+
+:root[data-skin="splitflap"] .splitflap-rack {
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  box-shadow: var(--shadow-xs);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+@media (min-width: 1080px) {
+  :root[data-skin="splitflap"] .splitflap-rack {
+    position: sticky;
+    top: 76px;
+  }
+}
+
+:root[data-skin="splitflap"] .splitflap-rack-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-bottom: 10px;
+  border-bottom: 1.5px solid var(--line);
+}
+
+:root[data-skin="splitflap"] .splitflap-rack-head h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--ink-strong);
+}
+
+:root[data-skin="splitflap"] .splitflap-rack-head h2 span {
+  font-family: var(--sf-font-mono);
+  font-size: 12.5px;
+  font-weight: 650;
+  color: var(--muted);
+}
+
+:root[data-skin="splitflap"] .splitflap-rack-head a {
+  color: var(--signal-text);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+:root[data-skin="splitflap"] .splitflap-channels {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+:root[data-skin="splitflap"] .splitflap-channel {
+  padding: 10px 12px 11px;
+  border-radius: 6px;
+  border: 1px solid var(--sf-bed-border);
+  background: var(--sf-bed-bg);
+  color: var(--sf-flap-ink);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+:root[data-skin="splitflap"] .splitflap-channel-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 9px;
+}
+
+:root[data-skin="splitflap"] .splitflap-ch-code {
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--sf-scope-amber);
+  font-family: var(--sf-font-mono);
+  font-size: 11px;
+  font-weight: 750;
+}
+
+:root[data-skin="splitflap"] .splitflap-ch-title {
+  color: var(--sf-flap-ink);
+  font-size: 13.5px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+:root[data-skin="splitflap"] .splitflap-ch-title:hover {
+  color: var(--sf-scope-orange);
+}
+
+:root[data-skin="splitflap"] .splitflap-ch-meta {
+  margin-left: auto;
+  font-family: var(--sf-font-mono);
+  font-size: 11.5px;
+  color: var(--sf-scope-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+:root[data-skin="splitflap"] .splitflap-dot-bed {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 15px);
+  gap: 6px;
+}
+
+/* Circular Electromagnetic Flip-Dot Discs (in rack & legend) */
+:root[data-skin="splitflap"] .almanac-bead {
+  appearance: none;
+  position: relative;
+  width: 15px;
+  height: 15px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1.5px solid #494943;
+  background: #242421;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transform-style: preserve-3d;
+  transition: transform 160ms var(--ease), border-color 140ms ease, background-color 140ms ease;
+}
+
+:root[data-skin="splitflap"] .almanac-bead::after {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: transparent;
+}
+
+:root[data-skin="splitflap"] .almanac-bead.is-practicing {
+  border-color: var(--sf-scope-orange);
+  background: #402014;
+}
+
+:root[data-skin="splitflap"] .almanac-bead.is-practicing::after {
+  background: var(--sf-scope-orange);
+}
+
+:root[data-skin="splitflap"] .almanac-bead.is-consolidating {
+  border-color: var(--sf-scope-amber);
+  background: linear-gradient(to top, var(--sf-scope-amber) 50%, #262520 50%);
+}
+
+:root[data-skin="splitflap"] .almanac-bead.is-stable {
+  border-color: var(--sf-scope-emerald);
+  background: var(--sf-scope-emerald);
+  box-shadow: 0 0 6px rgba(58, 214, 123, 0.45);
+}
+
+:root[data-skin="splitflap"] .almanac-bead.is-stable::after {
+  width: 4px;
+  height: 4px;
+  background: #062814;
+}
+
+:root[data-skin="splitflap"] .almanac-bead.is-today {
+  box-shadow: 0 0 0 1.5px var(--sf-bed-bg), 0 0 0 3px var(--sf-scope-orange);
+}
+
+:root[data-skin="splitflap"] .almanac-bead.is-active,
+:root[data-skin="splitflap"] .almanac-bead:hover {
+  transform: scale(1.24);
+  z-index: 2;
+}
+
+:root[data-skin="splitflap"] .almanac-bead[aria-pressed="true"] {
+  box-shadow: 0 0 0 1.5px var(--sf-bed-bg), 0 0 0 3px var(--sf-flap-ink);
+}
+
+:root[data-skin="splitflap"] .splitflap-readout {
+  padding: 11px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--bone);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+:root[data-skin="splitflap"] .splitflap-readout-copy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+:root[data-skin="splitflap"] .splitflap-readout-ch {
+  font-family: var(--sf-font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+:root[data-skin="splitflap"] .splitflap-readout-copy strong {
+  font-size: 14px;
+  color: var(--ink-strong);
+}
+
+:root[data-skin="splitflap"] .splitflap-readout-state {
+  padding: 1px 6px;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  font-family: var(--sf-font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+:root[data-skin="splitflap"] .splitflap-readout-state.is-practicing {
+  border-color: var(--signal);
+  background: var(--sf-orange-wash);
+  color: var(--signal-text);
+}
+
+:root[data-skin="splitflap"] .splitflap-readout-state.is-consolidating {
+  border-color: var(--warn-text);
+  background: var(--sf-amber-wash);
+  color: var(--warn-text);
+}
+
+:root[data-skin="splitflap"] .splitflap-readout-state.is-stable {
+  border-color: var(--ok-text);
+  background: var(--sf-emerald-wash);
+  color: var(--ok-text);
+}
+
+:root[data-skin="splitflap"] .splitflap-readout-nums {
+  font-family: var(--sf-font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+:root[data-skin="splitflap"] .splitflap-readout-link {
+  align-self: flex-start;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--signal-text);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+:root[data-skin="splitflap"] .splitflap-dot-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin: 0;
+  padding: 10px 0 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+:root[data-skin="splitflap"] .splitflap-dot-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+:root[data-skin="splitflap"] .splitflap-dot-legend .almanac-bead {
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+}
+
+:root[data-skin="splitflap"] .splitflap-dot-legend .almanac-bead.is-today {
+  box-shadow: 0 0 0 1px var(--paper), 0 0 0 2.5px var(--signal);
+}
+
+/* ==========================================================================
+   10. Practice, Wrong-Answer ET66 Fault Keys & Concept Flip-Dots
+   ========================================================================== */
+
+:root[data-skin="splitflap"] .practice-topbar.rl-topbar {
+  border-bottom: 1.5px solid var(--line);
+  background: color-mix(in srgb, var(--paper) 94%, transparent);
+}
+
+:root[data-skin="splitflap"] .question-index.rl-question-num {
+  border-radius: 5px;
+  border: 1.5px solid var(--sf-flap-border);
+  background: var(--sf-flap-bg);
+  color: var(--sf-flap-ink);
+  font-family: var(--sf-font-mono);
+  font-weight: 800;
+}
+
+:root[data-skin="splitflap"] .palette-grid.rl-palette-grid button {
+  border-radius: 5px;
+  border-bottom-width: 2px;
+}
+
+:root[data-skin="splitflap"] .palette-grid.rl-palette-grid button.current {
+  background: var(--signal);
+  border-color: var(--signal);
+  color: var(--signal-ink);
+}
+
+:root[data-skin="splitflap"] .option-list.rl-options > button.rl-option {
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  border-bottom: 2.5px solid var(--sf-key-depth);
+  background: var(--paper);
+  box-shadow: inset 0 1px 0 var(--sf-bezel-hi);
+}
+
+:root[data-skin="splitflap"] .option-list.rl-options > button.rl-option:hover:not(:disabled) {
+  border-color: var(--muted);
+  background: var(--bone);
+}
+
+:root[data-skin="splitflap"] .option-list.rl-options > button.rl-option.selected {
+  border-color: var(--ink-strong);
+  border-bottom-color: var(--signal);
+  background: var(--bone);
+}
+
+:root[data-skin="splitflap"] .option-list.rl-options > button.rl-option.correct {
+  border-color: var(--ok-text);
+  border-bottom-color: var(--ok-text);
+  background: var(--sf-emerald-wash);
+}
+
+:root[data-skin="splitflap"] .option-list.rl-options > button.rl-option.correct > .rl-option-key {
+  border-color: var(--ok-text);
+  background: var(--ok-text);
+  color: var(--lit-ink);
+}
+
+:root[data-skin="splitflap"] .option-list.rl-options > button.rl-option.incorrect {
+  border-color: var(--signal);
+  border-bottom-color: var(--signal);
+  background: var(--sf-orange-wash);
+}
+
+:root[data-skin="splitflap"] .option-list.rl-options > button.rl-option.incorrect > .rl-option-key {
+  border-color: var(--signal);
+  background: var(--signal);
+  color: var(--signal-ink);
+}
+
+/* Answer & Fault Calibration Panel */
+:root[data-skin="splitflap"] .answer-panel.rl-answer-panel {
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--ink-strong);
+  background: var(--bone);
+  box-shadow: var(--shadow-xs);
+}
+
+:root[data-skin="splitflap"] .answer-panel.rl-answer-panel.is-correction,
+:root[data-skin="splitflap"] .answer-panel.rl-answer-panel.is-wrong,
+:root[data-skin="splitflap"] .answer-panel.rl-answer-panel:has(.incorrect-text) {
+  border-left-color: var(--signal);
+  background: color-mix(in srgb, var(--sf-orange-wash) 28%, var(--paper));
+}
+
+:root[data-skin="splitflap"] .answer-panel.rl-answer-panel.is-correct,
+:root[data-skin="splitflap"] .answer-panel.rl-answer-panel:has(.correct-text) {
+  border-left-color: var(--ok-text);
+  background: color-mix(in srgb, var(--sf-emerald-wash) 24%, var(--paper));
+}
+
+:root[data-skin="splitflap"] .rl-correction-kicker {
+  border-radius: 4px;
+  border: 1px solid var(--signal);
+  background: var(--signal);
+  color: var(--signal-ink);
+  font-family: var(--sf-font-mono);
+  letter-spacing: 0.1em;
+}
+
+:root[data-skin="splitflap"] .rl-compare-item.is-picked .rl-compare-key {
+  border: 1.5px solid var(--signal);
+  background: var(--sf-orange-wash);
+  color: var(--signal-text);
+}
+
+:root[data-skin="splitflap"] .rl-compare-item.is-answer .rl-compare-key {
+  border: 1.5px solid var(--ok-text);
+  background: var(--sf-emerald-wash);
+  color: var(--ok-text);
+}
+
+:root[data-skin="splitflap"] .rl-mistake-panel {
+  border-radius: 6px;
+  border: 1px solid color-mix(in srgb, var(--signal) 36%, var(--line));
+  border-left: 3.5px solid var(--signal);
+  background: var(--paper);
+  box-shadow: var(--shadow-xs);
+}
+
+/* ET66 Concave Molded Mistake Keys with Glowing Orange LED Pip */
+:root[data-skin="splitflap"] .rl-mistake-chip,
+:root[data-skin="splitflap"] .diagnostic-mistake-group button.diagnostic-reason-chip {
+  position: relative;
+  border-radius: 5px;
+  border: 1px solid var(--line);
+  border-bottom: 3px solid var(--sf-key-depth);
+  background: var(--bone);
+  color: var(--ink-strong);
+  font-weight: 700;
+  padding: 0 12px;
+  box-shadow: inset 0 1px 0 var(--sf-bezel-hi);
+}
+
+:root[data-skin="splitflap"] .rl-mistake-chip::before,
+:root[data-skin="splitflap"] .diagnostic-mistake-group button.diagnostic-reason-chip::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--line);
+  flex: 0 0 6px;
+  transition: background-color 140ms ease, box-shadow 140ms ease;
+}
+
+:root[data-skin="splitflap"] .rl-mistake-chip:hover:not(:disabled):not(.is-active),
+:root[data-skin="splitflap"] .diagnostic-mistake-group button.diagnostic-reason-chip:hover:not([aria-pressed="true"]) {
+  border-color: var(--signal);
+  background: var(--paper);
+}
+
+:root[data-skin="splitflap"] .rl-mistake-chip.is-active,
+:root[data-skin="splitflap"] .diagnostic-mistake-group button.diagnostic-reason-chip[aria-pressed="true"] {
+  transform: translateY(1.5px);
+  border-color: var(--signal);
+  border-bottom: 1.5px solid var(--signal);
+  background: var(--paper);
+  color: var(--signal-text);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+
+:root[data-skin="splitflap"] .rl-mistake-chip.is-active::before,
+:root[data-skin="splitflap"] .diagnostic-mistake-group button.diagnostic-reason-chip[aria-pressed="true"]::before {
+  background: var(--signal);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--signal) 75%, transparent);
+}
+
+:root[data-skin="splitflap"] .rl-mistake-note-input {
+  border-radius: 5px;
+  border: 1px dashed var(--line);
+  background: var(--bone);
+  font-family: var(--sf-font-sans);
+}
+
+:root[data-skin="splitflap"] .rl-mistake-note-input:focus {
+  border-style: solid;
+  border-color: var(--signal);
+  background: var(--paper);
+}
+
+/* Concept Register & Bridge: Circular Flip-Dot Vocabulary */
+:root[data-skin="splitflap"] .register-meter span {
+  border-radius: 99px;
+}
+
+:root[data-skin="splitflap"] .register-meter .is-stable {
+  background: var(--ok-text);
+}
+
+:root[data-skin="splitflap"] .register-meter .is-consolidating {
+  background: var(--warn-text);
+}
+
+:root[data-skin="splitflap"] .register-meter .is-practicing {
+  background: repeating-linear-gradient(90deg, var(--signal) 0 3px, transparent 3px 6px);
+}
+
+:root[data-skin="splitflap"] .bit,
+:root[data-skin="splitflap"] .rl-concept-bit {
+  border-radius: 50%;
+  border-width: 1.5px;
+  border-color: color-mix(in srgb, var(--muted) 55%, var(--line));
+  background: var(--off);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.16);
+  transform-style: preserve-3d;
+}
+
+:root[data-skin="splitflap"] .bit.is-practicing,
+:root[data-skin="splitflap"] .rl-concept-bit.is-practicing {
+  border-color: var(--signal);
+  background: var(--sf-orange-wash);
+  box-shadow: none;
+}
+
+:root[data-skin="splitflap"] .bit.is-practicing::before,
+:root[data-skin="splitflap"] .rl-concept-bit.is-practicing::after {
+  background: var(--signal);
+}
+
+:root[data-skin="splitflap"] .bit.is-consolidating,
+:root[data-skin="splitflap"] .rl-concept-bit.is-consolidating {
+  border-color: var(--warn-text);
+  background: linear-gradient(to top, var(--warn-text) 50%, var(--sf-amber-wash) 50%);
+  box-shadow: none;
+}
+
+:root[data-skin="splitflap"] .bit.is-stable,
+:root[data-skin="splitflap"] .rl-concept-bit.is-stable {
+  border-color: var(--ok-text);
+  background: var(--ok-text);
+  box-shadow: none;
+}
+
+:root[data-skin="splitflap"] .bit.is-today {
+  box-shadow: 0 0 0 1.5px var(--paper), 0 0 0 3px var(--signal);
+}
+
+:root[data-skin="splitflap"] .bit.is-today::after {
+  content: none;
+}
+
+:root[data-skin="splitflap"] .concept-light-mark.is-concept-promoted {
+  box-shadow: 0 0 0 1.5px var(--paper), 0 0 0 3px var(--ok-text);
+}
+
+:root[data-skin="splitflap"] .concept-light-pulse {
+  border-radius: 50%;
+  border: 2px solid var(--signal);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--ok-text) 55%, transparent);
+}
+
+:root[data-skin="splitflap"] .concept-promotion-badge {
+  border-radius: 5px;
+  border-color: var(--ok-text);
+  background: var(--sf-emerald-wash);
+  font-family: var(--sf-font-mono);
+}
+
+:root[data-skin="splitflap"] .concept-promotion-badge.is-to-practicing {
+  border-color: var(--signal);
+  background: var(--sf-orange-wash);
+}
+
+:root[data-skin="splitflap"] .concept-promotion-badge.is-to-practicing .concept-promotion-kicker {
+  color: var(--signal-text);
+}
+
+:root[data-skin="splitflap"] .concept-promotion-badge.is-to-consolidating {
+  border-color: var(--warn-text);
+  background: var(--sf-amber-wash);
+}
+
+:root[data-skin="splitflap"] .concept-promotion-badge.is-to-consolidating .concept-promotion-kicker {
+  color: var(--warn-text);
+}
+
+:root[data-skin="splitflap"] .concept-promotion-dot {
+  border-radius: 50%;
+}
+
+/* ==========================================================================
+   11. Card Review — Mechanical Shutter Reveal & ET66 Tri-Color Keycaps
+   ========================================================================== */
+
+:root[data-skin="splitflap"] .study-panel.flashcard.rl-flashcard {
+  border: 1px solid var(--line);
+  border-bottom: 3px solid var(--sf-key-depth);
+  border-radius: 8px;
+  background: var(--paper);
+  box-shadow: var(--shadow-sm);
+}
+
+:root[data-skin="splitflap"] .rl-card-phase.is-revealed {
+  border-color: var(--signal);
+  background: var(--sf-orange-wash);
+  color: var(--signal-text);
+}
+
+:root[data-skin="splitflap"] .rl-keycap {
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  border-bottom: 3.5px solid var(--rating-accent, var(--sf-key-depth));
+  background: var(--bone);
+  box-shadow: inset 0 1px 0 var(--sf-bezel-hi);
+}
+
+:root[data-skin="splitflap"] .rl-rating-again {
+  --rating-accent: var(--signal);
+}
+
+:root[data-skin="splitflap"] .rl-rating-again:hover:not(:disabled) {
+  border-color: var(--signal);
+  background: var(--sf-orange-wash);
+  color: var(--signal-text);
+}
+
+:root[data-skin="splitflap"] .rl-rating-fuzzy {
+  --rating-accent: var(--warn-text);
+}
+
+:root[data-skin="splitflap"] .rl-rating-fuzzy:hover:not(:disabled) {
+  border-color: var(--warn-text);
+  background: var(--sf-amber-wash);
+  color: var(--warn-text);
+}
+
+:root[data-skin="splitflap"] .rl-rating-good {
+  --rating-accent: var(--ok-text);
+}
+
+:root[data-skin="splitflap"] .rl-rating-good:hover:not(:disabled) {
+  border-color: var(--ok-text);
+  background: var(--sf-emerald-wash);
+  color: var(--ok-text);
+}
+
+/* ==========================================================================
+   12. Mechanical Micro-Animations (Split-Flap, Flip-Dot, Shutter, ET66)
+   ========================================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-skin="splitflap"] .splitflap-digit-face {
+    animation: splitflap-card-flip 340ms cubic-bezier(0.25, 0.85, 0.3, 1) both;
+  }
+
+  :root[data-skin="splitflap"] .splitflap-status-face {
+    animation: splitflap-card-flip 280ms cubic-bezier(0.25, 0.85, 0.3, 1) both;
+  }
+
+  :root[data-skin="splitflap"] .task-ticket.is-just-done {
+    animation: splitflap-latch-press 340ms var(--ease) both;
+  }
+
+  :root[data-skin="splitflap"] .task-ticket.is-just-done .task-state {
+    animation: splitflap-card-flip 440ms cubic-bezier(0.25, 0.85, 0.3, 1) both;
+  }
+
+  :root[data-skin="splitflap"] .rl-mistake-chip.is-just-stamped {
+    animation: splitflap-key-latch 280ms var(--ease) both;
+  }
+
+  :root[data-skin="splitflap"] .concept-light-mark.is-concept-lit {
+    animation: splitflap-flipdot-spin 560ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  :root[data-skin="splitflap"] .concept-light-mark.is-concept-lit .concept-light-pulse {
+    animation: splitflap-led-ring 760ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  :root[data-skin="splitflap"] .rl-card-back-wrap {
+    animation: splitflap-shutter-open 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@keyframes splitflap-card-flip {
+  0% {
+    opacity: 0.35;
+    transform: rotateX(-82deg);
+  }
+  58% {
+    opacity: 1;
+    transform: rotateX(10deg);
+  }
+  100% {
+    opacity: 1;
+    transform: rotateX(0deg);
+  }
+}
+
+@keyframes splitflap-latch-press {
+  0% {
+    transform: translateY(0);
+    border-color: var(--signal);
+  }
+  38% {
+    transform: translateY(2.5px);
+    border-color: var(--ok-text);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes splitflap-key-latch {
+  0% {
+    transform: translateY(0);
+  }
+  45% {
+    transform: translateY(2.5px);
+  }
+  100% {
+    transform: translateY(1.5px);
+  }
+}
+
+@keyframes splitflap-flipdot-spin {
+  0% {
+    transform: perspective(180px) rotateY(0deg) scale(0.95);
+  }
+  48% {
+    transform: perspective(180px) rotateY(90deg) scale(1.25);
+  }
+  100% {
+    transform: perspective(180px) rotateY(180deg) scale(1);
+  }
+}
+
+@keyframes splitflap-led-ring {
+  0% {
+    opacity: 0.92;
+    transform: scale(0.85);
+  }
+  55% {
+    opacity: 0.45;
+    transform: scale(1.65);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.1);
+  }
+}
+
+@keyframes splitflap-shutter-open {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px);
+    clip-path: inset(0 0 36% 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-skin="splitflap"] .splitflap-digit-face,
+  :root[data-skin="splitflap"] .splitflap-status-face,
+  :root[data-skin="splitflap"] .task-ticket.is-just-done,
+  :root[data-skin="splitflap"] .task-ticket.is-just-done .task-state,
+  :root[data-skin="splitflap"] .rl-mistake-chip.is-just-stamped,
+  :root[data-skin="splitflap"] .concept-light-mark.is-concept-lit,
+  :root[data-skin="splitflap"] .concept-light-mark.is-concept-lit .concept-light-pulse,
+  :root[data-skin="splitflap"] .rl-card-back-wrap {
+    animation: none;
+    transform: none;
+  }
+}
+
+/* ==========================================================================
+   13. Knowledge Page, Stats Heatmap, Secondary Pages & Lab Outer Workbench
+   ========================================================================== */
+
+:root[data-skin="splitflap"] .knowledge-graph-panel {
+  display: flex;
+  flex-direction: column;
+  background: var(--sf-scope-bg);
+  color: var(--sf-scope-ink);
+  border: 1px solid #353530;
+  border-top: 3px solid var(--signal);
+  border-radius: 8px;
+  padding: 20px 18px 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+:root[data-skin="splitflap"] .knowledge-graph-panel .section-heading {
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--sf-scope-line);
+}
+
+:root[data-skin="splitflap"] .knowledge-graph-panel .section-heading h2 {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--sf-scope-ink);
+  font-size: 18px;
+  font-weight: 750;
+}
+
+:root[data-skin="splitflap"] .knowledge-graph-panel .section-heading h2::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--sf-scope-orange);
+  box-shadow: 0 0 6px rgba(255, 98, 46, 0.7);
+}
+
+:root[data-skin="splitflap"] .knowledge-graph-panel .knowledge-root-command {
+  border-radius: 5px;
+  border: 1px solid var(--sf-scope-amber);
+  background: transparent;
+  color: var(--sf-scope-amber);
+  font-family: var(--sf-font-mono);
+  font-weight: 700;
+}
+
+:root[data-skin="splitflap"] .knowledge-graph-panel .knowledge-root-command:hover:not(:disabled),
+:root[data-skin="splitflap"] .knowledge-graph-panel .knowledge-root-command[aria-pressed="true"] {
+  background: rgba(245, 189, 46, 0.18);
+  color: var(--sf-scope-ink);
+}
+
+:root[data-skin="splitflap"] .knowledge-graph-canvas {
+  flex: 1 1 500px;
+  background-color: var(--sf-scope-canvas);
+  background-image: radial-gradient(rgba(246, 244, 238, 0.08) 1px, transparent 1px);
+  background-size: 22px 22px;
+  border: 1px solid var(--sf-scope-line);
+  border-radius: 5px;
+}
+
+:root[data-skin="splitflap"] .knowledge-graph-panel .knowledge-graph-legend {
+  border-top: 1px solid var(--sf-scope-line);
+  color: var(--sf-scope-muted);
+}
+
+:root[data-skin="splitflap"] .knowledge-graph-panel .knowledge-graph-legend .bit.is-unstarted {
+  border-color: var(--sf-scope-muted);
+  background: #22221F;
+}
+
+:root[data-skin="splitflap"] .knowledge-graph-panel .knowledge-graph-legend .bit.is-practicing {
+  border-color: var(--sf-scope-orange);
+  background: #3D1E13;
+}
+
+:root[data-skin="splitflap"] .knowledge-graph-panel .knowledge-graph-legend .bit.is-practicing::before {
+  background: var(--sf-scope-orange);
+}
+
+:root[data-skin="splitflap"] .knowledge-graph-panel .knowledge-graph-legend .bit.is-consolidating {
+  border-color: var(--sf-scope-amber);
+  background: linear-gradient(to top, var(--sf-scope-amber) 50%, #1F1F1C 50%);
+}
+
+:root[data-skin="splitflap"] .knowledge-graph-panel .knowledge-graph-legend .bit.is-stable {
+  border-color: var(--sf-scope-ink);
+  background: var(--sf-scope-emerald);
+}
+
+:root[data-skin="splitflap"] .knowledge-graph-panel .knowledge-graph-legend .graph-legend-group {
+  border-radius: 4px;
+  border-color: var(--sf-scope-amber);
+  background: #272724;
+}
+
+/* Concept Detail & Technical Datasheet Short Article */
+:root[data-skin="splitflap"] .knowledge-page .knowledge-detail-panel .evidence-question-list a {
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--signal);
+  background: var(--bone);
+  font-family: var(--sf-font-mono);
+  font-weight: 700;
+}
+
+:root[data-skin="splitflap"] .knowledge-page .concept-article {
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--ink-strong);
+  background: var(--paper);
+  box-shadow: var(--shadow-xs);
+}
+
+:root[data-skin="splitflap"] .knowledge-page .concept-article .concept-article-example,
+:root[data-skin="splitflap"] .rl-concept-article-example {
+  margin: 18px 0;
+  padding: 15px 18px;
+  border: 1px solid color-mix(in srgb, var(--warn-text) 45%, var(--line));
+  border-left: 3.5px solid var(--warn-text);
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--sf-amber-wash) 45%, var(--paper));
+}
+
+:root[data-skin="splitflap"] .knowledge-page .concept-article .concept-article-example h3::before,
+:root[data-skin="splitflap"] .rl-concept-article-example h4::before {
+  content: "[EX] " / "";
+  font-family: var(--sf-font-mono);
+  color: var(--warn-text);
+}
+
+:root[data-skin="splitflap"] .knowledge-page .concept-article .concept-article-mistake,
+:root[data-skin="splitflap"] .rl-concept-article-mistake {
+  margin: 18px 0 4px;
+  padding: 15px 18px;
+  border: 1px solid color-mix(in srgb, var(--signal) 45%, var(--line));
+  border-left: 3.5px solid var(--signal);
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--sf-orange-wash) 40%, var(--paper));
+}
+
+:root[data-skin="splitflap"] .knowledge-page .concept-article .concept-article-mistake h3::before,
+:root[data-skin="splitflap"] .rl-concept-article-mistake h4::before {
+  content: "[FAULT] " / "";
+  font-family: var(--sf-font-mono);
+  color: var(--signal-text);
+}
+
+/* WrongPage Filters */
+:root[data-skin="splitflap"] .diagnostic-filters {
+  padding: 16px 18px;
+  margin-bottom: 18px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  box-shadow: var(--shadow-xs);
+}
+
+:root[data-skin="splitflap"] .diagnostic-subject-group button[aria-pressed="true"] {
+  border-color: var(--sf-flap-border);
+  background: var(--sf-flap-bg);
+  color: var(--sf-flap-ink);
+  box-shadow: inset 0 -2.5px 0 var(--signal);
+}
+
+:root[data-skin="splitflap"] .diagnostic-reason {
+  border-radius: 4px;
+  border: 1px solid color-mix(in srgb, var(--signal) 50%, var(--line));
+  background: var(--sf-orange-wash);
+  color: var(--signal-text);
+  font-family: var(--sf-font-mono);
+  font-weight: 700;
+}
+
+/* Stats Heatmap & Channel Bars */
+:root[data-skin="splitflap"] .heatmap span,
+:root[data-skin="splitflap"] .heatmap-legend i {
+  border-radius: 50%;
+  background: var(--sf-heat-0);
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.18);
+}
+
+:root[data-skin="splitflap"] .heatmap span[data-level="1"],
+:root[data-skin="splitflap"] .heatmap-legend i[data-level="1"] {
+  background: var(--sf-heat-1) !important;
+}
+
+:root[data-skin="splitflap"] .heatmap span[data-level="2"],
+:root[data-skin="splitflap"] .heatmap-legend i[data-level="2"] {
+  background: var(--sf-heat-2) !important;
+}
+
+:root[data-skin="splitflap"] .heatmap span[data-level="3"],
+:root[data-skin="splitflap"] .heatmap-legend i[data-level="3"] {
+  background: var(--sf-heat-3) !important;
+}
+
+:root[data-skin="splitflap"] .heatmap span[data-level="4"],
+:root[data-skin="splitflap"] .heatmap-legend i[data-level="4"] {
+  background: var(--sf-heat-4) !important;
+}
+
+:root[data-skin="splitflap"] .heatmap span[data-future="true"] {
+  background: transparent !important;
+  box-shadow: none;
+}
+
+:root[data-skin="splitflap"] .sec-bar-ds { background: var(--ok-text); }
+:root[data-skin="splitflap"] .sec-bar-co { background: var(--signal); }
+:root[data-skin="splitflap"] .sec-bar-os { background: var(--warn-text); }
+:root[data-skin="splitflap"] .sec-bar-cn { background: var(--ink-strong); }
+
+/* Questions, Mock & Lab Outer Shell */
+:root[data-skin="splitflap"] .question-list.sec-q-list .question-number {
+  border-radius: 5px;
+  border: 1px solid var(--sf-flap-border);
+  background: var(--sf-flap-bg);
+  color: var(--sf-flap-ink);
+  font-family: var(--sf-font-mono);
+  font-weight: 800;
+}
+
+:root[data-skin="splitflap"] .question-list.sec-q-list .question-number:hover:not(:disabled) {
+  background: var(--signal);
+  border-color: var(--signal);
+  color: var(--signal-ink);
+}
+
+:root[data-skin="splitflap"] .lab-exhibit-page .lab-section-nav a.active {
+  background: var(--sf-flap-bg);
+  color: var(--sf-flap-ink);
+  box-shadow: inset 0 -3px 0 var(--signal);
+}
+
+:root[data-skin="splitflap"] .lab-exhibit-page .lab-section-nav a.active small {
+  color: var(--sf-scope-muted);
+}
+
+:root[data-skin="splitflap"] .lab-exhibit-page .lab-tabs button.active,
+:root[data-skin="splitflap"] .lab-exhibit-page .lab-tabs a.active {
+  color: var(--signal-text);
+  background: var(--sf-orange-wash);
+  box-shadow: inset 0 -2.5px 0 var(--signal);
+}
+
+:root[data-skin="splitflap"] .lab-exhibit-steps .step-list li.current {
+  border-left: 3.5px solid var(--signal);
+  background: color-mix(in srgb, var(--sf-orange-wash) 42%, var(--paper));
+}
+
+/* ==========================================================================
+   14. Responsive Breakpoints (<= 1079px & <= 760px)
+   ========================================================================== */
+
+@media (max-width: 1079px) {
+  :root[data-skin="splitflap"] .splitflap-grid,
+  :root[data-skin="splitflap"] .splitflap-grid.splitflap-grid--no-rack {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+}
+
+@media (max-width: 760px) {
+  :root[data-skin="splitflap"] .page.today-page.is-splitflap {
+    padding: 16px 14px 32px;
+  }
+
+  :root[data-skin="splitflap"] .splitflap-bezel {
+    padding: 10px 12px 12px;
+  }
+
+  :root[data-skin="splitflap"] .splitflap-date-readout {
+    width: 100%;
+    font-size: 11.5px;
+  }
+
+  :root[data-skin="splitflap"] .splitflap-stat-row {
+    padding: 14px;
+  }
+
+  :root[data-skin="splitflap"] .splitflap-digit-slot {
+    width: 44px;
+    height: 60px;
+  }
+
+  :root[data-skin="splitflap"] .splitflap-digit-face {
+    font-size: 38px;
+  }
+
+  :root[data-skin="splitflap"] .weekly-strip {
+    padding: 12px;
+  }
+
+  :root[data-skin="splitflap"] .weekly-day {
+    min-height: 54px;
+    padding: 6px 2px;
+  }
+
+  :root[data-skin="splitflap"] .weekly-day-date {
+    display: none;
+  }
+
+  :root[data-skin="splitflap"] .task-board.task-board--broadsheet {
+    padding: 14px 12px;
+  }
+
+  :root[data-skin="splitflap"] .splitflap-rack {
+    padding: 14px 12px;
+  }
+
+  :root[data-skin="splitflap"] .splitflap-dot-bed {
+    grid-template-columns: repeat(auto-fill, 17px);
+    gap: 6px;
+  }
+
+  :root[data-skin="splitflap"] .almanac-bead {
+    width: 17px;
+    height: 17px;
+  }
+
+  :root[data-skin="splitflap"] .shell-v2 .mobile-nav {
+    border-top: 1.5px solid var(--line);
+    background: var(--paper);
+  }
+
+  :root[data-skin="splitflap"] .shell-v2 .mobile-nav a.active {
+    color: var(--signal-text);
+    background: var(--sf-orange-wash);
+    box-shadow: inset 0 2.5px 0 var(--signal);
+  }
+
+  :root[data-skin="splitflap"] .settings-page .backup-band .segmented-control {
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+  }
+
+  :root[data-skin="splitflap"] .settings-page .backup-band .segmented-control button {
+    flex: 1 1 auto;
+  }
+}

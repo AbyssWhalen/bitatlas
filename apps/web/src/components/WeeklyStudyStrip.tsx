@@ -6,6 +6,7 @@ import { useStudy } from '../app/StudyContext';
 import { useAction } from '../app/useAction';
 import { useBeijingDate } from '../app/useBeijingDate';
 import { buildWeeklyStudySummary } from './today-interactions';
+import { playSkinSound } from './ui-sound';
 
 export function WeeklyStudyStrip() {
   const { attempts, questions, assets, currentProgress, createSession } = useStudy();
@@ -94,7 +95,10 @@ export function WeeklyStudyStrip() {
               aria-expanded={isSelected}
               aria-controls={isSelected ? detailId : undefined}
               aria-label={statusParts.join('，')}
-              onClick={() => setSelectedDate((current) => (current === day.date ? null : day.date))}
+              onClick={() => {
+                playSkinSound('tap');
+                setSelectedDate((current) => (current === day.date ? null : day.date));
+              }}
             >
               <span className="weekly-day-name">{day.weekdayLabel}</span>
               <span className="weekly-day-led" aria-hidden="true" />

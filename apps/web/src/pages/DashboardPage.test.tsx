@@ -447,4 +447,91 @@ describe('dashboard block 2 interactions and almanac layout', () => {
     expect(shelf).toHaveTextContent('升阶');
     expect(shelf).toHaveTextContent('未开始 → 练习中');
   });
+
+  it('renders splitflap departure console, interactive status flap, and flip-dot concept rack under splitflap skin', () => {
+    syncConceptStates([
+      { conceptId: 'ds.foundations.queue', name: '队列与循环队列', state: 'unstarted' },
+    ]);
+    registerMock.concepts = [
+      {
+        conceptId: 'ds.foundations.queue',
+        name: '队列与循环队列',
+        subject: 'data-structures',
+        state: 'practicing',
+        questionCount: 7,
+        attemptedQuestions: 1,
+        cardCount: 1,
+        dueCards: 0,
+        labIds: [],
+        lastActivityAt: '2026-10-04T10:00:00+08:00',
+      },
+    ];
+    registerMock.subjects = [
+      { subject: 'data-structures', unstarted: 0, practicing: 1, consolidating: 0, stable: 0 },
+      { subject: 'computer-organization', unstarted: 0, practicing: 0, consolidating: 0, stable: 0 },
+      { subject: 'operating-systems', unstarted: 0, practicing: 0, consolidating: 0, stable: 0 },
+      { subject: 'computer-networks', unstarted: 0, practicing: 0, consolidating: 0, stable: 0 },
+    ];
+    document.documentElement.dataset.skin = 'splitflap';
+
+    renderDashboard();
+    expect(screen.getByRole('heading', { name: '今日时刻台' })).toBeVisible();
+    expect(document.querySelector('.splitflap-console')).toBeInTheDocument();
+    expect(screen.getByLabelText('今日剩余 2 项')).toHaveTextContent('02');
+
+    const statusFlap = screen.getByRole('button', { name: '切换时刻牌播报信息' });
+    expect(statusFlap).toHaveTextContent('FLT 408');
+    fireEvent.click(statusFlap);
+    expect(statusFlap).toHaveTextContent('PLAN · 00/02 DONE');
+
+    const rack = screen.getByRole('complementary', { name: /四科翻点阵/ });
+    const dot = rack.querySelector<HTMLButtonElement>('[data-concept="ds.foundations.queue"]');
+    expect(dot).toHaveClass('almanac-bead', 'is-practicing', 'is-concept-lit', 'is-concept-promoted');
+    expect(rack).toHaveTextContent('队列与循环队列');
+    expect(rack).toHaveTextContent('升阶');
+  });
+
+  it('renders observatory skybar, meteor trigger, and star atlas with concept lighting under observatory skin', () => {
+    syncConceptStates([
+      { conceptId: 'ds.foundations.queue', name: '队列与循环队列', state: 'unstarted' },
+    ]);
+    registerMock.concepts = [
+      {
+        conceptId: 'ds.foundations.queue',
+        name: '队列与循环队列',
+        subject: 'data-structures',
+        state: 'practicing',
+        questionCount: 7,
+        attemptedQuestions: 1,
+        cardCount: 1,
+        dueCards: 0,
+        labIds: [],
+        lastActivityAt: '2026-10-04T10:00:00+08:00',
+      },
+    ];
+    registerMock.subjects = [
+      { subject: 'data-structures', unstarted: 0, practicing: 1, consolidating: 0, stable: 0 },
+      { subject: 'computer-organization', unstarted: 0, practicing: 0, consolidating: 0, stable: 0 },
+      { subject: 'operating-systems', unstarted: 0, practicing: 0, consolidating: 0, stable: 0 },
+      { subject: 'computer-networks', unstarted: 0, practicing: 0, consolidating: 0, stable: 0 },
+    ];
+    document.documentElement.dataset.skin = 'observatory';
+
+    renderDashboard();
+    expect(screen.getByRole('heading', { name: '今日星历' })).toBeVisible();
+    expect(document.querySelector('.obs-dome')).toBeInTheDocument();
+    expect(screen.getByLabelText('今日剩余 2 项')).toHaveTextContent('02');
+
+    const meteorBtn = screen.getByRole('button', { name: '切换星历播报并触发流星' });
+    expect(meteorBtn).toHaveTextContent('星图定标 · 0/1 ★');
+    fireEvent.click(meteorBtn);
+    expect(meteorBtn).toHaveTextContent('排程进度 · 0/2 项');
+    expect(document.querySelector('.obs-shooting-star')).toBeInTheDocument();
+
+    const atlas = screen.getByRole('complementary', { name: /四科星图/ });
+    const star = atlas.querySelector<HTMLButtonElement>('[data-concept="ds.foundations.queue"]');
+    expect(star).toHaveClass('almanac-bead', 'is-practicing', 'is-concept-lit', 'is-concept-promoted');
+    expect(atlas).toHaveTextContent('DRACO');
+    expect(atlas).toHaveTextContent('队列与循环队列');
+  });
 });
