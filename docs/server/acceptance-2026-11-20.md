@@ -84,12 +84,12 @@ DeepSeek资料仅作交互参考；两份夸克分享未取得正文，不计入
 
 目检服务器桌面/手机复习页及最终1440/390离线练习页，修复桌面破图；两种PWA测试检查横向溢出为0，并保留未保存笔记到新版激活。只检查上述代表截图，不声称逐张验看全部自动截图或全站无障碍认证。
 
-最终[部署包](../../output/server-implementation-2026-11-20/release-2026-11-20T16-06-54.204Z/bitatlas-server.tar.gz)为4,234,012 bytes，SHA256 `da9d8b63b365dc83c2b622cdd44f22e1032582b43313556412e469932f9ab333`。清单包含387个文件、未压缩9,381,744 bytes；精确归档成员、逐文件摘要、全新解压后的独立安装与HTTP验证分别见发布目录的 `archive-verification.json`、`extracted/install-receipt.json`、`extracted/runtime-smoke-receipt.json`。不包含私有题包、PDF、数据库、密钥或依赖目录；Linux安装仍未验证。
+最终部署包（`output/server-implementation-2026-11-20/release-2026-11-20T16-06-54.204Z/bitatlas-server.tar.gz`，已不在本机）为4,234,012 bytes，SHA256 `da9d8b63b365dc83c2b622cdd44f22e1032582b43313556412e469932f9ab333`。清单包含387个文件、未压缩9,381,744 bytes；精确归档成员、逐文件摘要、全新解压后的独立安装与HTTP验证分别见发布目录的 `archive-verification.json`、`extracted/install-receipt.json`、`extracted/runtime-smoke-receipt.json`。不包含私有题包、PDF、数据库、密钥或依赖目录；Linux安装仍未验证。
 
 本轮仅将以下4个可再生目录移入回收站：`apps/web/dist`、`node_modules/.vite`、`node_modules/.vite-temp`、`apps/web/node_modules/.vite-temp`，合计738文件、89,694,974 bytes（约89.7MB）。[清理回执](../../output/server-implementation-2026-11-20/cleanup-receipt.json)为 `completed-recycled`；[核验记录](../../output/server-implementation-2026-11-20/cleanup-verification.json)在 `2026-11-21T00:14:13.7837176+08:00` 确认原路径消失、回收元数据/载荷摘要匹配、保护内容与既有回收记录保留。该结论有明确核验时点，不代表今后回收站一直可恢复；没有永久删除、清空回收站或测量物理空间增量。文档收尾发生在此核验之后，不回写旧保护摘要，也不重复清理。
 
 回收后[项目盘点](../../output/server-implementation-2026-11-20/storage-scan-1795191290944.json)记录8,322,115,670 bytes（约8.32GB），其中 `output` 为7,195,839,357 bytes，`local-data` 为589,205,780 bytes；跳过16个链接，无读取失败。盘点不含浏览器、全局工具和回收站，也不把随后新增的小型报告计入原扫描数字。[只读空间报告](../../output/server-implementation-2026-11-20/storage-final-report.html)在1440/390视口验证无横向溢出与脚本错误。
 
-已生成[历史证据和来源摘要清单](../../output/server-implementation-2026-11-20/archive-manifest-1795190992500.json)：20,585文件、5,622,133,360 bytes，清单SHA256 `2277d5535d04aa14892f4d9360fb02ffb345b077753e4a526d3d64e16e6d878d`。这只是选定历史目录的清单，不是已上传或已经验证可恢复的远端归档，不授权删除本地副本。
+已生成历史证据和来源摘要清单（`output/server-implementation-2026-11-20/archive-manifest-1795190992500.json`，已不在本机）：20,585文件、5,622,133,360 bytes，清单SHA256 `2277d5535d04aa14892f4d9360fb02ffb345b077753e4a526d3d64e16e6d878d`。这只是选定历史目录的清单，不是已上传或已经验证可恢复的远端归档，不授权删除本地副本。
 
 历史证据、来源、`.workbuddy/`、现用依赖、`apps/web/dist-server` 和最终部署包均保留。**约1GB本机常驻目标尚未达成**；下一实际步骤是在获得授权后完成GCP安装和真实环境验收，再迁出历史资料并验证恢复。1个high服务器依赖节点、固定8workers的3个超时和内容人工审核仍开放，不能把本地交付称为无遗留或已上线。

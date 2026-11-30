@@ -108,7 +108,7 @@
 
 - [隔离复现脚本](../output/code-review-2026-09-16/probes.ts) 与 [探针结果](../output/code-review-2026-09-16/probe-results.json)。在项目根执行 `npx --no-install tsx output/code-review-2026-09-16/probes.ts`；使用 fake IndexedDB，不读取或修改个人浏览器数据。
 - [全量 E2E JSON](../output/code-review-2026-09-16/e2e-results.json)、[HTML 报告](../output/code-review-2026-09-16/e2e-report/index.html)、[定向复跑日志](../output/code-review-2026-09-16/e2e-recheck.log)。
-- [手机截图](../output/playwright/review-2026-09-16-mobile-2025.png)、[桌面截图](../output/playwright/review-2026-09-16-desktop-2025.png)、[真实离线恢复记录](../output/code-review-2026-09-16/ui-offline-mobile.log)。
+- 手机截图（`output/playwright/review-2026-09-16-mobile-2025.png`，已不在本机）、桌面截图（`output/playwright/review-2026-09-16-desktop-2025.png`，已不在本机）、[真实离线恢复记录](../output/code-review-2026-09-16/ui-offline-mobile.log)。
 - `output/code-review-2026-09-16/` 还有 lint/typecheck/unit/content/release/importer/build 的原始日志及 CLI 页面快照；output 为忽略目录，以上本地证据不会自动进入 Git。
 - 使用 Context Lens 压缩构建日志时，工具将 `shield-alert` 资产文件名误归类为 error；已核对原日志和退出码，构建实际成功。
 

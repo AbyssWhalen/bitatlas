@@ -19,7 +19,7 @@
 | 专用工具 | Node v24.14.0、age 1.3.2；官方归档摘要已核对 |
 | 公网 | Origin 配置为 `https://408.fytjut.com`，尚未创建新隧道或更改 DNS；没有安装 cloudflared |
 
-当前[发布包](../../output/server-implementation-2026-11-20/release-2026-11-20T18-18-58.215Z/bitatlas-server.tar.gz)为 4,233,608 bytes，包含 387 文件、解包 9,382,570 bytes。SHA256：`f0e75c06e1e097b63be5b24738e5ca6b4dfc7980142fb4d7beab46bd9fbbf5fe`。Linux 独立安装了 95 个生产依赖，原生 SQLite、TypeScript、HTTP 隔离及清单校验通过。包内不含题包、PDF、账号数据或密钥。
+当前发布包（`output/server-implementation-2026-11-20/release-2026-11-20T18-18-58.215Z/bitatlas-server.tar.gz`，已不在本机）为 4,233,608 bytes，包含 387 文件、解包 9,382,570 bytes。SHA256：`f0e75c06e1e097b63be5b24738e5ca6b4dfc7980142fb4d7beab46bd9fbbf5fe`。Linux 独立安装了 95 个生产依赖，原生 SQLite、TypeScript、HTTP 隔离及清单校验通过。包内不含题包、PDF、账号数据或密钥。
 
 2026-11-21 12:31（北京时间）[终态核对](../../output/gcp-deployment-2026-11-21/final-server-status.json)：387 文件摘要一致，数据库完整性为 `ok`，正式库无测试账号，服务 0 重启，cgroup 内存采样 60,493,824 bytes。此为闲时采样，负载数据见下文。[临时服务与转发收尾](../../output/gcp-deployment-2026-11-21/helper-closeout.json)确认测试服务停止、四个验证端口释放，正式服务仍运行。
 

@@ -94,8 +94,7 @@
     "os.files.directory"
   ],
   "cn408-2009-q32": [
-    "os.io.device",
-    "os.process.kernel"
+    "os.io.device"
   ],
   "cn408-2009-q33": [
     "cn.foundations.layers"
@@ -128,7 +127,8 @@
     "ds.foundations.list"
   ],
   "cn408-2009-q43": [
-    "co.io.dma"
+    "co.io.dma",
+    "co.io.interrupt"
   ],
   "cn408-2009-q44": [
     "co.processor.datapath",
@@ -193,6 +193,7 @@
     "co.memory.ram"
   ],
   "cn408-2010-q17": [
+    "co.memory.virtual",
     "co.memory.cache"
   ],
   "cn408-2010-q18": [
@@ -208,7 +209,7 @@
     "co.io.interrupt"
   ],
   "cn408-2010-q22": [
-    "co.memory.ram"
+    "co.io.bus"
   ],
   "cn408-2010-q23": [
     "os.process.kernel"
@@ -259,6 +260,7 @@
     "cn.link.switch"
   ],
   "cn408-2010-q39": [
+    "cn.transport.tcp-flow",
     "cn.transport.congestion"
   ],
   "cn408-2010-q40": [
@@ -275,17 +277,20 @@
     "co.processor.isa"
   ],
   "cn408-2010-q44": [
-    "co.memory.cache"
+    "co.memory.cache",
+    "co.memory.locality"
   ],
   "cn408-2010-q45": [
     "os.files.disk",
     "os.files.free-space"
   ],
   "cn408-2010-q46": [
-    "os.memory.replacement"
+    "os.memory.replacement",
+    "os.memory.paging"
   ],
   "cn408-2010-q47": [
-    "cn.link.ethernet"
+    "cn.link.ethernet",
+    "cn.link.arq"
   ],
   "cn408-2011-q01": [
     "ds.foundations.complexity"
@@ -331,7 +336,8 @@
     "co.memory.ram"
   ],
   "cn408-2011-q15": [
-    "co.memory.ram"
+    "co.memory.ram",
+    "co.processor.datapath"
   ],
   "cn408-2011-q16": [
     "co.processor.isa"
@@ -344,8 +350,8 @@
     "co.processor.pipeline"
   ],
   "cn408-2011-q19": [
-    "co.io.interrupt",
-    "co.processor.isa"
+    "co.processor.datapath",
+    "co.io.interrupt"
   ],
   "cn408-2011-q20": [
     "co.io.bus"
@@ -413,18 +419,21 @@
   ],
   "cn408-2011-q41": [
     "ds.graphs.critical",
-    "ds.foundations.matrix"
+    "ds.foundations.matrix",
+    "ds.graphs.graph-model"
   ],
   "cn408-2011-q42": [
     "ds.foundations.array",
-    "ds.trees.search"
+    "ds.trees.search",
+    "ds.foundations.complexity"
   ],
   "cn408-2011-q43": [
+    "co.representation.integer",
     "co.representation.arithmetic"
   ],
   "cn408-2011-q44": [
-    "co.memory.cache",
-    "co.memory.virtual"
+    "co.memory.virtual",
+    "co.memory.cache"
   ],
   "cn408-2011-q45": [
     "os.process.semaphore"
@@ -437,7 +446,7 @@
     "cn.application.http",
     "cn.network.nat",
     "cn.network.arp",
-    "cn.transport.tcp-connect"
+    "cn.network.fragment"
   ],
   "cn408-2012-q01": [
     "ds.foundations.complexity"
@@ -523,7 +532,8 @@
   ],
   "cn408-2012-q28": [
     "os.files.file-open",
-    "os.process.kernel"
+    "os.process.kernel",
+    "os.process.state"
   ],
   "cn408-2012-q29": [
     "os.process.scheduling"
@@ -575,18 +585,21 @@
     "co.io.dma"
   ],
   "cn408-2012-q44": [
+    "co.processor.pipeline",
     "co.processor.isa",
-    "co.processor.pipeline"
+    "co.representation.integer"
   ],
   "cn408-2012-q45": [
     "os.memory.replacement"
   ],
   "cn408-2012-q46": [
-    "os.files.file-layout",
-    "os.files.directory"
+    "os.files.file-layout"
   ],
   "cn408-2012-q47": [
-    "cn.transport.tcp-connect"
+    "cn.transport.tcp-connect",
+    "cn.transport.tcp-sequence",
+    "cn.link.ethernet",
+    "cn.network.fragment"
   ],
   "cn408-2013-q01": [
     "ds.foundations.list"
@@ -652,7 +665,8 @@
     "co.memory.disk"
   ],
   "cn408-2013-q22": [
-    "co.io.dma"
+    "co.io.dma",
+    "co.io.interrupt"
   ],
   "cn408-2013-q23": [
     "os.files.file-open"
@@ -716,11 +730,14 @@
     "ds.trees.search"
   ],
   "cn408-2013-q43": [
-    "co.memory.cache"
+    "co.io.bus",
+    "co.memory.cache",
+    "co.processor.performance"
   ],
   "cn408-2013-q44": [
     "co.processor.isa",
-    "co.representation.arithmetic"
+    "co.representation.arithmetic",
+    "co.processor.datapath"
   ],
   "cn408-2013-q45": [
     "os.process.semaphore"
@@ -729,7 +746,8 @@
     "os.memory.paging"
   ],
   "cn408-2013-q47": [
-    "cn.network.ip"
+    "cn.network.ip",
+    "cn.network.routing"
   ],
   "cn408-2014-q01": [
     "ds.foundations.complexity"
@@ -777,6 +795,7 @@
     "co.memory.ram"
   ],
   "cn408-2014-q16": [
+    "co.processor.pipeline",
     "co.memory.cache"
   ],
   "cn408-2014-q17": [
@@ -857,19 +876,21 @@
     "ds.trees.huffman"
   ],
   "cn408-2014-q42": [
-    "cn.network.routing",
-    "cn.network.ip"
+    "ds.graphs.graph-model",
+    "ds.graphs.shortest"
   ],
   "cn408-2014-q43": [
     "cn.network.ip",
     "cn.network.routing"
   ],
   "cn408-2014-q44": [
+    "co.processor.isa",
     "co.processor.pipeline"
   ],
   "cn408-2014-q45": [
     "co.memory.cache",
-    "co.memory.virtual"
+    "co.memory.virtual",
+    "co.processor.isa"
   ],
   "cn408-2014-q46": [
     "os.files.file-layout"
@@ -923,7 +944,8 @@
     "co.memory.cache"
   ],
   "cn408-2015-q16": [
-    "co.processor.isa"
+    "co.memory.cache",
+    "co.memory.virtual"
   ],
   "cn408-2015-q17": [
     "co.memory.ram"
@@ -993,7 +1015,8 @@
     "cn.network.ip"
   ],
   "cn408-2015-q39": [
-    "cn.transport.congestion"
+    "cn.transport.congestion",
+    "cn.transport.tcp-flow"
   ],
   "cn408-2015-q40": [
     "cn.application.http"
@@ -1063,8 +1086,7 @@
     "co.representation.integer"
   ],
   "cn408-2016-q14": [
-    "co.representation.endian",
-    "co.representation.float"
+    "co.representation.endian"
   ],
   "cn408-2016-q15": [
     "co.memory.cache"
@@ -1083,6 +1105,7 @@
     "co.processor.pipeline"
   ],
   "cn408-2016-q20": [
+    "co.processor.datapath",
     "co.processor.performance"
   ],
   "cn408-2016-q21": [
@@ -1137,6 +1160,7 @@
     "cn.network.routing"
   ],
   "cn408-2016-q38": [
+    "cn.network.nat",
     "cn.network.ip"
   ],
   "cn408-2016-q39": [
@@ -1147,14 +1171,17 @@
   ],
   "cn408-2016-q41": [
     "cn.transport.congestion",
-    "cn.transport.tcp-flow"
+    "cn.transport.tcp-flow",
+    "cn.transport.tcp-connect",
+    "cn.transport.tcp-sequence"
   ],
   "cn408-2016-q42": [
     "ds.trees.tree-shape"
   ],
   "cn408-2016-q43": [
     "ds.sorting.quick",
-    "ds.foundations.array"
+    "ds.foundations.array",
+    "ds.foundations.complexity"
   ],
   "cn408-2016-q44": [
     "co.io.interrupt"
@@ -1257,7 +1284,8 @@
   ],
   "cn408-2017-q29": [
     "os.io.boot",
-    "os.files.directory"
+    "os.files.directory",
+    "os.files.free-space"
   ],
   "cn408-2017-q30": [
     "os.files.file-open"
@@ -1289,7 +1317,7 @@
   ],
   "cn408-2017-q39": [
     "cn.transport.congestion",
-    "cn.transport.tcp-connect"
+    "cn.transport.tcp-flow"
   ],
   "cn408-2017-q40": [
     "cn.application.ftp-mail"
@@ -1307,7 +1335,9 @@
   ],
   "cn408-2017-q44": [
     "co.processor.isa",
-    "co.processor.pipeline"
+    "co.processor.risc",
+    "co.representation.arithmetic",
+    "co.representation.float"
   ],
   "cn408-2017-q45": [
     "os.memory.paging"
@@ -1361,7 +1391,8 @@
     "co.representation.float"
   ],
   "cn408-2018-q15": [
-    "co.representation.endian"
+    "co.representation.endian",
+    "co.representation.integer"
   ],
   "cn408-2018-q16": [
     "co.representation.integer"
@@ -1410,15 +1441,16 @@
     "os.files.disk"
   ],
   "cn408-2018-q31": [
-    "os.files.file-open",
-    "os.io.buffer"
+    "os.io.buffer",
+    "os.files.file-layout"
   ],
   "cn408-2018-q32": [
     "os.process.semaphore"
   ],
   "cn408-2018-q33": [
-    "cn.foundations.layers",
-    "cn.transport.udp"
+    "cn.transport.udp",
+    "cn.application.dns",
+    "cn.foundations.layers"
   ],
   "cn408-2018-q34": [
     "cn.foundations.interface"
@@ -1430,7 +1462,8 @@
     "cn.link.arq"
   ],
   "cn408-2018-q37": [
-    "cn.link.switch"
+    "cn.link.switch",
+    "cn.foundations.layers"
   ],
   "cn408-2018-q38": [
     "cn.network.ip"
@@ -1446,10 +1479,13 @@
     "ds.foundations.complexity"
   ],
   "cn408-2018-q42": [
-    "ds.graphs.mst"
+    "ds.graphs.mst",
+    "ds.graphs.graph-model"
   ],
   "cn408-2018-q43": [
-    "co.io.dma"
+    "co.io.dma",
+    "co.io.polling",
+    "co.io.interrupt"
   ],
   "cn408-2018-q44": [
     "co.memory.virtual",
@@ -1457,7 +1493,8 @@
   ],
   "cn408-2018-q45": [
     "os.memory.paging",
-    "os.memory.replacement"
+    "os.memory.replacement",
+    "os.process.thread"
   ],
   "cn408-2018-q46": [
     "os.files.file-layout"
@@ -1509,7 +1546,8 @@
     "co.memory.virtual"
   ],
   "cn408-2019-q15": [
-    "co.representation.endian"
+    "co.representation.endian",
+    "co.processor.isa"
   ],
   "cn408-2019-q16": [
     "co.processor.performance"
@@ -1598,11 +1636,12 @@
   ],
   "cn408-2019-q44": [
     "os.files.disk",
-    "os.files.file-layout"
+    "os.io.device"
   ],
   "cn408-2019-q45": [
     "co.processor.isa",
-    "co.representation.integer"
+    "co.representation.integer",
+    "co.representation.endian"
   ],
   "cn408-2019-q46": [
     "co.memory.cache",
@@ -1610,7 +1649,8 @@
   ],
   "cn408-2019-q47": [
     "cn.network.ip",
-    "cn.link.switch"
+    "cn.link.switch",
+    "cn.network.nat"
   ],
   "cn408-2020-q01": [
     "ds.foundations.matrix"
@@ -1650,6 +1690,7 @@
     "co.processor.datapath"
   ],
   "cn408-2020-q13": [
+    "co.representation.integer",
     "co.representation.float"
   ],
   "cn408-2020-q14": [
@@ -1714,7 +1755,7 @@
     "cn.foundations.layers"
   ],
   "cn408-2020-q34": [
-    "cn.foundations.layers"
+    "cn.foundations.delay"
   ],
   "cn408-2020-q35": [
     "cn.link.switch",
@@ -1730,10 +1771,13 @@
     "cn.transport.congestion"
   ],
   "cn408-2020-q39": [
+    "cn.transport.tcp-sequence",
     "cn.transport.tcp-connect"
   ],
   "cn408-2020-q40": [
-    "cn.application.dns"
+    "cn.application.dns",
+    "cn.application.http",
+    "cn.transport.tcp-connect"
   ],
   "cn408-2020-q41": [
     "ds.foundations.array",
@@ -1743,7 +1787,8 @@
     "ds.trees.huffman"
   ],
   "cn408-2020-q43": [
-    "co.representation.arithmetic"
+    "co.representation.arithmetic",
+    "co.representation.integer"
   ],
   "cn408-2020-q44": [
     "co.memory.cache"
@@ -1756,7 +1801,6 @@
   ],
   "cn408-2020-q47": [
     "cn.network.nat",
-    "cn.network.arp",
     "cn.network.ip",
     "cn.application.http"
   ],
@@ -1803,8 +1847,7 @@
     "co.representation.float"
   ],
   "cn408-2021-q15": [
-    "co.memory.ram",
-    "co.io.bus"
+    "co.memory.ram"
   ],
   "cn408-2021-q16": [
     "co.memory.cache"
@@ -1879,7 +1922,8 @@
     "cn.transport.udp"
   ],
   "cn408-2021-q40": [
-    "cn.transport.tcp-flow"
+    "cn.transport.tcp-flow",
+    "cn.transport.tcp-sequence"
   ],
   "cn408-2021-q41": [
     "ds.graphs.graph-model",
@@ -1890,7 +1934,8 @@
   ],
   "cn408-2021-q43": [
     "co.processor.isa",
-    "co.processor.datapath"
+    "co.processor.datapath",
+    "co.representation.integer"
   ],
   "cn408-2021-q44": [
     "co.memory.virtual"
@@ -1902,9 +1947,9 @@
     "os.io.boot"
   ],
   "cn408-2021-q47": [
-    "cn.application.dns",
+    "cn.link.switch",
     "cn.network.arp",
-    "cn.link.switch"
+    "cn.application.dns"
   ],
   "cn408-2022-q01": [
     "ds.foundations.complexity"
@@ -1955,8 +2000,7 @@
     "co.memory.cache"
   ],
   "cn408-2022-q17": [
-    "co.memory.ram",
-    "co.io.bus"
+    "co.memory.ram"
   ],
   "cn408-2022-q18": [
     "co.processor.isa"
@@ -2025,17 +2069,21 @@
     "cn.transport.tcp-connect"
   ],
   "cn408-2022-q40": [
-    "cn.application.http"
+    "cn.application.http",
+    "cn.transport.congestion",
+    "cn.transport.tcp-connect"
   ],
   "cn408-2022-q41": [
     "ds.trees.bst"
   ],
   "cn408-2022-q42": [
-    "ds.sorting.heap"
+    "ds.sorting.heap",
+    "ds.foundations.complexity"
   ],
   "cn408-2022-q43": [
     "co.processor.datapath",
-    "co.representation.arithmetic"
+    "co.representation.arithmetic",
+    "co.processor.control"
   ],
   "cn408-2022-q44": [
     "co.memory.disk",
@@ -2049,9 +2097,10 @@
     "os.process.semaphore"
   ],
   "cn408-2022-q47": [
+    "cn.link.ethernet",
+    "cn.link.switch",
     "cn.application.dhcp",
-    "cn.link.wifi",
-    "cn.network.ip"
+    "cn.link.wifi"
   ],
   "cn408-2023-q01": [
     "ds.foundations.array",
@@ -2100,6 +2149,7 @@
     "co.memory.ram"
   ],
   "cn408-2023-q16": [
+    "co.representation.arithmetic",
     "co.representation.integer"
   ],
   "cn408-2023-q17": [
@@ -2118,7 +2168,9 @@
     "co.io.interrupt"
   ],
   "cn408-2023-q22": [
-    "co.io.polling"
+    "co.io.dma",
+    "co.io.polling",
+    "co.io.interrupt"
   ],
   "cn408-2023-q23": [
     "os.process.kernel"
@@ -2181,23 +2233,29 @@
     "ds.sorting.external"
   ],
   "cn408-2023-q43": [
-    "co.memory.cache"
+    "co.memory.cache",
+    "co.memory.virtual",
+    "co.memory.locality"
   ],
   "cn408-2023-q44": [
-    "co.processor.isa"
+    "co.processor.isa",
+    "co.representation.endian",
+    "co.memory.virtual"
   ],
   "cn408-2023-q45": [
     "os.process.concurrency"
   ],
   "cn408-2023-q46": [
-    "os.io.device",
     "os.process.state",
+    "os.io.interrupt",
+    "os.io.device",
     "os.process.kernel"
   ],
   "cn408-2023-q47": [
-    "cn.transport.tcp-sequence",
     "cn.transport.congestion",
-    "cn.application.ftp-mail"
+    "cn.transport.tcp-sequence",
+    "cn.application.ftp-mail",
+    "cn.transport.tcp-connect"
   ],
   "cn408-2024-q01": [
     "ds.foundations.list"
@@ -2246,7 +2304,8 @@
     "co.representation.arithmetic"
   ],
   "cn408-2024-q16": [
-    "co.memory.virtual"
+    "co.memory.virtual",
+    "co.memory.cache"
   ],
   "cn408-2024-q17": [
     "co.memory.virtual"
@@ -2314,7 +2373,8 @@
     "cn.link.arq"
   ],
   "cn408-2024-q38": [
-    "cn.transport.tcp-sequence"
+    "cn.transport.tcp-connect",
+    "cn.transport.congestion"
   ],
   "cn408-2024-q39": [
     "cn.transport.udp"
@@ -2329,23 +2389,25 @@
     "ds.trees.hash"
   ],
   "cn408-2024-q43": [
+    "co.processor.datapath",
     "co.processor.isa",
-    "co.processor.datapath"
+    "co.representation.arithmetic"
   ],
   "cn408-2024-q44": [
-    "co.processor.pipeline",
-    "co.processor.datapath"
+    "co.processor.isa",
+    "co.representation.endian",
+    "co.memory.virtual"
   ],
   "cn408-2024-q45": [
     "os.memory.paging",
     "os.memory.replacement"
   ],
   "cn408-2024-q46": [
-    "os.process.semaphore"
+    "os.process.semaphore",
+    "os.process.concurrency"
   ],
   "cn408-2024-q47": [
     "cn.network.routing",
-    "cn.network.ip",
     "cn.network.icmp"
   ],
   "cn408-2025-q01": [
@@ -2438,7 +2500,8 @@
     "os.files.directory"
   ],
   "cn408-2025-q30": [
-    "os.memory.paging"
+    "os.memory.paging",
+    "os.process.ipc"
   ],
   "cn408-2025-q31": [
     "os.files.free-space"
@@ -2459,7 +2522,8 @@
     "cn.application.dhcp"
   ],
   "cn408-2025-q37": [
-    "cn.network.nat"
+    "cn.network.nat",
+    "cn.transport.udp"
   ],
   "cn408-2025-q38": [
     "cn.transport.tcp-flow",
@@ -2467,6 +2531,7 @@
     "cn.transport.tcp-sequence"
   ],
   "cn408-2025-q39": [
+    "cn.transport.tcp-connect",
     "cn.transport.udp"
   ],
   "cn408-2025-q40": [
@@ -2480,7 +2545,8 @@
     "ds.graphs.critical"
   ],
   "cn408-2025-q43": [
-    "co.memory.cache"
+    "co.memory.cache",
+    "co.memory.virtual"
   ],
   "cn408-2025-q44": [
     "co.representation.arithmetic",
@@ -2494,8 +2560,9 @@
     "os.memory.paging"
   ],
   "cn408-2025-q47": [
+    "cn.foundations.delay",
+    "cn.link.arq",
     "cn.network.ip",
-    "cn.network.nat",
     "cn.application.security"
   ]
 }

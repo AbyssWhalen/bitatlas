@@ -5,8 +5,8 @@ import { memberArticles, memberCreatedAt, memberDraftVersion, memberErrata, prev
 // published/member.json is a copy of the member pack currently in production. Reviewed edits are checked against it,
 // so every changed card, article or supplement must carry a higher item version. Replace it after each publish.
 const publishedFile = new URL('../../../content/learning/published/member.json', import.meta.url);
-const publishedVersion = '2026.11.30.3';
-const publishedSha256 = 'b3ddae5bac677d3a1b82030193d99290f19e782bbd753a6d1bc625bd9752e6a0';
+const publishedVersion = '2026.11.30.5';
+const publishedSha256 = '520c5e572be1a52f4fbedfd8d1d58f10cfbe65f9dd6099bd8e7449af7f1b72cf';
 const versionAbove = (next, old) => next.localeCompare(old, 'en', { numeric: true }) > 0;
 
 const digest = (pack) => parseLearningPack({ ...pack, sha256: computeLearningPackHash(pack) });

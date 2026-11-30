@@ -107,9 +107,9 @@ const articles = [...articleDrafts].sort((a, b) => a.conceptId.localeCompare(b.c
   };
 });
 const pack = {
-  // Raised from 2026.11.25.3 when the 2026-11-30 card review changed 14 cards; clients reject a changed pack under an old version.
-  id: 'bitatlas-learning', schemaVersion: 1, version: '2026.11.30.1',
-  createdAt: '2026-11-30T05:30:00.000Z', sha256: '0'.repeat(64), concepts, mappings, cards, articles,
+  // 2026.11.30.2: the 2026-11-30 article and mapping reviews changed 16 articles, 8 cards and the mappings; clients reject a changed pack under an old version.
+  id: 'bitatlas-learning', schemaVersion: 1, version: '2026.11.30.2',
+  createdAt: '2026-11-30T12:30:00.000Z', sha256: '0'.repeat(64), concepts, mappings, cards, articles,
 };
 pack.sha256 = computeLearningPackHash(pack);
 parseLearningPack(pack);

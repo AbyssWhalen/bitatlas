@@ -142,7 +142,7 @@
 - 固定 8 workers 压力 231/234（4.6m），Q5 总超时与两项今日入口等待仍开放；完整失败 trace 保留。默认通过不替代压力结果，未降低超时、断言或重试要求。
 - 最后修复服务器图标 404、退出立即导航恢复旧会话、同题不同 ID 笔记拉取导致 v5 导出失败；已补反例并验证。冲突保留双方全文，原始账号数据/匿名来源库不删除。最终服务器/本地 PWA 双构建各 1440/390 通过；age 恢复验证旧 Cookie 拒绝、邀请撤销与恢复后的 PDF Range。
 - 两轮 Windows 本机 30 分钟负载均无失败，但启动后源码有补强；最终源码另测 120.28 秒 / 2380 请求 / 0 失败（20 用户、5 路 PDF，RSS 峰值 168.50MiB）。不能称为最终源码 30 分钟或 GCP 容量/流量测试。
-- 最终包：[bitatlas-server.tar.gz](../../output/server-implementation-2026-11-20/release-2026-11-20T16-06-54.204Z/bitatlas-server.tar.gz)，4,234,012 bytes；SHA256 da9d8b63b365dc83c2b622cdd44f22e1032582b43313556412e469932f9ab333。387 文件 / 解包 9,381,744 bytes；全新解压、包内独立安装、SQLite 读写及 HTTP 隔离通过，不含题包/PDF/数据库/密钥/依赖。
+- 最终包：bitatlas-server.tar.gz（`output/server-implementation-2026-11-20/release-2026-11-20T16-06-54.204Z/bitatlas-server.tar.gz`，已不在本机），4,234,012 bytes；SHA256 da9d8b63b365dc83c2b622cdd44f22e1032582b43313556412e469932f9ab333。387 文件 / 解包 9,381,744 bytes；全新解压、包内独立安装、SQLite 读写及 HTTP 隔离通过，不含题包/PDF/数据库/密钥/依赖。
 - 本轮精确回收已完成：4 目标 / 738 文件 / 89,694,974 bytes，核验时间 2026-11-21T00:14:13.7837176+08:00。只回收 apps/web/dist、node_modules/.vite、node_modules/.vite-temp、apps/web/node_modules/.vite-temp；当时回收载荷、保护内容和既有回收记录均验证。没有永久删除/清空回收站，不声明物理释放；不要再执行 cleanup-current.ps1。dist-server、发布包、历史证据、来源、.workbuddy 和依赖保留。
 - 回收后盘点：8,322,115,670 bytes（output 7,195,839,357；local-data 589,205,780），16 链接跳过、0 读取失败；不含浏览器/全局工具/回收站。历史来源摘要清单为 20,585 文件 / 5,622,133,360 bytes，尚未上传。约 1GB 目标未达成；盘点与清单、只读报告均由交付回执索引。
 - 开放项：fixed 8 workers 的 3 个超时；fast-uri 3.1.5 的 1 个 high 依赖节点；2024/2025 共 80 道缺解析、46 道缺历史答案对照。依赖告警保留实际调用路径，未自动接受风险或强制升级。

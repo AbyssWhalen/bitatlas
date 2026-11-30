@@ -25,7 +25,7 @@
 - 影响：正常发布更新可使仍打开的页面在导航时失效。单版本离线刷新通过不能覆盖这个路径。
 - 建议：接入与自动更新配套的页面生命周期，明确草稿保存与切换新版的时机，并为动态导入失败提供恢复入口；增加“旧页面保持打开 → 新构建激活 → 跳转懒加载页面”的真实 SW 回归。
 - 信心：高。本地双构建服务器使用 `no-store` 排除旧 HTTP 缓存的掩盖；未声称线上已经发生相同故障。
-- 证据：[更新前](../output/code-review-2026-10-04/ui-pwa-initial.log)、[worker 接管后](../output/code-review-2026-10-04/ui-pwa-updated.log)、[错误页](../output/code-review-2026-10-04/ui-pwa-failure.log)、[404 与控制台](../output/code-review-2026-10-04/ui-pwa-console.log)、[刷新恢复](../output/code-review-2026-10-04/ui-pwa-recovered.log)、[截图](../output/playwright/review-2026-10-04-pwa-update-failure.png)。
+- 证据：[更新前](../output/code-review-2026-10-04/ui-pwa-initial.log)、[worker 接管后](../output/code-review-2026-10-04/ui-pwa-updated.log)、[错误页](../output/code-review-2026-10-04/ui-pwa-failure.log)、[404 与控制台](../output/code-review-2026-10-04/ui-pwa-console.log)、[刷新恢复](../output/code-review-2026-10-04/ui-pwa-recovered.log)、截图（`output/playwright/review-2026-10-04-pwa-update-failure.png`，已不在本机）。
 
 ### R2 · P1：题面版本门禁允许倒退，默认参数会重新使用旧版本
 
@@ -65,7 +65,7 @@
 - 影响：年度进度具有误导性，长期使用后该值还可能超过该年总题数。
 - 建议：按 `questions2009` 的题目 ID 计算卡片掌握数；全局掌握数如需显示，放在明确标为全局的指标中。
 - 信心：高。
-- 证据：[读取结果](../output/code-review-2026-10-04/ui-year-count.log)、[截图](../output/playwright/review-2026-10-04-year-count.png)。
+- 证据：[读取结果](../output/code-review-2026-10-04/ui-year-count.log)、截图（`output/playwright/review-2026-10-04-year-count.png`，已不在本机）。
 
 ## 上次五项问题的复查
 

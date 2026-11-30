@@ -30,7 +30,7 @@
 
 - [单元测试](../output/review-fixes-2026-10-04/unit.log)、[最终构建](../output/review-fixes-2026-10-04/build-final.log)、[完整 E2E](../output/review-fixes-2026-10-04/e2e-results.json)、[定向复查](../output/review-fixes-2026-10-04/e2e-recheck.log)、[trace 耗时](../output/review-fixes-2026-10-04/trace-timings.json)。
 - 失败分别是 Q5 实验 chromium-1440 和内容复核双标签页 chromium-390。复核 trace 中一次勾选耗时 9.4 秒、通过按钮耗时 6.5 秒；Q5 多次导航和交互累计触及 30 秒。已有操作到超时前均成功，没有据此确定单一根因。
-- 运行中记录过 CPU 96%、PagesInputPersec 2516 的 [资源采样](../output/review-fixes-2026-10-04/e2e-resource-samples.jsonl)，说明当时存在资源压力；单点采样及定向复查不构成根因证明，也不将通过率变化直接归因于本轮修复。
+- 运行中记录过 CPU 96%、PagesInputPersec 2516 的 资源采样（`output/review-fixes-2026-10-04/e2e-resource-samples.jsonl`，已不在本机），说明当时存在资源压力；单点采样及定向复查不构成根因证明，也不将通过率变化直接归因于本轮修复。
 
 ## 真实 Chrome 验收
 
