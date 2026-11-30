@@ -2,10 +2,11 @@ import { readFileSync } from 'node:fs';
 import { computeLearningPackHash, parseLearningPack, supplementBlockers } from '@408os/content-schema';
 import { memberArticles, memberCreatedAt, memberDraftVersion, memberErrata, previousArticles, previousErratum, previousSupplements } from '../../../content/learning/member-draft.mjs';
 
-// The member pack published on 2026-11-30 is the frozen baseline: reviewed edits to its cards and supplements are
-// checked against it, so anything changed must carry a higher item version.
-const publishedFile = new URL('../../../content/learning/published/member-2026-11-30-1.json', import.meta.url);
-const publishedSha256 = '4d9b4995907cdee87b53adeb3150a0543ed044144ffbcef6dcdc88c498f3a9f4';
+// published/member.json is a copy of the member pack currently in production. Reviewed edits are checked against it,
+// so every changed card, article or supplement must carry a higher item version. Replace it after each publish.
+const publishedFile = new URL('../../../content/learning/published/member.json', import.meta.url);
+const publishedVersion = '2026.11.30.3';
+const publishedSha256 = 'b3ddae5bac677d3a1b82030193d99290f19e782bbd753a6d1bc625bd9752e6a0';
 const versionAbove = (next, old) => next.localeCompare(old, 'en', { numeric: true }) > 0;
 
 const digest = (pack) => parseLearningPack({ ...pack, sha256: computeLearningPackHash(pack) });
@@ -37,7 +38,7 @@ export function buildMemberDraft(publicPack, questions) {
       authorship: 'ai-assisted', reviewStatus: 'needs-review' };
   };
   const published = parseLearningPack(JSON.parse(readFileSync(publishedFile, 'utf8')));
-  if (published.sha256 !== publishedSha256 || published.version !== '2026.11.30.1') throw new Error('Published member baseline differs from the 2026-11-30 receipt');
+  if (published.sha256 !== publishedSha256 || published.version !== publishedVersion) throw new Error('published/member.json differs from the recorded production pack');
   const previous = new Map(publicPack.articles.map((article) => [article.conceptId, article]));
   for (const draft of previousArticles) previous.set(draft.conceptId, articleFrom(draft, publicPack.mappings));
   const mappings = publicPack.mappings.map((entry) => entry.questionId === 'cn408-2012-q33'

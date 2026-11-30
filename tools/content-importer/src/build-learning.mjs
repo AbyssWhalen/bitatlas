@@ -56,11 +56,30 @@ for (const [subject, count] of Object.entries(cardQuotas)) {
   if (cards.filter((card) => card.subject === subject).length !== count) throw new Error(`Expected ${count} ${subject} cards`);
 }
 if (Object.keys(assignments).length !== 799 || mappings.length !== 799) throw new Error('Expected exactly 799 mappings');
-const selectedConceptIds = Object.keys(prefixes).flatMap((subject) => concepts.filter((concept) => concept.level === 'concept' && concept.subject === subject)
-  .map((concept) => {
-    const related = mappings.filter((mapping) => mapping.primaryConceptId === concept.id);
-    return { id: concept.id, years: new Set(related.map((mapping) => mapping.questionId.slice(6, 10))).size, count: related.length };
-  }).sort((a, b) => b.years - a.years || b.count - a.count || a.id.localeCompare(b.id)).slice(0, 5).map((entry) => entry.id));
+// The original 20 articles cover the top five cross-year concepts of each subject as mapped on 2026-11-20.
+// Pinned so that a reviewed mapping change cannot reshuffle which articles count as the originals.
+const selectedConceptIds = [
+  'ds.sorting.sort-properties',
+  'ds.foundations.stack',
+  'ds.trees.huffman',
+  'ds.trees.btree',
+  'ds.graphs.graph-model',
+  'co.processor.isa',
+  'co.io.interrupt',
+  'co.io.bus',
+  'co.representation.integer',
+  'co.memory.cache',
+  'os.memory.paging',
+  'os.process.scheduling',
+  'os.process.semaphore',
+  'os.memory.replacement',
+  'os.files.file-layout',
+  'cn.network.ip',
+  'cn.foundations.layers',
+  'cn.foundations.channel',
+  'cn.link.arq',
+  'cn.link.ethernet',
+];
 if (articleDrafts.length !== 32 || new Set(articleDrafts.map((draft) => draft.conceptId)).size !== 32
   || selectedConceptIds.some((id) => !articleDrafts.some((draft) => draft.conceptId === id))) throw new Error('Articles must cover the top five cross-year concepts of each subject');
 const articles = [...articleDrafts].sort((a, b) => a.conceptId.localeCompare(b.conceptId)).map((draft) => {
@@ -77,7 +96,7 @@ const articles = [...articleDrafts].sort((a, b) => a.conceptId.localeCompare(b.c
     return mapping;
   }) : related;
   return {
-    id: `article:${draft.conceptId}`, version: draft.version ?? '2026.11.20.1', conceptId: draft.conceptId, subject: concept.subject,
+    id: `article:${draft.conceptId}`, version: draft.revisedVersion ?? draft.version ?? '2026.11.20.1', conceptId: draft.conceptId, subject: concept.subject,
     explanation: [{ type: 'text', text: draft.explanation }],
     workedExample: [{ type: 'text', text: draft.workedExample }],
     commonMistake: [{ type: 'text', text: draft.commonMistake }],

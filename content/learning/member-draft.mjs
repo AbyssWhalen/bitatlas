@@ -9,15 +9,15 @@ import { ocrNotes, sourceNotes } from './drafts/errata-2026-11-30.mjs';
 
 const priorVersion = '2026.11.25.5';
 export const previousArticles = [...first.filter((draft) => draft.labPath), ...second]
-  .map((draft) => ({ ...draft, version: priorVersion }));
+  .map((draft) => ({ ...draft, version: draft.revisedVersion ?? priorVersion }));
 export const previousSupplements = [...questionSupplementDrafts2024, ...questionSupplementDrafts2025]
   .map(({ doubts, ...entry }) => { void doubts; return entry; });
 export const previousErratum = { questionId: 'cn408-2023-q40', questionContentVersion: '2023.0-draft.2',
   version: '2026.11.25.1', originalExcerpt: '二者相差了 64 位', roles: ['answer'],
   text: 'IPv6 地址长 128 位，IPv4 地址长 32 位，相差 96 位。完整理论地址空间的大小之比为 2¹²⁸ / 2³² = 2⁹⁶。答案 D。' };
 
-// 2026.11.30.2 is taken by the rollback pack published with 2026.11.30.1.
-export const memberDraftVersion = '2026.11.30.3';
+// 2026.11.30.3 is live; .2 and .4 are taken by the rollback packs of .1 and .3.
+export const memberDraftVersion = '2026.11.30.5';
 export const memberCreatedAt = '2026-11-30T05:30:00.000Z';
 export const memberArticles = [dataStructures, systems, networks].flatMap((batch, index) => batch.map(
   ([conceptId, references, explanation, workedExample, commonMistake]) => ({ conceptId, version: `2026.11.30.${index + 1}`,
