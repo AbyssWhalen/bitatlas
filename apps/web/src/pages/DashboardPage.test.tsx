@@ -484,9 +484,16 @@ describe('dashboard block 2 interactions and almanac layout', () => {
     fireEvent.click(statusFlap);
     expect(statusFlap).toHaveTextContent('PLAN · 00/02 DONE');
 
+    const counterBtn = screen.getByRole('button', { name: '点击试翻剩余时刻牌' });
+    fireEvent.click(counterBtn);
+    expect(counterBtn).toHaveTextContent('88');
+    act(() => { vi.advanceTimersByTime(250); });
+    expect(counterBtn).toHaveTextContent('02');
+
     const rack = screen.getByRole('complementary', { name: /四科翻点阵/ });
     const dot = rack.querySelector<HTMLButtonElement>('[data-concept="ds.foundations.queue"]');
     expect(dot).toHaveClass('almanac-bead', 'is-practicing', 'is-concept-lit', 'is-concept-promoted');
+    expect(rack.querySelector('.splitflap-ch-meter')).toBeInTheDocument();
     expect(rack).toHaveTextContent('队列与循环队列');
     expect(rack).toHaveTextContent('升阶');
   });
@@ -527,10 +534,16 @@ describe('dashboard block 2 interactions and almanac layout', () => {
     fireEvent.click(meteorBtn);
     expect(meteorBtn).toHaveTextContent('排程进度 · 0/2 项');
     expect(document.querySelector('.obs-shooting-star')).toBeInTheDocument();
+    expect(document.querySelector('.obs-shooting-star--echo')).toBeInTheDocument();
+
+    const astrolabeBtn = screen.getByRole('button', { name: '旋转黄铜星盘并触发流星' });
+    fireEvent.click(astrolabeBtn);
+    expect(astrolabeBtn).toHaveStyle({ transform: 'rotate(120deg)' });
 
     const atlas = screen.getByRole('complementary', { name: /四科星图/ });
     const star = atlas.querySelector<HTMLButtonElement>('[data-concept="ds.foundations.queue"]');
     expect(star).toHaveClass('almanac-bead', 'is-practicing', 'is-concept-lit', 'is-concept-promoted');
+    expect(atlas.querySelector('.obs-constellation-rail')).toBeInTheDocument();
     expect(atlas).toHaveTextContent('DRACO');
     expect(atlas).toHaveTextContent('队列与循环队列');
   });

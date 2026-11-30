@@ -60,19 +60,44 @@ export function ObservatorySkyBar({
   const activeReading = readings[skyFrame % readings.length] ?? readings[0]!;
   const showMeteor = meteorSeq > 0 || allCompleted;
 
+  const triggerMeteor = (advanceFrame: boolean) => {
+    if (advanceFrame) {
+      setSkyFrame((idx) => (idx + 1) % readings.length);
+    }
+    setMeteorSeq((seq) => seq + 1);
+    playSkinSound('ignite', 'observatory');
+  };
+
   return (
     <div className="obs-skybar">
       <div className="obs-sky-fx" aria-hidden="true">
         {showMeteor && (
-          <span
-            key={meteorSeq > 0 ? `meteor-${meteorSeq}` : 'meteor-complete'}
-            className="obs-shooting-star"
-          />
+          <>
+            <span
+              key={meteorSeq > 0 ? `meteor-${meteorSeq}` : 'meteor-complete'}
+              className="obs-shooting-star"
+            />
+            {meteorSeq > 0 && (
+              <span
+                key={`meteor-echo-${meteorSeq}`}
+                className="obs-shooting-star obs-shooting-star--echo"
+              />
+            )}
+          </>
         )}
       </div>
       <div className="obs-skybar-row">
         <div className="obs-skybar-id">
-          <span className="obs-astrolabe-emblem" aria-hidden="true">✦</span>
+          <button
+            type="button"
+            className="obs-astrolabe-emblem"
+            style={{ transform: `rotate(${meteorSeq * 60}deg)` }}
+            aria-label="旋转黄铜星盘并触发流星"
+            title="点击旋转黄铜星盘并划过流星"
+            onClick={() => triggerMeteor(false)}
+          >
+            ✦
+          </button>
           <h1 className="obs-skybar-title">今日星历</h1>
           <span className="obs-skybar-coords">
             RA 408h · {dateLabel} · {weekdayZh} · {weekdayEn}
@@ -84,11 +109,7 @@ export function ObservatorySkyBar({
             className="obs-meteor-btn"
             aria-label="切换星历播报并触发流星"
             title="点击切换星历播报并划过金色流星"
-            onClick={() => {
-              setSkyFrame((idx) => (idx + 1) % readings.length);
-              setMeteorSeq((seq) => seq + 1);
-              playSkinSound('ignite', 'observatory');
-            }}
+            onClick={() => triggerMeteor(true)}
           >
             <span key={`${skyFrame}:${activeReading}`} className="obs-meteor-label">
               {activeReading}
@@ -191,6 +212,12 @@ export function ObservatoryStarAtlas({ concepts, subjects, todayConceptIds }: Ob
                 <span className="obs-constellation-meta" aria-hidden="true">
                   {stableCount}/{rows.length} ★
                 </span>
+              </div>
+              <div className="obs-constellation-rail" aria-hidden="true">
+                {STATE_ORDER.map((state) => {
+                  const count = counts?.[state] ?? 0;
+                  return count > 0 ? <span key={state} className={`is-${state}`} style={{ flexGrow: count }} /> : null;
+                })}
               </div>
               <div className="obs-star-field" role="group" aria-label={`${mark.label}概念状态`}>
                 {rows.map((row) => {

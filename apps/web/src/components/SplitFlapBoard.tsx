@@ -1,6 +1,6 @@
 import { SUBJECTS, type Subject } from '@408os/domain';
 import { Volume2, VolumeX } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { ConceptStateRow, SubjectStateCounts } from '../app/concept-register';
 import { describeConcept, STATE_LABELS, STATE_ORDER, SUBJECT_MARKS } from './concept-labels';
@@ -114,22 +114,59 @@ interface SplitFlapCounterProps {
   ariaLabel: string;
 }
 
+const FLIP_CASCADE_FRAMES = ['88', '40'] as const;
+
 export function SplitFlapCounter({ value, allCompleted, isEmpty, ariaLabel }: SplitFlapCounterProps) {
-  const chars = value.slice(0, 2).padStart(2, '0').split('');
+  const normalized = value.slice(0, 2).padStart(2, '0');
+  const [cascadeDisplay, setCascadeDisplay] = useState<string | null>(null);
+  const [flipSeq, setFlipSeq] = useState(0);
+  const timersRef = useRef<Array<ReturnType<typeof setTimeout>>>([]);
+
+  useEffect(() => () => {
+    for (const timer of timersRef.current) clearTimeout(timer);
+    timersRef.current = [];
+  }, []);
+
+  const triggerTestFlip = () => {
+    for (const timer of timersRef.current) clearTimeout(timer);
+    timersRef.current = [];
+    playSkinSound('flip', 'splitflap');
+    setFlipSeq((seq) => seq + 1);
+    setCascadeDisplay(FLIP_CASCADE_FRAMES[0]);
+    const t1 = setTimeout(() => {
+      setCascadeDisplay(FLIP_CASCADE_FRAMES[1]);
+      setFlipSeq((seq) => seq + 1);
+      playSkinSound('tap', 'splitflap');
+    }, 105);
+    const t2 = setTimeout(() => {
+      setCascadeDisplay(null);
+      setFlipSeq((seq) => seq + 1);
+      playSkinSound('flip', 'splitflap');
+    }, 215);
+    timersRef.current = [t1, t2];
+  };
+
+  const chars = (cascadeDisplay ?? normalized).split('');
   return (
     <div
-      className={`splitflap-counter${allCompleted ? ' is-complete' : ''}${isEmpty ? ' is-empty' : ''}`}
+      className={`splitflap-counter${allCompleted ? ' is-complete' : ''}${isEmpty ? ' is-empty' : ''}${cascadeDisplay ? ' is-cycling' : ''}`}
       aria-label={ariaLabel}
     >
-      <div className="splitflap-digits" aria-hidden="true">
+      <button
+        type="button"
+        className="splitflap-digits"
+        aria-label="点击试翻剩余时刻牌"
+        title="点击试翻机械时刻牌"
+        onClick={triggerTestFlip}
+      >
         {chars.map((char, index) => (
           <span key={index} className="splitflap-digit-slot">
-            <span key={`${index}:${char}`} className="splitflap-digit-face">
+            <span key={`${index}:${char}:${flipSeq}`} className="splitflap-digit-face">
               {char}
             </span>
           </span>
         ))}
-      </div>
+      </button>
       <small>{allCompleted ? 'ALL BOARDED' : 'REMAINING'}</small>
     </div>
   );
@@ -209,6 +246,12 @@ export function SplitFlapConceptRack({ concepts, subjects, todayConceptIds }: Sp
                 <span className="splitflap-ch-meta" aria-hidden="true">
                   {String(stableCount).padStart(2, '0')}/{String(rows.length).padStart(2, '0')}
                 </span>
+              </div>
+              <div className="splitflap-ch-meter" aria-hidden="true">
+                {STATE_ORDER.map((state) => {
+                  const count = counts?.[state] ?? 0;
+                  return count > 0 ? <span key={state} className={`is-${state}`} style={{ flexGrow: count }} /> : null;
+                })}
               </div>
               <div className="splitflap-dot-bed" role="group" aria-label={`${mark.label}概念状态`}>
                 {rows.map((row) => {

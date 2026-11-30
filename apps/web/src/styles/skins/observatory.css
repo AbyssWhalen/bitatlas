@@ -23,7 +23,7 @@
   --signal-ink: #FFFDF9;
   --signal-text: #A62E32;
   --ok-text: #156965;
-  --warn-text: #946614;
+  --warn-text: #855A0E;
   --lit: #156965;
   --lit-ink: #F7FFFE;
   --off: #E2DDD0;
@@ -39,17 +39,17 @@
   --shadow-sm: 0 3px 10px rgba(19, 27, 46, 0.1), 0 1px 0 rgba(19, 27, 46, 0.08);
   --shadow-md: 0 12px 28px rgba(19, 27, 46, 0.15);
 
-  /* Observatory auxiliary tokens */
-  --obs-brass: #9A6C18;
+  /* Observatory auxiliary tokens (WCAG AA burnished antique brass on ivory & wash) */
+  --obs-brass: #855A0E;
   --obs-brass-ink: #FFFDF8;
   --obs-brass-wash: #F4EAD3;
   --obs-crimson-wash: #F8E2E3;
   --obs-nebula-wash: #DDF0EE;
   --obs-rule-heavy: #202B44;
   --obs-dot: rgba(25, 35, 56, 0.085);
-  --obs-glow: rgba(154, 108, 24, 0.08);
+  --obs-glow: rgba(133, 90, 14, 0.08);
 
-  /* Midnight celestial dome surfaces (used in star atlas cards & graph frame) */
+  /* Midnight celestial dome surfaces (used in star atlas cards, register, heatmap & graph frame) */
   --obs-dome-bg: #0C1425;
   --obs-dome-canvas: #080E1A;
   --obs-dome-ink: #F2ECE0;
@@ -59,12 +59,12 @@
   --obs-dome-nebula: #5CE0D2;
   --obs-dome-line: rgba(232, 186, 88, 0.28);
 
-  /* 4-step star magnitude heatmap scale */
-  --obs-heat-0: #E4DFD2;
-  --obs-heat-1: #DFC98E;
-  --obs-heat-2: #B9872B;
-  --obs-heat-3: #B53538;
-  --obs-heat-4: #156965;
+  /* 4-step star magnitude heatmap scale (set inside midnight celestial dome tray) */
+  --obs-heat-0: #162440;
+  --obs-heat-1: #5D4A1F;
+  --obs-heat-2: #B98C2E;
+  --obs-heat-3: #F06A5C;
+  --obs-heat-4: #5CE0D2;
 
   --obs-font-serif: "Cormorant Garamond", Georgia, "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", serif;
   --obs-font-num: Georgia, "Constantia", "Times New Roman", serif;
@@ -119,10 +119,10 @@
   --obs-dome-nebula: #5CE0D2;
   --obs-dome-line: rgba(232, 186, 88, 0.26);
 
-  --obs-heat-0: #162138;
-  --obs-heat-1: #4B3E1E;
-  --obs-heat-2: #9C792C;
-  --obs-heat-3: #C9554A;
+  --obs-heat-0: #162440;
+  --obs-heat-1: #5D4A1F;
+  --obs-heat-2: #B98C2E;
+  --obs-heat-3: #F06A5C;
   --obs-heat-4: #5CE0D2;
 }
 
@@ -168,10 +168,10 @@
     --obs-dome-nebula: #5CE0D2;
     --obs-dome-line: rgba(232, 186, 88, 0.26);
 
-    --obs-heat-0: #162138;
-    --obs-heat-1: #4B3E1E;
-    --obs-heat-2: #9C792C;
-    --obs-heat-3: #C9554A;
+    --obs-heat-0: #162440;
+    --obs-heat-1: #5D4A1F;
+    --obs-heat-2: #B98C2E;
+    --obs-heat-3: #F06A5C;
     --obs-heat-4: #5CE0D2;
   }
 }
@@ -422,8 +422,8 @@
 }
 
 /* Gilded Brass Buttons & Controls */
-:root[data-skin="observatory"] .primary-command,
-:root[data-skin="observatory"] .rl-primary-btn,
+:root[data-skin="observatory"] .primary-command:not(:disabled),
+:root[data-skin="observatory"] .rl-primary-btn:not(:disabled),
 :root[data-skin="observatory"] .rl-primary-link {
   border-radius: 4px;
   border: 1px solid var(--obs-brass);
@@ -436,20 +436,42 @@
 }
 
 :root[data-skin="observatory"] .primary-command:hover:not(:disabled),
-:root[data-skin="observatory"] .rl-primary-btn:hover:not(:disabled) {
-  background: color-mix(in srgb, var(--obs-brass) 88%, var(--ink-strong));
-  border-color: color-mix(in srgb, var(--obs-brass) 88%, var(--ink-strong));
+:root[data-skin="observatory"] .rl-primary-btn:hover:not(:disabled),
+:root[data-skin="observatory"] .rl-primary-link:hover {
+  background: color-mix(in srgb, var(--obs-brass) 86%, var(--ink-strong));
+  border-color: color-mix(in srgb, var(--obs-brass) 86%, var(--ink-strong));
   color: var(--obs-brass-ink);
 }
 
 :root[data-skin="observatory"] .primary-command:active:not(:disabled),
-:root[data-skin="observatory"] .rl-primary-btn:active:not(:disabled) {
+:root[data-skin="observatory"] .rl-primary-btn:active:not(:disabled),
+:root[data-skin="observatory"] .rl-primary-link:active {
   transform: translateY(2px);
   box-shadow: none;
 }
 
+:root[data-skin="observatory"] .primary-command:disabled,
+:root[data-skin="observatory"] .rl-primary-btn:disabled,
+:root[data-skin="observatory"] .secondary-command:disabled,
+:root[data-skin="observatory"] .rl-secondary-btn:disabled {
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  background: var(--off);
+  color: var(--muted);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
 :root[data-skin="observatory"] .secondary-command:not(:disabled),
-:root[data-skin="observatory"] .rl-secondary-btn:not(:disabled) {
+:root[data-skin="observatory"] .rl-secondary-btn:not(:disabled),
+:root[data-skin="observatory"] .sec-header-link,
+:root[data-skin="observatory"] .rl-back-link,
+:root[data-skin="observatory"] .sec-reset-btn,
+:root[data-skin="observatory"] .sec-keycap-btn,
+:root[data-skin="observatory"] .rl-hint-btn,
+:root[data-skin="observatory"] .source-button.rl-tool-btn,
+:root[data-skin="observatory"] .sec-icon-btn,
+:root[data-skin="observatory"] .rl-icon-btn {
   border-radius: 4px;
   border-color: color-mix(in srgb, var(--obs-brass) 48%, var(--line));
   background: var(--paper);
@@ -457,9 +479,18 @@
 }
 
 :root[data-skin="observatory"] .secondary-command:hover:not(:disabled),
-:root[data-skin="observatory"] .rl-secondary-btn:hover:not(:disabled) {
+:root[data-skin="observatory"] .rl-secondary-btn:hover:not(:disabled),
+:root[data-skin="observatory"] .sec-header-link:hover,
+:root[data-skin="observatory"] .rl-back-link:hover,
+:root[data-skin="observatory"] .sec-reset-btn:hover,
+:root[data-skin="observatory"] .sec-keycap-btn:hover,
+:root[data-skin="observatory"] .rl-hint-btn:hover:not(:disabled),
+:root[data-skin="observatory"] .source-button.rl-tool-btn:hover:not(:disabled),
+:root[data-skin="observatory"] .sec-icon-btn:hover:not(:disabled),
+:root[data-skin="observatory"] .rl-icon-btn:hover:not(:disabled) {
   border-color: var(--obs-brass);
   background: var(--obs-brass-wash);
+  color: var(--ink-strong);
 }
 
 :root[data-skin="observatory"] .segmented-control {
@@ -478,10 +509,24 @@
   box-shadow: inset 0 -2.5px 0 var(--obs-dome-gold);
 }
 
+:root[data-skin="observatory"] .register-filter-chip {
+  border-radius: 3px;
+  border-color: color-mix(in srgb, var(--obs-brass) 42%, var(--line));
+  background: var(--paper);
+  font-family: var(--obs-font-serif);
+  font-weight: 700;
+}
+
+:root[data-skin="observatory"] .register-filter-chip:hover:not(.is-active) {
+  border-color: var(--obs-brass);
+  background: var(--obs-brass-wash);
+}
+
 :root[data-skin="observatory"] .register-filter-chip.is-active {
   border-color: var(--obs-brass);
-  background: var(--obs-brass);
-  color: var(--obs-brass-ink);
+  background: var(--obs-dome-bg);
+  color: var(--obs-dome-gold);
+  box-shadow: inset 0 -2px 0 var(--obs-dome-gold);
 }
 
 /* ==========================================================================
@@ -555,6 +600,14 @@
   opacity: 0;
 }
 
+:root[data-skin="observatory"] .obs-shooting-star--echo {
+  top: 24px;
+  left: 16%;
+  width: 96px;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, var(--obs-dome-nebula), var(--obs-dome-gold));
+}
+
 :root[data-skin="observatory"] .obs-skybar-row {
   position: relative;
   z-index: 2;
@@ -574,16 +627,31 @@
 }
 
 :root[data-skin="observatory"] .obs-astrolabe-emblem {
+  appearance: none;
+  padding: 0;
   display: inline-grid;
   place-items: center;
-  width: 24px;
-  height: 24px;
+  width: 26px;
+  height: 26px;
   border-radius: 50%;
   border: 1.5px solid var(--obs-brass);
   background: var(--obs-brass-wash);
   color: var(--obs-brass);
   font-size: 12px;
   line-height: 1;
+  cursor: pointer;
+  transition: transform 420ms var(--ease), border-color 140ms ease, background-color 140ms ease, box-shadow 160ms ease;
+}
+
+:root[data-skin="observatory"] .obs-astrolabe-emblem:hover {
+  background: var(--obs-brass);
+  color: var(--obs-brass-ink);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--obs-brass) 52%, transparent);
+}
+
+:root[data-skin="observatory"] .obs-astrolabe-emblem:focus-visible {
+  outline: 2px solid var(--obs-brass);
+  outline-offset: 2px;
 }
 
 :root[data-skin="observatory"] .obs-skybar-title {
@@ -1096,6 +1164,39 @@
   font-variant-numeric: tabular-nums;
 }
 
+:root[data-skin="observatory"] .obs-constellation-rail {
+  display: flex;
+  gap: 2px;
+  height: 3px;
+  margin-bottom: 9px;
+  border-radius: 99px;
+  overflow: hidden;
+  background: rgba(152, 166, 194, 0.14);
+}
+
+:root[data-skin="observatory"] .obs-constellation-rail span {
+  display: block;
+  min-width: 3px;
+  border-radius: 99px;
+}
+
+:root[data-skin="observatory"] .obs-constellation-rail .is-stable {
+  background: var(--obs-dome-nebula);
+  box-shadow: 0 0 6px rgba(92, 224, 210, 0.45);
+}
+
+:root[data-skin="observatory"] .obs-constellation-rail .is-consolidating {
+  background: var(--obs-dome-gold);
+}
+
+:root[data-skin="observatory"] .obs-constellation-rail .is-practicing {
+  background: var(--obs-dome-crimson);
+}
+
+:root[data-skin="observatory"] .obs-constellation-rail .is-unstarted {
+  background: rgba(152, 166, 194, 0.24);
+}
+
 :root[data-skin="observatory"] .obs-star-field {
   display: grid;
   grid-template-columns: repeat(auto-fill, 15px);
@@ -1569,6 +1670,10 @@
     animation: obs-meteor-streak 880ms cubic-bezier(0.18, 0.88, 0.32, 1) forwards;
   }
 
+  :root[data-skin="observatory"] .obs-shooting-star--echo {
+    animation: obs-meteor-streak-echo 760ms cubic-bezier(0.18, 0.88, 0.32, 1) 150ms forwards;
+  }
+
   :root[data-skin="observatory"] .obs-meteor-label {
     display: inline-block;
     animation: obs-ephemeris-fade 280ms var(--ease) both;
@@ -1606,6 +1711,20 @@
   100% {
     opacity: 0;
     transform: translate(620px, 64px) rotate(9deg) scaleX(1.1);
+  }
+}
+
+@keyframes obs-meteor-streak-echo {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(11deg) scaleX(0.2);
+  }
+  22% {
+    opacity: 0.88;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(460px, 56px) rotate(11deg) scaleX(1.05);
   }
 }
 
@@ -1690,8 +1809,923 @@
 }
 
 /* ==========================================================================
-   13. Knowledge Star Chart, Stats Heatmap, Secondary Pages & Lab Outer Shell
+   13. Secondary Mastheads, Celestial Folio Chrome & Inputs
    ========================================================================== */
+
+:root[data-skin="observatory"] .sec-header,
+:root[data-skin="observatory"] .knowledge-page .today-hero,
+:root[data-skin="observatory"] .mock-overview-page .mock-page-header,
+:root[data-skin="observatory"] .rl-card-header,
+:root[data-skin="observatory"] .lab-exhibit-header {
+  position: relative;
+  overflow: hidden;
+  padding: 18px 20px 18px;
+  margin-bottom: 20px;
+  border: 1px solid color-mix(in srgb, var(--obs-brass) 45%, var(--line));
+  border-top: 2.5px solid var(--obs-brass);
+  border-bottom: 1.5px solid color-mix(in srgb, var(--obs-brass) 65%, var(--line));
+  border-radius: 5px;
+  background: var(--paper);
+  box-shadow: var(--shadow-xs);
+}
+
+/* Concentric brass orbital arc watermark in masthead upper-right corner */
+:root[data-skin="observatory"] .sec-header::before,
+:root[data-skin="observatory"] .knowledge-page .today-hero::before,
+:root[data-skin="observatory"] .mock-overview-page .mock-page-header::before,
+:root[data-skin="observatory"] .rl-card-header::before,
+:root[data-skin="observatory"] .lab-exhibit-header::before {
+  content: "";
+  position: absolute;
+  top: -78px;
+  right: -46px;
+  width: 210px;
+  height: 210px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--obs-brass) 26%, transparent);
+  pointer-events: none;
+}
+
+:root[data-skin="observatory"] .sec-header::after,
+:root[data-skin="observatory"] .knowledge-page .today-hero::after,
+:root[data-skin="observatory"] .mock-overview-page .mock-page-header::after,
+:root[data-skin="observatory"] .rl-card-header::after,
+:root[data-skin="observatory"] .lab-exhibit-header::after {
+  content: "";
+  position: absolute;
+  top: -48px;
+  right: -16px;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  border: 1px dashed color-mix(in srgb, var(--obs-brass) 22%, transparent);
+  pointer-events: none;
+}
+
+:root[data-skin="observatory"] .sec-header h1,
+:root[data-skin="observatory"] .knowledge-page .today-hero h1,
+:root[data-skin="observatory"] .mock-overview-page .mock-page-header h1,
+:root[data-skin="observatory"] .lab-exhibit-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+:root[data-skin="observatory"] .sec-header h1::before,
+:root[data-skin="observatory"] .knowledge-page .today-hero h1::before,
+:root[data-skin="observatory"] .mock-overview-page .mock-page-header h1::before,
+:root[data-skin="observatory"] .lab-exhibit-kicker::before {
+  content: "✦" / "";
+  font-size: 11px;
+  line-height: 1;
+  color: var(--obs-brass);
+}
+
+:root[data-skin="observatory"] .sec-statement b,
+:root[data-skin="observatory"] .knowledge-page .today-statement b,
+:root[data-skin="observatory"] .mock-overview-page .today-statement b {
+  border-bottom: 1.5px solid color-mix(in srgb, var(--obs-brass) 50%, transparent);
+  padding-bottom: 1px;
+}
+
+/* Shared folio inputs, selects, alerts & navigation bars */
+:root[data-skin="observatory"] .search-field,
+:root[data-skin="observatory"] .select-field,
+:root[data-skin="observatory"] .sec-inline-select,
+:root[data-skin="observatory"] .study-panel input:not([type="checkbox"]):not([type="file"]),
+:root[data-skin="observatory"] .study-panel select,
+:root[data-skin="observatory"] .study-panel textarea,
+:root[data-skin="observatory"] .comprehensive-response.rl-comprehensive textarea,
+:root[data-skin="observatory"] .study-tools.rl-tools textarea,
+:root[data-skin="observatory"] .score-field.rl-score-field input,
+:root[data-skin="observatory"] .sec-mistake-fields select,
+:root[data-skin="observatory"] .sec-mistake-fields textarea,
+:root[data-skin="observatory"] .sec-limits-grid input[type="number"],
+:root[data-skin="observatory"] .document-name-field input,
+:root[data-skin="observatory"] .pdf-reader-position input,
+:root[data-skin="observatory"] .lab-exhibit-field input,
+:root[data-skin="observatory"] .lab-exhibit-field select,
+:root[data-skin="observatory"] .lab-exhibit-field textarea {
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  background: var(--bone);
+  color: var(--ink-strong);
+}
+
+:root[data-skin="observatory"] .search-field:focus-within,
+:root[data-skin="observatory"] .select-field:focus-within,
+:root[data-skin="observatory"] .sec-inline-select:focus-within,
+:root[data-skin="observatory"] .study-panel input:not([type="checkbox"]):focus,
+:root[data-skin="observatory"] .study-panel select:focus,
+:root[data-skin="observatory"] .study-panel textarea:focus,
+:root[data-skin="observatory"] .comprehensive-response.rl-comprehensive textarea:focus,
+:root[data-skin="observatory"] .study-tools.rl-tools textarea:focus,
+:root[data-skin="observatory"] .score-field.rl-score-field input:focus,
+:root[data-skin="observatory"] .sec-mistake-fields select:focus,
+:root[data-skin="observatory"] .sec-mistake-fields textarea:focus,
+:root[data-skin="observatory"] .sec-limits-grid input[type="number"]:focus,
+:root[data-skin="observatory"] .document-name-field input:focus,
+:root[data-skin="observatory"] .pdf-reader-position input:focus,
+:root[data-skin="observatory"] .lab-exhibit-field input:focus,
+:root[data-skin="observatory"] .lab-exhibit-field select:focus,
+:root[data-skin="observatory"] .lab-exhibit-field textarea:focus {
+  border-color: var(--obs-brass);
+  background: var(--paper);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--obs-brass) 22%, transparent);
+}
+
+:root[data-skin="observatory"] .sec-mode-switch {
+  padding: 3px;
+  border: 1px solid color-mix(in srgb, var(--obs-brass) 45%, var(--line));
+  border-radius: 5px;
+  background: var(--bone);
+}
+
+:root[data-skin="observatory"] .sec-mode-tab {
+  border-radius: 3px;
+  font-family: var(--obs-font-serif);
+  font-weight: 700;
+}
+
+:root[data-skin="observatory"] .sec-tab-badge {
+  border-radius: 99px;
+  border-color: color-mix(in srgb, var(--obs-brass) 52%, var(--line));
+  background: var(--obs-brass-wash);
+  color: var(--obs-brass);
+  font-family: var(--obs-font-mono);
+}
+
+:root[data-skin="observatory"] .sec-mode-tab.is-active .sec-tab-badge {
+  border-color: rgba(232, 186, 88, 0.55);
+  background: rgba(232, 186, 88, 0.22);
+  color: var(--obs-dome-gold);
+}
+
+:root[data-skin="observatory"] .sec-jump-nav {
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--obs-brass);
+  border-radius: 4px;
+  background: var(--paper);
+  box-shadow: var(--shadow-xs);
+}
+
+:root[data-skin="observatory"] .sec-jump-nav a {
+  font-family: var(--obs-font-serif);
+  font-size: 13.5px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 3px;
+  color: var(--ink-strong);
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+:root[data-skin="observatory"] .sec-jump-nav a:hover {
+  background: var(--obs-brass-wash);
+  color: var(--obs-brass);
+  text-decoration: none;
+}
+
+:root[data-skin="observatory"] .sec-inline-alert,
+:root[data-skin="observatory"] .status-message.error,
+:root[data-skin="observatory"] .lab-exhibit-inline-alert,
+:root[data-skin="observatory"] .lab-exhibit-error {
+  border-radius: 4px;
+  border-left: 3.5px solid var(--signal);
+  background: color-mix(in srgb, var(--obs-crimson-wash) 44%, var(--paper));
+}
+
+:root[data-skin="observatory"] .sec-inline-status,
+:root[data-skin="observatory"] .status-message {
+  border-radius: 4px;
+  border-left: 3.5px solid var(--ok-text);
+}
+
+:root[data-skin="observatory"] .sec-empty-box,
+:root[data-skin="observatory"] .sec-questions .empty-result,
+:root[data-skin="observatory"] .sec-questions .large-empty,
+:root[data-skin="observatory"] .large-empty.content-pack-empty {
+  border-radius: 5px;
+  border: 1px solid color-mix(in srgb, var(--obs-brass) 40%, var(--line));
+  border-top: 2px solid var(--obs-brass);
+  background: var(--paper);
+  box-shadow: var(--shadow-xs);
+}
+
+/* ==========================================================================
+   14. Question Catalogue (/questions)
+   ========================================================================== */
+
+:root[data-skin="observatory"] .questions-page.sec-questions .filter-band.sec-filter-panel {
+  border-top: 2.5px solid var(--obs-brass);
+  border-color: color-mix(in srgb, var(--obs-brass) 40%, var(--line));
+}
+
+:root[data-skin="observatory"] .sec-filter-label {
+  font-family: var(--obs-font-serif);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--obs-brass);
+}
+
+:root[data-skin="observatory"] .result-summary.sec-result-bar strong {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  padding: 1px 8px;
+  border-radius: 99px;
+  border: 1px solid var(--obs-brass);
+  background: var(--obs-dome-bg);
+  color: var(--obs-dome-gold);
+  font-family: var(--obs-font-num);
+  font-style: italic;
+  font-size: 14px;
+}
+
+:root[data-skin="observatory"] .question-list.sec-q-list {
+  border-top: 2px solid var(--obs-brass);
+  border-radius: 5px;
+}
+
+:root[data-skin="observatory"] .question-list.sec-q-list .question-row {
+  border-bottom-style: dashed;
+  transition: background-color 140ms ease, box-shadow 140ms ease;
+}
+
+:root[data-skin="observatory"] .question-list.sec-q-list .question-row:hover {
+  background: color-mix(in srgb, var(--obs-brass-wash) 34%, var(--paper));
+  box-shadow: inset 3px 0 0 var(--obs-brass);
+}
+
+/* Circular Burnished Brass Astrolabe Medallion */
+:root[data-skin="observatory"] .question-list.sec-q-list .question-number {
+  border-radius: 50%;
+  border: 1.5px solid var(--obs-brass);
+  background: var(--obs-brass-wash);
+  color: var(--obs-brass);
+  font-family: var(--obs-font-num);
+  font-style: italic;
+  font-weight: 700;
+  transition: transform 180ms var(--ease), background-color 140ms ease, color 140ms ease, box-shadow 180ms ease;
+}
+
+:root[data-skin="observatory"] .question-list.sec-q-list .question-row:hover .question-number:not(:disabled) {
+  background: var(--obs-dome-bg);
+  color: var(--obs-dome-gold);
+  border-color: var(--obs-brass);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--obs-brass) 28%, transparent);
+}
+
+:root[data-skin="observatory"] .question-list.sec-q-list .question-number:hover:not(:disabled) {
+  background: var(--obs-brass);
+  color: var(--obs-brass-ink);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--obs-brass) 45%, transparent);
+}
+
+/* Four-Constellation Subject Meridian Chips */
+:root[data-skin="observatory"] .subject-tag.sec-subject-chip,
+:root[data-skin="observatory"] .question-list.sec-q-list .subject-tag.sec-subject-chip {
+  border-radius: 3px;
+  border-left-width: 3px;
+  font-family: var(--obs-font-serif);
+  font-weight: 700;
+}
+
+:root[data-skin="observatory"] .subject-tag.subject-data-structures.sec-subject-chip {
+  border-left-color: var(--ok-text);
+}
+
+:root[data-skin="observatory"] .subject-tag.subject-computer-organization.sec-subject-chip {
+  border-left-color: var(--obs-brass);
+}
+
+:root[data-skin="observatory"] .subject-tag.subject-operating-systems.sec-subject-chip {
+  border-left-color: var(--signal);
+}
+
+:root[data-skin="observatory"] .subject-tag.subject-computer-networks.sec-subject-chip {
+  border-left-color: var(--obs-rule-heavy);
+}
+
+/* Star-Magnitude Mastery Chips */
+:root[data-skin="observatory"] .question-list.sec-q-list .mastery-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border-radius: 99px;
+  font-family: var(--obs-font-serif);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+:root[data-skin="observatory"] .question-list.sec-q-list .mastery-chip::before {
+  content: "✦" / "";
+  font-size: 9px;
+  line-height: 1;
+  opacity: 0.45;
+}
+
+:root[data-skin="observatory"] .mastery-chip.mastery-unseen {
+  background: var(--bone);
+  color: var(--muted);
+}
+
+:root[data-skin="observatory"] .mastery-chip.mastery-learning {
+  border-color: color-mix(in srgb, var(--obs-brass) 55%, var(--line));
+  background: var(--obs-brass-wash);
+  color: var(--obs-brass);
+}
+
+:root[data-skin="observatory"] .mastery-chip.mastery-learning::before {
+  opacity: 0.9;
+  color: var(--obs-brass);
+}
+
+:root[data-skin="observatory"] .mastery-chip.mastery-familiar {
+  border-color: color-mix(in srgb, var(--obs-rule-heavy) 48%, var(--line));
+  background: var(--paper-2);
+  color: var(--ink-strong);
+}
+
+:root[data-skin="observatory"] .mastery-chip.mastery-mastered {
+  border-color: color-mix(in srgb, var(--ok-text) 55%, var(--line));
+  background: var(--obs-nebula-wash);
+  color: var(--ok-text);
+}
+
+:root[data-skin="observatory"] .mastery-chip.mastery-mastered::before {
+  opacity: 1;
+  color: var(--ok-text);
+}
+
+:root[data-skin="observatory"] .question-list.sec-q-list .row-play:not(:disabled) {
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--obs-brass) 52%, var(--line));
+  background: var(--paper);
+  color: var(--obs-brass);
+  transition: transform 160ms var(--ease), background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+:root[data-skin="observatory"] .question-list.sec-q-list .question-row:hover .row-play:not(:disabled),
+:root[data-skin="observatory"] .question-list.sec-q-list .row-play:hover:not(:disabled) {
+  border-color: var(--obs-brass);
+  background: var(--obs-dome-bg);
+  color: var(--obs-dome-gold);
+}
+
+/* ==========================================================================
+   15. Practice Folio (/practice/:id) & Observation Report (/practice/:id/summary)
+   ========================================================================== */
+
+:root[data-skin="observatory"] .practice-progress.rl-progress,
+:root[data-skin="observatory"] .rl-card-progress {
+  height: 5px;
+  border-radius: 99px;
+  background: var(--off);
+}
+
+:root[data-skin="observatory"] .practice-progress.rl-progress span,
+:root[data-skin="observatory"] .rl-card-progress span {
+  background: linear-gradient(90deg, var(--obs-brass), var(--ok-text));
+}
+
+:root[data-skin="observatory"] .question-palette.rl-palette,
+:root[data-skin="observatory"] .study-tools.rl-tools {
+  background: var(--bone);
+}
+
+:root[data-skin="observatory"] .palette-grid.rl-palette-grid button {
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  font-family: var(--obs-font-num);
+  font-style: italic;
+  font-weight: 700;
+  transition: transform 140ms var(--ease), border-color 140ms ease, background-color 140ms ease;
+}
+
+:root[data-skin="observatory"] .palette-grid.rl-palette-grid button:hover:not(:disabled) {
+  border-color: var(--obs-brass);
+  background: var(--obs-brass-wash);
+}
+
+:root[data-skin="observatory"] .palette-grid.rl-palette-grid button.done {
+  border-color: var(--ok-text);
+  background: var(--obs-nebula-wash);
+  color: var(--ok-text);
+}
+
+:root[data-skin="observatory"] .palette-grid.rl-palette-grid button.wrong {
+  border-color: var(--signal);
+  background: var(--obs-crimson-wash);
+  color: var(--signal-text);
+}
+
+:root[data-skin="observatory"] .palette-grid.rl-palette-grid button.current,
+:root[data-skin="observatory"] .palette-grid.rl-palette-grid button.current.done,
+:root[data-skin="observatory"] .palette-grid.rl-palette-grid button.current.wrong {
+  border-color: var(--obs-brass);
+  background: var(--obs-dome-bg);
+  color: var(--obs-dome-gold);
+  box-shadow: 0 0 0 1.5px var(--paper), 0 0 0 3px var(--obs-brass);
+}
+
+:root[data-skin="observatory"] .question-index.rl-question-num {
+  box-shadow: 0 0 0 2px var(--paper), 0 0 0 3.5px color-mix(in srgb, var(--obs-brass) 45%, transparent);
+}
+
+:root[data-skin="observatory"] .rl-badges span {
+  border-radius: 3px;
+  font-family: var(--obs-font-mono);
+  font-weight: 700;
+}
+
+:root[data-skin="observatory"] .rl-badges .rl-subject-badge {
+  border-left: 3px solid var(--obs-brass);
+  font-family: var(--obs-font-serif);
+}
+
+/* Folio Choice Slips with Circular Brass Keys */
+:root[data-skin="observatory"] .option-list.rl-options > button.rl-option {
+  transition: border-color 140ms ease, background-color 140ms ease, box-shadow 140ms ease;
+}
+
+:root[data-skin="observatory"] .option-list.rl-options > button.rl-option:hover:not(:disabled),
+:root[data-skin="observatory"] .option-list.rl-options > button.rl-option.selected {
+  box-shadow: inset 3.5px 0 0 var(--obs-brass);
+}
+
+:root[data-skin="observatory"] .option-list.rl-options > button.rl-option > .rl-option-key {
+  border-radius: 50%;
+  border: 1.5px solid color-mix(in srgb, var(--obs-brass) 50%, var(--line));
+  background: var(--bone);
+  font-family: var(--obs-font-num);
+  font-style: italic;
+  font-weight: 700;
+}
+
+:root[data-skin="observatory"] .option-list.rl-options > button.rl-option.selected > .rl-option-key {
+  border-color: var(--obs-brass);
+  background: var(--obs-dome-bg);
+  color: var(--obs-dome-gold);
+}
+
+:root[data-skin="observatory"] .hint-panel.rl-hint-panel {
+  border-radius: 4px;
+  border: 1px dashed color-mix(in srgb, var(--obs-brass) 52%, var(--line));
+  border-left: 3.5px solid var(--obs-brass);
+  background: color-mix(in srgb, var(--obs-brass-wash) 42%, var(--paper));
+}
+
+:root[data-skin="observatory"] .rl-hint-index {
+  border-radius: 50%;
+  border-color: var(--obs-brass);
+  background: var(--obs-dome-bg);
+  color: var(--obs-dome-gold);
+  font-family: var(--obs-font-num);
+  font-style: italic;
+}
+
+/* Concept Bridge Celestial Folio Card */
+:root[data-skin="observatory"] .rl-concept-bridge {
+  border-radius: 5px;
+  border: 1px solid color-mix(in srgb, var(--obs-brass) 42%, var(--line));
+  border-left: 3.5px solid var(--obs-brass);
+  background: var(--paper);
+  box-shadow: var(--shadow-xs);
+}
+
+:root[data-skin="observatory"] .rl-concept-bridge.is-promoted {
+  border-left-color: var(--ok-text);
+  background: color-mix(in srgb, var(--obs-nebula-wash) 24%, var(--paper));
+}
+
+:root[data-skin="observatory"] .rl-concept-tab {
+  border-radius: 3px;
+  border: 1px solid var(--line);
+  background: var(--bone);
+  font-family: var(--obs-font-serif);
+  font-weight: 700;
+}
+
+:root[data-skin="observatory"] .rl-concept-tab.is-active {
+  border-color: var(--obs-brass);
+  background: var(--obs-dome-bg);
+  color: var(--obs-dome-gold);
+  box-shadow: inset 0 -2px 0 var(--obs-dome-gold);
+}
+
+:root[data-skin="observatory"] .rl-concept-article-body {
+  border-radius: 4px;
+  border-left: 3px solid var(--obs-brass);
+  background: var(--bone);
+}
+
+:root[data-skin="observatory"] .study-tools.rl-tools .rl-tool-heading h2 {
+  font-family: var(--obs-font-serif);
+  letter-spacing: 0.06em;
+}
+
+/* Brass-Framed Archival Source Plate Modal & Lightbox */
+:root[data-skin="observatory"] .source-modal.rl-source-modal {
+  border-radius: 5px;
+  border: 1.5px solid var(--obs-brass);
+  box-shadow: var(--shadow-md);
+}
+
+:root[data-skin="observatory"] .source-modal-header.rl-source-modal-header {
+  background: var(--obs-dome-bg);
+  color: var(--obs-dome-ink);
+  border-bottom: 2px solid var(--obs-dome-gold);
+}
+
+:root[data-skin="observatory"] .source-modal-header.rl-source-modal-header span {
+  color: var(--obs-dome-gold);
+  font-family: var(--obs-font-mono);
+}
+
+:root[data-skin="observatory"] .source-modal-header.rl-source-modal-header strong {
+  color: var(--obs-dome-ink);
+  font-family: var(--obs-font-serif);
+}
+
+:root[data-skin="observatory"] .rl-lightbox-bar {
+  background: var(--paper);
+  border-bottom: 1.5px solid var(--obs-brass);
+}
+
+/* PracticeSummaryPage Telemetry Folios & Log Cards */
+:root[data-skin="observatory"] .sec-summary .sec-metric-grid article,
+:root[data-skin="observatory"] .sec-stats .sec-metric-grid article,
+:root[data-skin="observatory"] .settings-page.sec-settings .data-summary article {
+  position: relative;
+  overflow: hidden;
+  border-top: 2.5px solid color-mix(in srgb, var(--obs-brass) 62%, var(--line));
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+:root[data-skin="observatory"] .sec-summary .sec-metric-grid article::after,
+:root[data-skin="observatory"] .sec-stats .sec-metric-grid article::after,
+:root[data-skin="observatory"] .settings-page.sec-settings .data-summary article::after {
+  content: "";
+  position: absolute;
+  right: -28px;
+  bottom: -28px;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  border: 1px dashed color-mix(in srgb, var(--obs-brass) 24%, transparent);
+  pointer-events: none;
+}
+
+:root[data-skin="observatory"] .sec-summary .sec-metric-grid article:first-child,
+:root[data-skin="observatory"] .sec-stats .sec-metric-grid article:first-child,
+:root[data-skin="observatory"] .settings-page.sec-settings .data-summary article:first-child {
+  border-top-color: var(--obs-brass);
+}
+
+:root[data-skin="observatory"] .sec-summary .sec-metric-grid article > strong,
+:root[data-skin="observatory"] .sec-stats .sec-metric-grid article > strong,
+:root[data-skin="observatory"] .settings-page.sec-settings .data-summary article > strong {
+  color: var(--obs-brass);
+  font-family: var(--obs-font-num);
+  font-style: italic;
+  font-size: 32px;
+  line-height: 1.05;
+}
+
+:root[data-skin="observatory"] .sec-summary .sec-summary-card {
+  border-left: 3.5px solid var(--line);
+}
+
+:root[data-skin="observatory"] .sec-summary .sec-summary-card:has(.sec-outcome-tag.is-ok) {
+  border-left-color: var(--ok-text);
+}
+
+:root[data-skin="observatory"] .sec-summary .sec-summary-card:has(.sec-outcome-tag.is-wrong) {
+  border-left-color: var(--signal);
+}
+
+:root[data-skin="observatory"] .sec-summary .sec-outcome-tag {
+  border-radius: 99px;
+  font-family: var(--obs-font-serif);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+:root[data-skin="observatory"] .sec-summary .sec-outcome-tag.is-ok {
+  border-color: var(--ok-text);
+  background: var(--obs-nebula-wash);
+  color: var(--ok-text);
+}
+
+:root[data-skin="observatory"] .sec-summary .sec-outcome-tag.is-wrong {
+  border-color: var(--signal);
+  background: var(--obs-crimson-wash);
+  color: var(--signal-text);
+}
+
+:root[data-skin="observatory"] .sec-summary .sec-summary-toggle {
+  border-radius: 3px;
+  border: 1px solid color-mix(in srgb, var(--obs-brass) 45%, var(--line));
+  background: var(--bone);
+  color: var(--ink-strong);
+  font-family: var(--obs-font-serif);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 4px 10px;
+}
+
+:root[data-skin="observatory"] .sec-summary .sec-summary-toggle:hover {
+  border-color: var(--obs-brass);
+  background: var(--obs-brass-wash);
+  color: var(--obs-brass);
+}
+
+:root[data-skin="observatory"] .sec-summary .sec-concept-links li {
+  border-radius: 3px;
+  border: 1px solid color-mix(in srgb, var(--obs-brass) 42%, var(--line));
+  border-left: 3px solid var(--obs-brass);
+  background: var(--bone);
+}
+
+/* ==========================================================================
+   16. Review Ephemeris (/review) & Celestial Folio Cards (/review/cards/:roundId)
+   ========================================================================== */
+
+:root[data-skin="observatory"] .review-page.sec-review .task-board,
+:root[data-skin="observatory"] .review-page.sec-review .study-panel.sec-panel {
+  border-top: 2.5px solid var(--obs-brass);
+}
+
+:root[data-skin="observatory"] .review-page.sec-review .task-board .task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+/* Star-Plate Preview Cards on /review */
+:root[data-skin="observatory"] .review-page.sec-review .memory-preview.sec-card-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 5px;
+  border: 1px solid var(--line);
+  border-top: 2px solid color-mix(in srgb, var(--obs-brass) 65%, var(--line));
+  background: var(--bone);
+  transition: border-color 140ms ease, background-color 140ms ease, box-shadow 160ms ease;
+}
+
+:root[data-skin="observatory"] .review-page.sec-review .memory-preview.sec-card-item::after {
+  content: "";
+  position: absolute;
+  right: -24px;
+  top: -24px;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 1px dashed color-mix(in srgb, var(--obs-brass) 24%, transparent);
+  pointer-events: none;
+}
+
+:root[data-skin="observatory"] .review-page.sec-review .memory-preview.sec-card-item:hover {
+  border-color: var(--obs-brass);
+  background: var(--paper);
+  box-shadow: var(--shadow-sm);
+}
+
+:root[data-skin="observatory"] .sec-card-concept {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--obs-font-serif);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--obs-brass);
+}
+
+:root[data-skin="observatory"] .sec-card-concept::before {
+  content: "✦" / "";
+  font-size: 9px;
+  line-height: 1;
+  color: var(--obs-brass);
+}
+
+:root[data-skin="observatory"] .sec-card-personal-badge {
+  border-radius: 99px;
+  border-color: var(--ok-text);
+  background: var(--obs-nebula-wash);
+  color: var(--ok-text);
+  font-family: var(--obs-font-serif);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+:root[data-skin="observatory"] .review-page.sec-review .card-editor.sec-editor {
+  border-radius: 5px;
+  border: 1px solid color-mix(in srgb, var(--obs-brass) 52%, var(--line));
+  border-top: 2.5px solid var(--obs-brass);
+  background: var(--bone);
+}
+
+:root[data-skin="observatory"] .sec-history-list li {
+  border-bottom-style: dashed;
+  transition: background-color 120ms ease;
+}
+
+:root[data-skin="observatory"] .sec-history-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 9px;
+  border-radius: 99px;
+  border: 1px solid var(--line);
+  background: var(--bone);
+  font-family: var(--obs-font-serif);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+:root[data-skin="observatory"] .sec-history-state::before {
+  content: "✦" / "";
+  font-size: 8.5px;
+  color: var(--muted);
+}
+
+:root[data-skin="observatory"] .sec-history-state.is-open {
+  border-color: var(--obs-brass);
+  background: var(--obs-brass-wash);
+  color: var(--obs-brass);
+}
+
+:root[data-skin="observatory"] .sec-history-state.is-open::before {
+  color: var(--obs-brass);
+}
+
+:root[data-skin="observatory"] .sec-history-state.is-done {
+  border-color: var(--ok-text);
+  background: var(--obs-nebula-wash);
+  color: var(--ok-text);
+}
+
+:root[data-skin="observatory"] .sec-history-state.is-done::before {
+  color: var(--ok-text);
+}
+
+/* Celestial Folio Flashcard (/review/cards/:roundId) */
+:root[data-skin="observatory"] .study-panel.flashcard.rl-flashcard {
+  position: relative;
+  overflow: hidden;
+}
+
+:root[data-skin="observatory"] .study-panel.flashcard.rl-flashcard::before {
+  content: "";
+  position: absolute;
+  top: -64px;
+  right: -40px;
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  border: 1px dashed color-mix(in srgb, var(--obs-brass) 24%, transparent);
+  pointer-events: none;
+}
+
+:root[data-skin="observatory"] .rl-card-meta {
+  padding-bottom: 14px;
+  border-bottom: 1px dashed var(--line);
+}
+
+:root[data-skin="observatory"] .rl-card-phase {
+  border-radius: 99px;
+  font-family: var(--obs-font-serif);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+:root[data-skin="observatory"] .rl-card-divider::before,
+:root[data-skin="observatory"] .rl-card-divider::after {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--obs-brass), transparent);
+}
+
+:root[data-skin="observatory"] .rl-kbd {
+  border-radius: 50%;
+  border: 1px solid var(--obs-brass);
+  background: var(--obs-dome-bg);
+  color: var(--obs-dome-gold);
+  font-family: var(--obs-font-num);
+  font-style: italic;
+  font-weight: 700;
+}
+
+:root[data-skin="observatory"] .study-panel.rl-card-summary {
+  border-top: 2.5px solid var(--ok-text);
+  border-bottom: 1.5px solid var(--obs-brass);
+}
+
+/* ==========================================================================
+   17. Knowledge Star Chart, Midnight Star Catalogue & Monograph (/knowledge)
+   ========================================================================== */
+
+:root[data-skin="observatory"] .knowledge-page .knowledge-toolbar {
+  padding: 12px 14px;
+  border: 1px solid color-mix(in srgb, var(--obs-brass) 42%, var(--line));
+  border-radius: 5px;
+  background: var(--paper);
+  box-shadow: var(--shadow-xs);
+}
+
+:root[data-skin="observatory"] .knowledge-page .knowledge-coverage {
+  padding: 4px 11px;
+  border-radius: 99px;
+  border: 1px solid var(--obs-brass);
+  background: var(--obs-dome-bg);
+  color: var(--obs-dome-ink);
+  font-family: var(--obs-font-mono);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+:root[data-skin="observatory"] .knowledge-page .knowledge-coverage svg {
+  color: var(--obs-dome-gold);
+}
+
+:root[data-skin="observatory"] .knowledge-page .register {
+  border-top: 2.5px solid var(--obs-brass);
+}
+
+:root[data-skin="observatory"] .knowledge-page .register-row-head strong {
+  font-family: var(--obs-font-serif);
+  font-weight: 700;
+}
+
+:root[data-skin="observatory"] .knowledge-page .register-count {
+  font-family: var(--obs-font-mono);
+  font-weight: 700;
+}
+
+/* Midnight Sky Star-Field Tray inside Knowledge Register (matching Today Star Atlas) */
+:root[data-skin="observatory"] .knowledge-page .register-cells {
+  padding: 12px 14px;
+  border-radius: 5px;
+  border: 1px solid var(--obs-dome-line);
+  background-color: var(--obs-dome-bg);
+  background-image:
+    radial-gradient(1px 1px at 16% 28%, rgba(247, 242, 230, 0.32) 100%, transparent),
+    radial-gradient(1px 1px at 78% 64%, rgba(232, 186, 88, 0.38) 100%, transparent);
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.38);
+}
+
+:root[data-skin="observatory"] .knowledge-page .register-cells .bit {
+  border-color: rgba(152, 166, 194, 0.5);
+  background: #13203A;
+  transition: transform 160ms var(--ease), border-color 140ms ease, background-color 140ms ease, box-shadow 160ms ease;
+}
+
+:root[data-skin="observatory"] .knowledge-page .register-cells .bit.is-practicing {
+  border-color: var(--obs-dome-crimson);
+  background: rgba(240, 106, 92, 0.22);
+}
+
+:root[data-skin="observatory"] .knowledge-page .register-cells .bit.is-practicing::before {
+  background: var(--obs-dome-crimson);
+}
+
+:root[data-skin="observatory"] .knowledge-page .register-cells .bit.is-consolidating {
+  border-color: var(--obs-dome-gold);
+  background: linear-gradient(to top, var(--obs-dome-gold) 50%, #13203A 50%);
+}
+
+:root[data-skin="observatory"] .knowledge-page .register-cells .bit.is-stable {
+  border-color: var(--obs-dome-nebula);
+  background: var(--obs-dome-nebula);
+  box-shadow: 0 0 7px rgba(92, 224, 210, 0.52);
+}
+
+:root[data-skin="observatory"] .knowledge-page .register-cells .bit.is-today {
+  box-shadow: 0 0 0 1.5px var(--obs-dome-bg), 0 0 0 3px var(--obs-dome-gold);
+}
+
+:root[data-skin="observatory"] .knowledge-page .register-cells .bit[aria-current="true"] {
+  border-color: var(--obs-dome-ink);
+  box-shadow: 0 0 0 1.5px var(--obs-dome-bg), 0 0 0 3.5px var(--obs-dome-ink);
+}
+
+:root[data-skin="observatory"] .knowledge-page .register-cells button.bit:hover {
+  transform: scale(1.24);
+  border-color: var(--obs-dome-gold);
+  box-shadow: 0 0 0 1.5px var(--obs-dome-bg), 0 0 0 3px var(--obs-dome-gold);
+  z-index: 2;
+}
+
+:root[data-skin="observatory"] .knowledge-page .register-promotions {
+  border-radius: 4px;
+  border-left: 3px solid var(--obs-brass);
+  background: color-mix(in srgb, var(--obs-brass-wash) 40%, var(--bone));
+}
 
 :root[data-skin="observatory"] .knowledge-graph-panel {
   display: flex;
@@ -1790,7 +2824,34 @@
   background: #1A2742;
 }
 
-/* Concept Detail & Monograph Short Article */
+/* Concept Detail Dossier & Royal Observatory Monograph */
+:root[data-skin="observatory"] .knowledge-detail-panel {
+  border-top: 2.5px solid var(--obs-brass);
+}
+
+:root[data-skin="observatory"] .knowledge-detail-panel h2 {
+  margin: 12px 0 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed var(--line);
+}
+
+:root[data-skin="observatory"] .knowledge-detail-panel .concept-state small {
+  padding: 2px 8px;
+  border-radius: 99px;
+  border: 1px solid var(--obs-brass);
+  background: var(--obs-brass-wash);
+  color: var(--obs-brass);
+  font-family: var(--obs-font-serif);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+:root[data-skin="observatory"] .knowledge-detail-panel .concept-evidence dd {
+  font-family: var(--obs-font-num);
+  font-style: italic;
+  font-weight: 700;
+}
+
 :root[data-skin="observatory"] .knowledge-page .knowledge-detail-panel .evidence-question-list a {
   border-radius: 3px;
   border: 1px solid color-mix(in srgb, var(--obs-brass) 42%, var(--line));
@@ -1798,13 +2859,28 @@
   background: var(--bone);
   font-family: var(--obs-font-mono);
   font-weight: 700;
+  transition: transform 140ms var(--ease), background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+:root[data-skin="observatory"] .knowledge-page .knowledge-detail-panel .evidence-question-list a:hover {
+  border-color: var(--obs-brass);
+  background: var(--obs-dome-bg);
+  color: var(--obs-dome-gold);
+  transform: translateY(-1px);
 }
 
 :root[data-skin="observatory"] .knowledge-page .concept-article {
   border-radius: 5px;
-  border: 1px solid var(--line);
+  border: 1px solid color-mix(in srgb, var(--obs-brass) 42%, var(--line));
   border-top: 2.5px solid var(--obs-brass);
   background: var(--paper);
+  box-shadow: var(--shadow-xs);
+}
+
+:root[data-skin="observatory"] .knowledge-page .concept-article > h2 {
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+  border-bottom: 1px dashed color-mix(in srgb, var(--obs-brass) 52%, var(--line));
 }
 
 :root[data-skin="observatory"] .knowledge-page .concept-article .concept-article-example,
@@ -1839,14 +2915,66 @@
   color: var(--signal-text);
 }
 
-/* WrongPage Filters */
+:root[data-skin="observatory"] .knowledge-page .concept-article details li a {
+  padding: 1px 7px;
+  border-radius: 3px;
+  border: 1px solid color-mix(in srgb, var(--obs-brass) 42%, var(--line));
+  border-left: 2.5px solid var(--obs-brass);
+  background: var(--bone);
+  font-family: var(--obs-font-mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+:root[data-skin="observatory"] .knowledge-page .concept-article details li a:hover {
+  background: var(--obs-dome-bg);
+  color: var(--obs-dome-gold);
+}
+
+:root[data-skin="observatory"] .knowledge-topic-section {
+  border-top: 1.5px solid color-mix(in srgb, var(--obs-brass) 52%, var(--line));
+}
+
+:root[data-skin="observatory"] .knowledge-topic-list {
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--paper);
+  overflow: hidden;
+}
+
+:root[data-skin="observatory"] .knowledge-topic-list button.selected {
+  background: color-mix(in srgb, var(--obs-brass-wash) 44%, var(--paper));
+  box-shadow: inset 3.5px 0 0 var(--obs-brass);
+}
+
+/* ==========================================================================
+   18. Wrong Book Parallax Ledger (/wrong) & Celestial Sky-Log (/stats)
+   ========================================================================== */
+
 :root[data-skin="observatory"] .diagnostic-filters {
   padding: 16px 18px;
   margin-bottom: 18px;
-  border: 1px solid var(--line);
-  border-top: 2px solid var(--obs-brass);
+  border: 1px solid color-mix(in srgb, var(--obs-brass) 42%, var(--line));
+  border-top: 2.5px solid var(--obs-brass);
   border-radius: 5px;
   background: var(--paper);
+  box-shadow: var(--shadow-xs);
+}
+
+:root[data-skin="observatory"] .diagnostic-filter-label {
+  font-family: var(--obs-font-serif);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--obs-brass);
+}
+
+:root[data-skin="observatory"] .diagnostic-subject-group button {
+  border-radius: 3px;
+  border: 1px solid var(--line);
+  background: var(--bone);
+  font-family: var(--obs-font-serif);
+  font-weight: 700;
 }
 
 :root[data-skin="observatory"] .diagnostic-subject-group button[aria-pressed="true"] {
@@ -1854,6 +2982,29 @@
   background: var(--obs-dome-bg);
   color: var(--obs-dome-ink);
   box-shadow: inset 0 -2px 0 var(--obs-dome-gold);
+}
+
+:root[data-skin="observatory"] .diagnostic-filters .sec-wrong-toolbar {
+  padding-top: 12px;
+  margin-bottom: 0;
+  border-top: 1px dashed var(--line);
+}
+
+:root[data-skin="observatory"] .wrong-list .question-number.static {
+  border-color: var(--signal);
+  background: var(--obs-crimson-wash);
+  color: var(--signal-text);
+}
+
+:root[data-skin="observatory"] .sec-wrong-tally {
+  padding: 2px 8px;
+  border-radius: 99px;
+  border: 1px solid color-mix(in srgb, var(--signal) 42%, var(--line));
+  background: var(--obs-crimson-wash);
+  color: var(--signal-text);
+  font-family: var(--obs-font-mono);
+  font-size: 12px;
+  font-weight: 700;
 }
 
 :root[data-skin="observatory"] .diagnostic-reason {
@@ -1865,41 +3016,538 @@
   font-weight: 700;
 }
 
-/* Stats Heatmap & Bars */
+:root[data-skin="observatory"] .diagnostic-reason.is-unmarked {
+  border-style: dashed;
+  border-color: var(--line);
+  background: var(--bone);
+  color: var(--muted);
+  font-weight: 600;
+}
+
+:root[data-skin="observatory"] .diagnostic-note {
+  border-radius: 4px;
+  border: 1px dashed color-mix(in srgb, var(--obs-brass) 45%, var(--line));
+  border-left: 3px solid var(--obs-brass);
+  background: var(--bone);
+}
+
+:root[data-skin="observatory"] .diagnostic-note[open] {
+  border-left-color: var(--signal);
+  background: color-mix(in srgb, var(--obs-brass-wash) 34%, var(--paper));
+}
+
+/* Stats Telemetry Panels, Luminous Sky Bars & Midnight Dome 12-Week Star Log */
+:root[data-skin="observatory"] .sec-evidence-panel,
+:root[data-skin="observatory"] .sec-stats-grid .sec-panel,
+:root[data-skin="observatory"] .sec-stats .weakness-section.sec-panel {
+  border-top: 2.5px solid var(--obs-brass);
+}
+
+:root[data-skin="observatory"] .sec-evidence-grid > div {
+  border-radius: 4px;
+  border: 1px dashed var(--line);
+  border-left: 3px solid var(--obs-brass);
+  background: var(--bone);
+}
+
+:root[data-skin="observatory"] .sec-evidence-grid > div:first-child {
+  border-left-color: var(--ok-text);
+}
+
+:root[data-skin="observatory"] .sec-evidence-grid dd strong {
+  font-family: var(--obs-font-num);
+  font-style: italic;
+  font-size: 22px;
+  color: var(--obs-brass);
+}
+
+/* Luminous Subject Accuracy Tracks on Midnight Sky Bed */
+:root[data-skin="observatory"] .sec-accuracy-track {
+  height: 10px;
+  border-radius: 99px;
+  border: 1px solid var(--obs-dome-line);
+  background: var(--obs-dome-bg);
+  padding: 1px;
+}
+
+:root[data-skin="observatory"] .sec-accuracy-track span {
+  border-radius: 99px;
+}
+
+:root[data-skin="observatory"] .sec-bar-ds {
+  background: linear-gradient(90deg, #1E8A84, var(--obs-dome-nebula));
+}
+
+:root[data-skin="observatory"] .sec-bar-co {
+  background: linear-gradient(90deg, #A37218, var(--obs-dome-gold));
+}
+
+:root[data-skin="observatory"] .sec-bar-os {
+  background: linear-gradient(90deg, #B53538, var(--obs-dome-crimson));
+}
+
+:root[data-skin="observatory"] .sec-bar-cn {
+  background: linear-gradient(90deg, #4B67A8, #9BB6F0);
+}
+
+/* 12-Week Midnight Sky Dome Heatmap Tray */
+:root[data-skin="observatory"] .activity-section .heatmap {
+  padding: 13px 15px;
+  border-radius: 5px;
+  border: 1px solid var(--obs-dome-line);
+  background-color: var(--obs-dome-bg);
+  background-image:
+    radial-gradient(1px 1px at 14% 24%, rgba(247, 242, 230, 0.28) 100%, transparent),
+    radial-gradient(1px 1px at 84% 72%, rgba(232, 186, 88, 0.34) 100%, transparent);
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
 :root[data-skin="observatory"] .heatmap span,
 :root[data-skin="observatory"] .heatmap-legend i {
   border-radius: 50%;
   background: var(--obs-heat-0);
+  transition: transform 160ms var(--ease), box-shadow 160ms ease;
+}
+
+:root[data-skin="observatory"] .heatmap span:not([data-future="true"]):hover {
+  transform: scale(1.34);
+  box-shadow: 0 0 0 1.5px var(--obs-dome-bg), 0 0 0 2.5px var(--obs-dome-gold), 0 0 8px rgba(232, 186, 88, 0.65);
+  z-index: 2;
 }
 
 :root[data-skin="observatory"] .heatmap span[data-level="1"],
-:root[data-skin="observatory"] .heatmap-legend i[data-level="1"] { background: var(--obs-heat-1) !important; }
+:root[data-skin="observatory"] .heatmap-legend i[data-level="1"] {
+  background: var(--obs-heat-1) !important;
+}
+
 :root[data-skin="observatory"] .heatmap span[data-level="2"],
-:root[data-skin="observatory"] .heatmap-legend i[data-level="2"] { background: var(--obs-heat-2) !important; }
+:root[data-skin="observatory"] .heatmap-legend i[data-level="2"] {
+  background: var(--obs-heat-2) !important;
+}
+
 :root[data-skin="observatory"] .heatmap span[data-level="3"],
-:root[data-skin="observatory"] .heatmap-legend i[data-level="3"] { background: var(--obs-heat-3) !important; }
+:root[data-skin="observatory"] .heatmap-legend i[data-level="3"] {
+  background: var(--obs-heat-3) !important;
+  box-shadow: 0 0 6px rgba(240, 106, 92, 0.48);
+}
+
 :root[data-skin="observatory"] .heatmap span[data-level="4"],
-:root[data-skin="observatory"] .heatmap-legend i[data-level="4"] { background: var(--obs-heat-4) !important; }
-:root[data-skin="observatory"] .heatmap span[data-future="true"] { background: transparent !important; }
+:root[data-skin="observatory"] .heatmap-legend i[data-level="4"] {
+  background: var(--obs-heat-4) !important;
+  box-shadow: 0 0 7px rgba(92, 224, 210, 0.6);
+}
 
-:root[data-skin="observatory"] .sec-bar-ds { background: var(--ok-text); }
-:root[data-skin="observatory"] .sec-bar-co { background: var(--obs-brass); }
-:root[data-skin="observatory"] .sec-bar-os { background: var(--signal); }
-:root[data-skin="observatory"] .sec-bar-cn { background: var(--obs-rule-heavy); }
+:root[data-skin="observatory"] .heatmap span[data-future="true"] {
+  background: transparent !important;
+  box-shadow: none;
+}
 
-/* Questions & Lab Outer Shell */
-:root[data-skin="observatory"] .question-list.sec-q-list .question-number {
+:root[data-skin="observatory"] .heatmap-meta {
+  margin-top: 8px;
+}
+
+:root[data-skin="observatory"] .activity-section .heatmap-legend {
+  padding: 3px 10px;
+  border-radius: 99px;
+  border: 1px solid var(--obs-dome-line);
+  background: var(--obs-dome-bg);
+  color: var(--obs-dome-muted);
+}
+
+:root[data-skin="observatory"] .diagnostic-concept-state strong {
+  border-left: 3px solid var(--signal);
+  font-family: var(--obs-font-serif);
+}
+
+/* ==========================================================================
+   19. Mock Exam Transit Folio (/mock & /mock/:examId)
+   ========================================================================== */
+
+:root[data-skin="observatory"] .mock-overview-page .mock-rule-grid {
+  border-top: 2.5px solid var(--obs-brass);
+  border-radius: 5px;
+}
+
+:root[data-skin="observatory"] .mock-overview-page .mock-rule-grid article {
+  border-right-style: dashed;
+}
+
+:root[data-skin="observatory"] .mock-overview-page .mock-rule-grid article strong {
+  font-family: var(--obs-font-num);
+  font-style: italic;
+  font-size: 22px;
+  color: var(--obs-brass);
+}
+
+:root[data-skin="observatory"] .mock-overview-page .review-warning {
+  border-radius: 5px;
+  border: 1px dashed color-mix(in srgb, var(--obs-brass) 52%, var(--line));
+  border-left: 3.5px solid var(--obs-brass);
+  background: color-mix(in srgb, var(--obs-brass-wash) 44%, var(--paper));
+}
+
+:root[data-skin="observatory"] .mock-overview-page .section-heading-row {
+  border-bottom: 1.5px solid color-mix(in srgb, var(--obs-brass) 52%, var(--line));
+}
+
+:root[data-skin="observatory"] .mock-history-list {
+  border-top: 2.5px solid var(--obs-brass);
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+:root[data-skin="observatory"] .mock-status-mark {
   border-radius: 50%;
+}
+
+:root[data-skin="observatory"] .mock-status-mark.completed {
+  background: var(--ok-text);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--ok-text) 55%, transparent);
+}
+
+:root[data-skin="observatory"] .mock-status-mark.in-progress {
+  background: var(--obs-brass);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--obs-brass) 55%, transparent);
+}
+
+:root[data-skin="observatory"] .mock-history-score strong {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2px;
+  padding: 2px 10px;
+  border-radius: 99px;
   border: 1px solid var(--obs-brass);
+  background: var(--obs-dome-bg);
+  color: var(--obs-dome-gold);
+  font-family: var(--obs-font-num);
+  font-style: italic;
+  font-size: 17px;
+}
+
+:root[data-skin="observatory"] .mock-history-score strong small {
+  color: var(--obs-dome-muted);
+  font-style: normal;
+}
+
+/* Mock Exam Active Session — Brass-Rimmed Sidereal Chronometer */
+:root[data-skin="observatory"] .mock-exam-topbar.rl-topbar {
+  border-bottom: 1.5px solid var(--obs-brass);
+}
+
+:root[data-skin="observatory"] .mock-exam-topbar.rl-topbar .mock-topbar-meta .mock-timer {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 3px 11px;
+  border-radius: 99px;
+  border: 1.5px solid var(--obs-brass);
+  background: var(--obs-dome-bg);
+  color: var(--obs-dome-gold);
+  font-family: var(--obs-font-mono);
+  font-size: 13.5px;
+  font-weight: 750;
+  letter-spacing: 0.04em;
+  box-shadow: 0 2px 6px rgba(8, 14, 26, 0.25);
+}
+
+:root[data-skin="observatory"] .mock-exam-topbar.rl-topbar .mock-topbar-meta .mock-timer::before {
+  content: "✦" / "";
+  font-size: 10px;
+  line-height: 1;
+  color: var(--obs-dome-nebula);
+}
+
+:root[data-skin="observatory"] .mock-exam-topbar.rl-topbar .mock-submit-btn:not(:disabled) {
+  border-color: var(--signal);
+  background: var(--obs-crimson-wash);
+  color: var(--signal-text);
+  font-family: var(--obs-font-serif);
+  font-weight: 700;
+}
+
+:root[data-skin="observatory"] .mock-exam-topbar.rl-topbar .mock-submit-btn:hover:not(:disabled) {
+  background: var(--signal);
+  color: var(--signal-ink);
+}
+
+:root[data-skin="observatory"] .mock-exam-topbar.rl-topbar .mock-status-pill {
+  border-radius: 99px;
+  font-family: var(--obs-font-serif);
+  font-weight: 700;
+}
+
+:root[data-skin="observatory"] .mock-exam-topbar.rl-topbar .mock-status-pill.completed {
+  border-color: var(--ok-text);
+  background: var(--obs-nebula-wash);
+  color: var(--ok-text);
+}
+
+:root[data-skin="observatory"] .mock-exam-topbar.rl-topbar .mock-status-pill.submitted {
+  border-color: var(--obs-brass);
   background: var(--obs-brass-wash);
-  color: var(--ink-strong);
+  color: var(--obs-brass);
+}
+
+:root[data-skin="observatory"] .mock-palette.rl-palette .palette-grid.rl-palette-grid button.done {
+  border-color: var(--ok-text);
+  background: var(--obs-nebula-wash);
+  color: var(--ok-text);
+}
+
+:root[data-skin="observatory"] .mock-palette.rl-palette .palette-grid.rl-palette-grid button.current,
+:root[data-skin="observatory"] .mock-palette.rl-palette .palette-grid.rl-palette-grid button.current.done {
+  border-color: var(--obs-brass);
+  background: var(--obs-dome-bg);
+  color: var(--obs-dome-gold);
+  box-shadow: 0 0 0 1.5px var(--paper), 0 0 0 3px var(--obs-brass);
+}
+
+:root[data-skin="observatory"] .mock-question-workspace.rl-workspace .mock-result-banner {
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  border-left: 3.5px solid var(--obs-brass);
+  background: var(--bone);
+}
+
+:root[data-skin="observatory"] .mock-question-workspace.rl-workspace .mock-result-banner.complete {
+  border-color: color-mix(in srgb, var(--ok-text) 52%, var(--line));
+  border-left-color: var(--ok-text);
+  background: var(--obs-nebula-wash);
+  color: var(--ok-text);
+}
+
+:root[data-skin="observatory"] .mock-question-workspace.rl-workspace .mock-save-notice {
+  border-radius: 4px;
+  border-left: 3.5px solid var(--ok-text);
+  background: color-mix(in srgb, var(--obs-nebula-wash) 44%, var(--paper));
+}
+
+:root[data-skin="observatory"] .mock-exam-tools.rl-tools .mock-score-facts {
+  border-radius: 4px;
+  border: 1px dashed color-mix(in srgb, var(--obs-brass) 48%, var(--line));
+  border-top: 2px solid var(--obs-brass);
+}
+
+:root[data-skin="observatory"] .mock-exam-tools.rl-tools .mock-rubric-list label {
+  border-radius: 4px;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+:root[data-skin="observatory"] .mock-exam-tools.rl-tools .mock-rubric-list label:has(input:checked) {
+  border-color: var(--ok-text);
+  background: var(--obs-nebula-wash);
+}
+
+:root[data-skin="observatory"] .mock-exam-tools.rl-tools .mock-self-score-panel blockquote {
+  border-radius: 4px;
+  border-left: 3px solid var(--obs-brass);
+  background: color-mix(in srgb, var(--obs-brass-wash) 34%, var(--paper));
+}
+
+:root[data-skin="observatory"] .mock-exam-tools.rl-tools .mock-complete-summary {
+  padding: 16px 14px;
+  border-radius: 5px;
+  border: 1px solid color-mix(in srgb, var(--obs-brass) 48%, var(--line));
+  border-top: 2.5px solid var(--ok-text);
+  background: var(--paper);
+}
+
+:root[data-skin="observatory"] .mock-exam-tools.rl-tools .mock-complete-summary > strong {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  padding: 6px 16px;
+  border-radius: 99px;
+  border: 1.5px solid var(--obs-brass);
+  background: var(--obs-dome-bg);
+  color: var(--obs-dome-gold);
+  font-family: var(--obs-font-num);
+  font-style: italic;
+  font-size: 32px;
+}
+
+:root[data-skin="observatory"] .mock-exam-tools.rl-tools .mock-complete-summary > strong small {
+  color: var(--obs-dome-muted);
+  font-style: normal;
+}
+
+/* ==========================================================================
+   20. Observatory Wings (/more), Settings (/settings), Archives (/documents) & Auth
+   ========================================================================== */
+
+:root[data-skin="observatory"] .more-grid.sec-more-grid a.sec-more-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 5px;
+  border: 1px solid var(--line);
+  border-top: 2.5px solid color-mix(in srgb, var(--obs-brass) 62%, var(--line));
+  background: var(--paper);
+  transition: border-color 150ms ease, box-shadow 160ms ease, background-color 150ms ease;
+}
+
+:root[data-skin="observatory"] .more-grid.sec-more-grid a.sec-more-card::after {
+  content: "";
+  position: absolute;
+  right: -28px;
+  bottom: -28px;
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  border: 1px dashed color-mix(in srgb, var(--obs-brass) 22%, transparent);
+  pointer-events: none;
+}
+
+:root[data-skin="observatory"] .more-grid.sec-more-grid a.sec-more-card:hover {
+  border-color: var(--obs-brass);
+  box-shadow: var(--shadow-sm);
+}
+
+:root[data-skin="observatory"] .sec-more-icon {
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--obs-brass) 45%, var(--line));
+  background: var(--obs-brass-wash);
+  color: var(--obs-brass);
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+:root[data-skin="observatory"] .more-grid.sec-more-grid a.sec-more-card:hover .sec-more-icon {
+  border-color: var(--obs-brass);
+  background: var(--obs-dome-bg);
+  color: var(--obs-dome-gold);
+}
+
+:root[data-skin="observatory"] .sec-more-arrow {
+  transition: transform 160ms var(--ease), color 150ms ease;
+}
+
+:root[data-skin="observatory"] .more-grid.sec-more-grid a.sec-more-card:hover .sec-more-arrow {
+  color: var(--obs-brass);
+  transform: translateX(3px);
+}
+
+/* Settings Folio */
+:root[data-skin="observatory"] .settings-page.sec-settings .backup-band.sec-band {
+  border-left: 3.5px solid var(--obs-brass);
+}
+
+:root[data-skin="observatory"] .settings-page.sec-settings .backup-band.sec-band.sec-band-alert {
+  border-left-color: var(--signal);
+}
+
+:root[data-skin="observatory"] .settings-page.sec-settings .sec-schema-tag {
+  border-radius: 99px;
+  border: 1px solid var(--obs-brass);
+  background: var(--obs-dome-bg);
+  color: var(--obs-dome-gold);
+  font-family: var(--obs-font-mono);
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: 0.05em;
+}
+
+:root[data-skin="observatory"] .settings-page.sec-settings .sec-account-badge {
+  border-radius: 99px;
+  border-color: var(--ok-text);
+  background: var(--obs-nebula-wash);
+  color: var(--ok-text);
+  font-family: var(--obs-font-serif);
+  font-weight: 700;
+}
+
+:root[data-skin="observatory"] .settings-page.sec-settings .study-panel {
+  border-top: 2.5px solid var(--obs-brass);
+}
+
+:root[data-skin="observatory"] .settings-page.sec-settings .storage-facts.sec-facts-list {
+  border-top: 2.5px solid var(--obs-brass);
+}
+
+:root[data-skin="observatory"] .settings-page.sec-settings .storage-facts.sec-facts-list strong {
   font-family: var(--obs-font-num);
   font-style: italic;
 }
 
-:root[data-skin="observatory"] .question-list.sec-q-list .question-number:hover:not(:disabled) {
-  background: var(--obs-brass);
-  color: var(--obs-brass-ink);
+:root[data-skin="observatory"] .study-panel.sec-auth-card {
+  position: relative;
+  overflow: hidden;
+  border-top: 2.5px solid var(--obs-brass);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Documents Archival Plate Shelf & PDF Reader Header */
+:root[data-skin="observatory"] .document-list.sec-doc-list {
+  border-top: 2.5px solid var(--obs-brass);
+  border-radius: 5px;
+}
+
+:root[data-skin="observatory"] .document-list.sec-doc-list .document-row {
+  border-bottom-style: dashed;
+  transition: background-color 140ms ease;
+}
+
+:root[data-skin="observatory"] .document-list.sec-doc-list .document-row:hover {
+  background: color-mix(in srgb, var(--obs-brass-wash) 34%, var(--paper));
+}
+
+:root[data-skin="observatory"] .sec-doc-icon {
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--obs-brass) 45%, var(--line));
+  background: var(--obs-brass-wash);
+  color: var(--obs-brass);
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+:root[data-skin="observatory"] .document-list.sec-doc-list .document-row:hover .sec-doc-icon {
+  border-color: var(--obs-brass);
+  background: var(--obs-dome-bg);
+  color: var(--obs-dome-gold);
+}
+
+:root[data-skin="observatory"] .document-list.sec-doc-list .document-row:hover .document-file-icon {
+  color: var(--obs-dome-gold);
+}
+
+:root[data-skin="observatory"] .shell-v2 .pdf-reader-header {
+  border-bottom: 1.5px solid var(--obs-brass);
+  background: var(--paper);
+}
+
+:root[data-skin="observatory"] .pdf-reader-kicker {
+  color: var(--obs-brass);
+  font-family: var(--obs-font-serif);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+:root[data-skin="observatory"] .shell-v2 .pdf-zoom-controls .secondary-command.selected {
+  border-color: var(--obs-brass);
+  background: var(--obs-dome-bg);
+  color: var(--obs-dome-gold);
+}
+
+/* ==========================================================================
+   21. Lab Exhibit Outer Frame (/lab/* — Dark .lab-exhibit-canvas Untouched)
+   ========================================================================== */
+
+:root[data-skin="observatory"] .lab-exhibit-return-bar {
+  border-radius: 5px;
+  border: 1px solid color-mix(in srgb, var(--obs-brass) 45%, var(--line));
+  border-left: 3.5px solid var(--obs-brass);
+  background: var(--paper);
+  box-shadow: var(--shadow-xs);
+}
+
+:root[data-skin="observatory"] .lab-exhibit-return-btn {
+  border-radius: 4px;
+  border: 1px solid var(--obs-brass);
+  background: var(--obs-dome-bg);
+  color: var(--obs-dome-gold);
+}
+
+:root[data-skin="observatory"] .lab-exhibit-page .lab-section-nav {
+  border-top: 2.5px solid var(--obs-brass);
+  border-radius: 5px;
+  overflow: hidden;
 }
 
 :root[data-skin="observatory"] .lab-exhibit-page .lab-section-nav a.active {
@@ -1912,6 +3560,11 @@
   color: var(--obs-dome-muted);
 }
 
+:root[data-skin="observatory"] .lab-exhibit-page .lab-tabs {
+  border-radius: 5px;
+  overflow: hidden;
+}
+
 :root[data-skin="observatory"] .lab-exhibit-page .lab-tabs button.active,
 :root[data-skin="observatory"] .lab-exhibit-page .lab-tabs a.active {
   color: var(--obs-brass);
@@ -1919,13 +3572,209 @@
   box-shadow: inset 0 -2.5px 0 var(--obs-brass);
 }
 
-:root[data-skin="observatory"] .lab-exhibit-steps .step-list li.current {
+:root[data-skin="observatory"] .lab-exhibit-notice {
+  border-radius: 5px;
+  border: 1px dashed color-mix(in srgb, var(--obs-brass) 52%, var(--line));
   border-left: 3.5px solid var(--obs-brass);
   background: color-mix(in srgb, var(--obs-brass-wash) 44%, var(--paper));
 }
 
+:root[data-skin="observatory"] .lab-exhibit-notice-badge,
+:root[data-skin="observatory"] .lab-exhibit-badge {
+  border-radius: 99px;
+  border-color: color-mix(in srgb, var(--obs-brass) 55%, var(--line));
+  background: var(--obs-brass-wash);
+  color: var(--obs-brass);
+  font-family: var(--obs-font-serif);
+  font-weight: 700;
+}
+
+:root[data-skin="observatory"] .lab-exhibit-answer-chip {
+  border-radius: 99px;
+  border: 1.5px solid var(--obs-brass);
+  background: var(--obs-dome-bg);
+  color: var(--obs-dome-gold);
+  font-family: var(--obs-font-num);
+  font-style: italic;
+}
+
+:root[data-skin="observatory"] .lab-exhibit-control-card,
+:root[data-skin="observatory"] .lab-exhibit-controls .lab-exhibit-control-card.lab-control-panel {
+  border-radius: 5px;
+  border: 1px solid var(--line);
+  border-top: 2.5px solid var(--obs-brass);
+  background: var(--paper);
+  box-shadow: var(--shadow-xs);
+}
+
+:root[data-skin="observatory"] .lab-exhibit-card-head {
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--line);
+}
+
+:root[data-skin="observatory"] .lab-exhibit-header .lab-exhibit-keycap:not(:disabled),
+:root[data-skin="observatory"] .lab-exhibit-notice .lab-exhibit-keycap:not(:disabled),
+:root[data-skin="observatory"] .lab-exhibit-controls .lab-exhibit-keycap:not(:disabled),
+:root[data-skin="observatory"] .lab-exhibit-footer .lab-exhibit-keycap:not(:disabled) {
+  border-radius: 4px;
+  border: 1px solid color-mix(in srgb, var(--obs-brass) 45%, var(--line));
+  background: var(--bone);
+  color: var(--ink-strong);
+  font-family: var(--obs-font-serif);
+  font-weight: 700;
+}
+
+:root[data-skin="observatory"] .lab-exhibit-header .lab-exhibit-keycap:hover:not(:disabled),
+:root[data-skin="observatory"] .lab-exhibit-notice .lab-exhibit-keycap:hover:not(:disabled),
+:root[data-skin="observatory"] .lab-exhibit-controls .lab-exhibit-keycap:hover:not(:disabled),
+:root[data-skin="observatory"] .lab-exhibit-footer .lab-exhibit-keycap:hover:not(:disabled) {
+  border-color: var(--obs-brass);
+  background: var(--obs-brass-wash);
+  color: var(--obs-brass);
+}
+
+:root[data-skin="observatory"] .rollout-options .lab-exhibit-keycap[aria-pressed="true"],
+:root[data-skin="observatory"] .rollout-options .lab-exhibit-keycap[aria-pressed="true"]:hover {
+  border-color: var(--obs-brass);
+  background: var(--obs-dome-bg);
+  color: var(--obs-dome-gold);
+  box-shadow: inset 0 -2px 0 var(--obs-dome-gold);
+}
+
+:root[data-skin="observatory"] .lab-exhibit-controls .pipeline-forwarding-toggle.active {
+  border-color: var(--ok-text);
+  background: var(--obs-nebula-wash);
+  color: var(--ok-text);
+}
+
+:root[data-skin="observatory"] .lab-exhibit-controls .segmented-control button.active,
+:root[data-skin="observatory"] .pipeline-mode-shell .segmented-control button.active {
+  background: var(--obs-dome-bg);
+  color: var(--obs-dome-ink);
+  box-shadow: inset 0 -2.5px 0 var(--obs-dome-gold);
+}
+
+:root[data-skin="observatory"] .lab-exhibit-equation,
+:root[data-skin="observatory"] .lab-exhibit-metrics,
+:root[data-skin="observatory"] .lab-exhibit-controls .datapath-instruction-summary,
+:root[data-skin="observatory"] .lab-exhibit-controls .pipeline-clock-result {
+  border-radius: 4px;
+  border: 1px dashed var(--line);
+  background: var(--bone);
+}
+
+:root[data-skin="observatory"] .lab-exhibit-status .lab-exhibit-status-card {
+  border-radius: 5px;
+  border-left: 3.5px solid var(--ok-text);
+  background: color-mix(in srgb, var(--obs-nebula-wash) 26%, var(--paper));
+}
+
+:root[data-skin="observatory"] .lab-exhibit-status .lab-exhibit-status-card[data-event-outcome="blocked"] {
+  border-left-color: var(--signal);
+  background: color-mix(in srgb, var(--obs-crimson-wash) 34%, var(--paper));
+}
+
+:root[data-skin="observatory"] .lab-exhibit-status .lab-exhibit-status-card[data-event-outcome="woken"],
+:root[data-skin="observatory"] .lab-exhibit-status .lab-exhibit-status-card.cache-outcome-row[data-event-outcome="miss"] {
+  border-left-color: var(--obs-brass);
+  background: color-mix(in srgb, var(--obs-brass-wash) 36%, var(--paper));
+}
+
+/* Lab Step Explorer: Celestial Ephemeris Step Log */
+:root[data-skin="observatory"] .lab-exhibit-steps .step-explorer {
+  border-radius: 5px;
+  border: 1px solid var(--line);
+  border-top: 2.5px solid var(--obs-brass);
+  background: var(--paper);
+}
+
+:root[data-skin="observatory"] .lab-exhibit-steps .step-controls .icon-command:not(:disabled) {
+  border-radius: 4px;
+  border: 1px solid color-mix(in srgb, var(--obs-brass) 42%, var(--line));
+  background: var(--bone);
+}
+
+:root[data-skin="observatory"] .lab-exhibit-steps .step-controls .icon-command:hover:not(:disabled) {
+  border-color: var(--obs-brass);
+  background: var(--obs-brass-wash);
+  color: var(--obs-brass);
+}
+
+:root[data-skin="observatory"] .lab-exhibit-steps .step-list li > span {
+  font-family: var(--obs-font-num);
+  font-style: italic;
+  font-weight: 700;
+}
+
+:root[data-skin="observatory"] .lab-exhibit-steps .step-list li.current {
+  border-color: color-mix(in srgb, var(--obs-brass) 45%, var(--line));
+  border-left: 3.5px solid var(--obs-brass);
+  background: color-mix(in srgb, var(--obs-brass-wash) 44%, var(--paper));
+}
+
+:root[data-skin="observatory"] .lab-exhibit-steps .step-list li.current > span {
+  color: var(--obs-brass);
+}
+
+/* Lab Footer Outer Cards */
+:root[data-skin="observatory"] .lab-exhibit-footer .lab-exhibit-table-card,
+:root[data-skin="observatory"] .lab-exhibit-footer .pipeline-event-panel,
+:root[data-skin="observatory"] .lab-exhibit-footer .pipeline-state-panel,
+:root[data-skin="observatory"] .lab-exhibit-footer .lab-exhibit-note-card {
+  border-radius: 5px;
+  border-top: 2px solid color-mix(in srgb, var(--obs-brass) 62%, var(--line));
+  box-shadow: var(--shadow-xs);
+}
+
+:root[data-skin="observatory"] .lab-exhibit-footer .cache-access-timeline button.active {
+  border-color: var(--obs-brass);
+  box-shadow: inset 3.5px 0 0 var(--obs-brass);
+}
+
 /* ==========================================================================
-   14. Responsive Breakpoints (<= 1079px & <= 760px)
+   22. Celestial Secondary Micro-Animations & Reduced Motion Guard
+   ========================================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-skin="observatory"] .question-list.sec-q-list .question-row:hover .question-number:not(:disabled) {
+    transform: scale(1.06);
+  }
+
+  :root[data-skin="observatory"] .mock-exam-topbar.rl-topbar .mock-topbar-meta .mock-timer::before {
+    animation: obs-sidereal-twinkle 2.2s ease-in-out infinite;
+  }
+}
+
+@keyframes obs-sidereal-twinkle {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.42;
+    transform: scale(0.82);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-skin="observatory"] .obs-astrolabe-emblem,
+  :root[data-skin="observatory"] .question-list.sec-q-list .question-row:hover .question-number,
+  :root[data-skin="observatory"] .knowledge-page .register-cells button.bit:hover,
+  :root[data-skin="observatory"] .heatmap span:hover,
+  :root[data-skin="observatory"] .more-grid.sec-more-grid a.sec-more-card:hover .sec-more-arrow,
+  :root[data-skin="observatory"] .knowledge-page .knowledge-detail-panel .evidence-question-list a:hover {
+    transform: none;
+    transition: none;
+  }
+
+  :root[data-skin="observatory"] .obs-shooting-star--echo,
+  :root[data-skin="observatory"] .mock-exam-topbar.rl-topbar .mock-topbar-meta .mock-timer::before {
+    animation: none;
+  }
+}
+
+/* ==========================================================================
+   23. Responsive Breakpoints (<= 1079px & <= 760px / 390px)
    ========================================================================== */
 
 @media (max-width: 1079px) {
@@ -1939,6 +3788,14 @@
 @media (max-width: 760px) {
   :root[data-skin="observatory"] .page.today-page.is-observatory {
     padding: 16px 14px 32px;
+  }
+
+  :root[data-skin="observatory"] .sec-header,
+  :root[data-skin="observatory"] .knowledge-page .today-hero,
+  :root[data-skin="observatory"] .mock-overview-page .mock-page-header,
+  :root[data-skin="observatory"] .rl-card-header,
+  :root[data-skin="observatory"] .lab-exhibit-header {
+    padding: 14px 14px 14px;
   }
 
   :root[data-skin="observatory"] .obs-skybar {
@@ -1987,6 +3844,37 @@
   :root[data-skin="observatory"] .almanac-bead {
     width: 17px;
     height: 17px;
+  }
+
+  :root[data-skin="observatory"] .knowledge-graph-panel {
+    padding: 16px 12px 14px;
+  }
+
+  :root[data-skin="observatory"] .knowledge-page .register-cells {
+    padding: 10px;
+  }
+
+  :root[data-skin="observatory"] .knowledge-page .knowledge-detail-panel.is-drawer-open {
+    border-radius: 10px 10px 0 0;
+    border-top: 2.5px solid var(--obs-brass);
+    box-shadow: var(--shadow-md);
+  }
+
+  :root[data-skin="observatory"] .knowledge-page .concept-article {
+    padding: 18px 14px;
+  }
+
+  :root[data-skin="observatory"] .diagnostic-filters {
+    padding: 12px;
+  }
+
+  :root[data-skin="observatory"] .activity-section .heatmap {
+    padding: 10px;
+  }
+
+  :root[data-skin="observatory"] .mock-exam-topbar.rl-topbar .mock-topbar-meta .mock-timer {
+    padding: 2px 8px;
+    font-size: 12px;
   }
 
   :root[data-skin="observatory"] .shell-v2 .mobile-nav {

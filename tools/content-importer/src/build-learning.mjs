@@ -2,7 +2,7 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { computeLearningPackHash, parseLearningPack } from '@408os/content-schema';
-import { concepts, prefixes } from '../../../content/learning/catalog.mjs';
+import { concepts } from '../../../content/learning/catalog.mjs';
 import { articleDrafts } from '../../../content/learning/articles.mjs';
 import { buildMemberDraft } from './member-learning-draft.mjs';
 
