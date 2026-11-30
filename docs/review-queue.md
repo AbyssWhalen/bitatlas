@@ -1,6 +1,6 @@
 # 人工复核队列（review queue）
 
-更新日期：2026-11-29。基线数据：17 套题包、799 道题（2009–2025），学习包 `2026.11.26.1`（156 张记忆卡、47 篇短讲解、799 条概念映射、80 条补充解析、1 条勘误）。
+更新日期：2026-11-30。基线数据：17 套题包、799 道题（2009–2025），学习包 `2026.11.26.1`（156 张记忆卡、47 篇短讲解、799 条概念映射、80 条补充解析、1 条勘误）。
 
 ## 用途与规则
 
@@ -16,24 +16,24 @@
 | 编号 | 对象 | 要核什么 | 证据位置 | 当前状态 | 引入来源 |
 | --- | --- | --- | --- | --- | --- |
 | R1-1 | cn408-2009 全部 47 题 | 逐题核对题干、选项、解析与原卷扫描件 | [逐题来源页与结论](2009-source-audit-2026-10-04.md)；[审核决定](review-results/2026-11-29-cn408-2009.md) | 已解决：维护者采纳 47/47 来源核对，仅 `2009.0-draft.3` 整包有效状态为 verified | Codex 2026-10-04/05（0c5a03c）；维护者决定 2026-11-29，本地未提交 |
-| R1-2 | cn408-2022-q17 | DRAM 地址引脚数解析：来源解析把内存条总字节地址位数（512MB=2^29B → 29 位）当成单片 DRAM 地址引脚数，单片 8192×8192×8（行列复用 13+13）应为 13 根；两种口径均不含答案选项 C(26)，需对原答案页人工确认 | docs/content-quality-backlog.md（P2 未解项）；docs/learning/article-drafts-2026-11-25.md | 题包保留原文；第一批讲解草稿已在 doubts 标出来源异常并排除该题，讲解与卡片均不引用 | docs/content-quality-backlog.md、docs/learning/article-drafts-2026-11-25.md |
+| R1-2 | cn408-2022-q17 | DRAM 地址引脚数解析：来源解析把内存条总字节地址位数（512MB=2^29B → 29 位）当成单片 DRAM 地址引脚数，单片 8192×8192×8（行列复用 13+13）应为 13 根；两种口径均不含答案选项 C(26)，需对原答案页人工确认 | docs/content-quality-backlog.md（P2 未解项）；docs/learning/article-drafts-2026-11-25.md | R1-17 已处理，29 位整条字节地址、26 位单片地址、13 根复用引脚已核准，见 [review-results/2026-11-30-member-drafts.md](review-results/2026-11-30-member-drafts.md) | docs/content-quality-backlog.md、docs/learning/article-drafts-2026-11-25.md |
 | R1-3 | cn408-2023-q40 | 解析称 IPv6 与 IPv4 地址空间"相差 64 位/2^64"是否为原资料错误；正确口径应为 128−32=96 位、2^96；核对勘误的地址位数之差、理论地址空间之比、原段引文和答案卷定位 | `cn408-2023/source/answers-11.jpg`（PDF page 11; answer 40）；docs/content-quality-backlog.md（P2）；勘误 `erratum:cn408-2023-q40`（私有输入 `output/supplements-release/input.json`；题版 2023.0-draft.2，段 q40-analysis，答案卷第 11 页） | 已发布勘误，待复核勘误内容；题包原文未改，答案键 D 与审核状态不变 | docs/content-quality-backlog.md、docs/learning/supplements-release-2026-11-25.md、提交 6b497ef |
 | R1-4 | 2024/2025 年 80 道选择题（各 40） | 逐题补写解析；2024、2025 年各 40 条补充解析已上线（批次见 R1-15、R1-16） | docs/learning/missing-explanations-2026-11-25.tsv（逐题概念对应）；docs/learning/question-supplements-design-2026-11-25.md（补充方案）；docs/learning/supplements-release-2026-11-25.md | 80 条均已上线（学习包 2026.11.26.1），needs-review，待复核 | docs/content-quality-backlog.md、README.md、docs/learning/supplements-release-2026-11-25.md |
-| R1-5 | cn408-2023-q05 | 来源解析文字错误：后序序列 `f, d, b, e, c, a` 中结点 `e` 左子树 2 结点（f, d）、右子树 1 结点（b），解析第 4 句误写"`fdb` 属于左子树，`e` 属于右子树" | docs/learning/article-drafts-2026-11-25-b.md"本轮新发现的题包题干与解析错误汇总" | 草稿已规避；供评估记入内容质量清单 | docs/learning/article-drafts-2026-11-25-b.md |
-| R1-6 | cn408-2016-q27 | 来源解析概念错误：TSL 自旋锁退出临界区执行 `lock=FALSE` 时，解析写"会负责唤醒处于就绪状态的进程"；唤醒只针对阻塞态进程，解锁只是普通写内存 | docs/learning/article-drafts-2026-11-25-b.md"本轮新发现的题包题干与解析错误汇总" | 同上 | docs/learning/article-drafts-2026-11-25-b.md |
-| R1-7 | cn408-2013-q42 | 题干漏小数点：4 元素折半查找成功 ASL 应为 `2.2`，题包题干误作"平均查找长度为 22" | docs/learning/article-drafts-2026-11-25-b.md"本轮新发现的题包题干与解析错误汇总" | 同上 | docs/learning/article-drafts-2026-11-25-b.md |
-| R1-8 | cn408-2017-q40 | 来源解析漏判关键错点：TCP 20 是服务器端数据端口而非客户端端口，原解析仅讨论主动/被动模式，漏指端口所属端写反 | docs/learning/article-drafts-2026-11-25-b.md"本轮新发现的题包题干与解析错误汇总" | 同上 | docs/learning/article-drafts-2026-11-25-b.md |
-| R1-9 | cn408-2020-q25 与 cn408-2022-q31 | 跨题解析口径冲突："保存 PSW"的职责归属（中断服务程序 vs CPU）两题解析说法不一致 | docs/learning/article-drafts-2026-11-25-b.md"本轮新发现的题包题干与解析错误汇总" | 同上 | docs/learning/article-drafts-2026-11-25-b.md |
-| R1-10 | cn408-2013-q44 | 解析将无符号数减法借位口语化写成"相减结果为负数" | docs/learning/article-drafts-2026-11-25-b.md"本轮新发现的题包题干与解析错误汇总" | 同上 | docs/learning/article-drafts-2026-11-25-b.md |
-| R1-11 | cn408-2013-q41 | 开头串行噪声（已知） | docs/learning/article-drafts-2026-11-25-b.md"本轮新发现的题包题干与解析错误汇总" | 已知，未处理 | docs/learning/article-drafts-2026-11-25-b.md |
-| R1-12 | cn408-2016-q20 | 解析末句"控制信号即指 PC 中的内容"疑为明显笔误 | docs/learning/article-drafts-2026-11-25.md | 草稿已排除该题、不引用该表述；待人工复核 | docs/learning/article-drafts-2026-11-25.md |
-| R1-13 | 2019/2021/2024/2025 年 OCR 恢复解析 | I/O 误作 VO、帧误作顿、页码碎片、全半角标点等 OCR 噪声逐处核对 | docs/content-quality-backlog.md（P3） | 未处理 | docs/content-quality-backlog.md |
+| R1-5 | cn408-2023-q05 | 来源解析文字错误：后序序列 `f, d, b, e, c, a` 中结点 `e` 左子树 2 结点（f, d）、右子树 1 结点（b），解析第 4 句误写"`fdb` 属于左子树，`e` 属于右子树" | docs/learning/article-drafts-2026-11-25-b.md"本轮新发现的题包题干与解析错误汇总" | R1-17 已处理，fd 与 b 的子树划分已核准，见 [review-results/2026-11-30-member-drafts.md](review-results/2026-11-30-member-drafts.md) | docs/learning/article-drafts-2026-11-25-b.md |
+| R1-6 | cn408-2016-q27 | 来源解析概念错误：TSL 自旋锁退出临界区执行 `lock=FALSE` 时，解析写"会负责唤醒处于就绪状态的进程"；唤醒只针对阻塞态进程，解锁只是普通写内存 | docs/learning/article-drafts-2026-11-25-b.md"本轮新发现的题包题干与解析错误汇总" | R1-17 已处理，TSL 释放与自旋说明已核准，见 [review-results/2026-11-30-member-drafts.md](review-results/2026-11-30-member-drafts.md) | docs/learning/article-drafts-2026-11-25-b.md |
+| R1-7 | cn408-2013-q42 | 题干漏小数点：4 元素折半查找成功 ASL 应为 `2.2`，题包题干误作"平均查找长度为 22" | docs/learning/article-drafts-2026-11-25-b.md"本轮新发现的题包题干与解析错误汇总" | R1-17 已处理，题图 22 应为 2.2；顺查 2.1，见 [review-results/2026-11-30-member-drafts.md](review-results/2026-11-30-member-drafts.md) | docs/learning/article-drafts-2026-11-25-b.md |
+| R1-8 | cn408-2017-q40 | 来源解析漏判关键错点：TCP 20 是服务器端数据端口而非客户端端口，原解析仅讨论主动/被动模式，漏指端口所属端写反 | docs/learning/article-drafts-2026-11-25-b.md"本轮新发现的题包题干与解析错误汇总" | R1-17 已处理，主动模式服务器默认数据端口 20 已核准，见 [review-results/2026-11-30-member-drafts.md](review-results/2026-11-30-member-drafts.md) | docs/learning/article-drafts-2026-11-25-b.md |
+| R1-9 | cn408-2020-q25 与 cn408-2022-q31 | 跨题解析口径冲突："保存 PSW"的职责归属（中断服务程序 vs CPU）两题解析说法不一致 | docs/learning/article-drafts-2026-11-25-b.md"本轮新发现的题包题干与解析错误汇总" | R1-17 已处理，2020 Q25 增澄清；2022 Q31 按本题模型成立，不增勘误，见 [review-results/2026-11-30-member-drafts.md](review-results/2026-11-30-member-drafts.md) | docs/learning/article-drafts-2026-11-25-b.md |
+| R1-10 | cn408-2013-q44 | 解析将无符号数减法借位口语化写成"相减结果为负数" | docs/learning/article-drafts-2026-11-25-b.md"本轮新发现的题包题干与解析错误汇总" | R1-17 已处理，无符号比较使用 CF、ZF 已核准，见 [review-results/2026-11-30-member-drafts.md](review-results/2026-11-30-member-drafts.md) | docs/learning/article-drafts-2026-11-25-b.md |
+| R1-11 | cn408-2013-q41 | 开头串行噪声（已知） | docs/learning/article-drafts-2026-11-25-b.md"本轮新发现的题包题干与解析错误汇总" | R1-17 已处理，前题图签及投票计数已核准，见 [review-results/2026-11-30-member-drafts.md](review-results/2026-11-30-member-drafts.md) | docs/learning/article-drafts-2026-11-25-b.md |
+| R1-12 | cn408-2016-q20 | 解析末句"控制信号即指 PC 中的内容"疑为明显笔误 | docs/learning/article-drafts-2026-11-25.md | R1-17 已处理，PC 与控制信号的区分已核准，见 [review-results/2026-11-30-member-drafts.md](review-results/2026-11-30-member-drafts.md) | docs/learning/article-drafts-2026-11-25.md |
+| R1-13 | 2019/2021/2024/2025 年 OCR 恢复解析 | I/O 误作 VO、帧误作顿、页码碎片、全半角标点等 OCR 噪声逐处核对 | docs/content-quality-backlog.md（P3） | R1-18 已处理本批四卷 23 道命中题，22 条清读已核准，2021 Q44 为虚页号误报，见 [review-results/2026-11-30-member-drafts.md](review-results/2026-11-30-member-drafts.md) | docs/content-quality-backlog.md |
 | R1-14 | 全部题干配图 | 配图为整页扫描原图、未裁切定位，是否影响判读 | docs/content-quality-backlog.md（P3） | 未处理 | docs/content-quality-backlog.md |
 | R1-15（批次） | 2024 年 40 条补充解析（Q01–Q40，摩卡编写） | 逐条核对答案、逐题推导、干扰项及页码；Q20 核带宽计算口径，Q36 核来源卷时间单位错印；组长已抽查 Q05、Q12 | 私有输入 `output/supplements-release/input.json` 的 40 条 supplement（各自绑定题页和答案总表第 1 页）；草稿 `content/learning/drafts/supplements-2024-draft-2026-11-25.mjs`；草稿说明 `docs/learning/supplements-2024-draft-2026-11-25.md` | 已上线（学习包 2026.11.25.5），needs-review，待独立 AI 复核 | docs/learning/supplements-release-2026-11-25.md、提交 6b497ef |
 | R1-16（批次） | 2025 年 40 条补充解析（Q01–Q40，拿铁编写） | 逐条核对答案、推导和干扰项辨析；6 条 doubts 重点核：Q12、Q13、Q33 的上标在题包被展平，Q20 的 MT/s 口径，Q36 的 DHCPREQUEST yiaddr，Q37 的端口转换与 UDP 校验惯例；组长已抽查 Q07、Q23、Q38 | 草稿 `content/learning/drafts/supplements-2025-draft-2026-11-26.mjs`（与上线内容相同，每条带 sources 与 doubts）；草稿说明 `docs/learning/supplements-2025-draft-2026-11-26.md`；答案总表 `apps/web/public/content/cn408-2025/source/answers-1.jpg` | 已上线（学习包 2026.11.26.1），needs-review，待独立 AI 复核 | docs/learning/supplements-release-2026-11-26.md、提交 ebd3357 |
 
-| R1-17 | R1-2、R1-5～R1-12 所列 10 题 | 对照原图与推导；9 条新勘误，2022 Q31 原解析可成立、不增条。2013 Q42 改的是题干数字，借答案段定位；PSW 不作跨架构断言 | [逐题页码与结论](learning/member-drafts-2026-11-30.md)；`content/learning/drafts/errata-2026-11-30.mjs` 的 `sourceNotes` | 本地草稿 needs-review，未发布 | GPT 实施会话，2026-11-30，未提交 |
-| R1-18 | R1-13 的 2019/2021/2024/2025 四卷 | 22 条 OCR 清读，用逐题原图核字符、数值与图表，不把检出标点都当错误 | [扫描范围和逐题页码](learning/member-drafts-2026-11-30.md)；同一草稿文件 `ocrNotes` | 本地草稿 needs-review，未发布 | GPT 实施会话，2026-11-30，未提交 |
+| R1-17 | R1-2、R1-5～R1-12 所列 10 题 | 对照原图与推导；9 条新勘误，2022 Q31 原解析可成立、不增条。2013 Q42 改的是题干数字，借答案段定位；PSW 不作跨架构断言 | [逐题页码与结论](learning/member-drafts-2026-11-30.md)；`content/learning/drafts/errata-2026-11-30.mjs` 的 `sourceNotes` | 8 条通过，1 条修正通过；2022 Q31 不增勘误。本地候选可升格，字段仍为 needs-review | 作者 GPT，`86bff55`。GPT-6.2 Astra T3 子会话独立复核完成，见 [review-results/2026-11-30-member-drafts.md](review-results/2026-11-30-member-drafts.md) |
+| R1-18 | R1-13 的 2019/2021/2024/2025 四卷 | 22 条 OCR 清读，用逐题原图核字符、数值与图表，不把检出标点都当错误 | [扫描范围和逐题页码](learning/member-drafts-2026-11-30.md)；同一草稿文件 `ocrNotes` | 14 条通过，8 条修正通过；2021 Q44 为误报。本地候选可升格，字段仍为 needs-review | 作者 GPT，`86bff55`。GPT-6.2 Astra T3 子会话独立复核完成，见 [review-results/2026-11-30-member-drafts.md](review-results/2026-11-30-member-drafts.md) |
 
 ## 二、答案键
 
@@ -57,9 +57,9 @@
 | R4-2 | 第一批 12 篇（已并入，学习包 2026.11.25.3，共 32 篇） | 逐篇核对正文、示例与依据题；10 条存疑逐项确认；7 个 labPath 已随学习包 2026.11.25.5 恢复实验链接并升版 | docs/learning/article-drafts-2026-11-25.md；发布记录 docs/learning/article-release-2026-11-25.md、docs/learning/supplements-release-2026-11-25.md | 已发布，needs-review | docs/learning/article-release-2026-11-25.md |
 | R4-3 | 第二批 15 篇（已随学习包 2026.11.25.5 上线） | 逐篇核对例题、推导、引用题面和实验链接；逐条处理草稿 doubts（10 篇含存疑说明共 12 条） | docs/learning/article-drafts-2026-11-25-b.md；草稿 content/learning/drafts/articles-draft-2026-11-25-b.mjs；发布记录 docs/learning/supplements-release-2026-11-25.md | 已发布，待复核；组长已验收草稿 | docs/learning/article-drafts-2026-11-25-b.md、docs/learning/supplements-release-2026-11-25.md、提交 6b497ef |
 
-| R4-4 | 数据结构 16 篇 | 核对例题、边界、来源映射，特别是 KMP 下标和外部归并两种模型 | `content/learning/drafts/articles-2026-11-30-ds.mjs`；每篇第 2 列为依据题，生成包 article.sources 有题版与页码 | 本地草稿 needs-review | GPT 实施会话，2026-11-30，未提交 |
-| R4-5 | 组成原理 9 篇、操作系统 9 篇 | 核对计时单位、管程语义、寻道等距规则与原题适用条件 | `content/learning/drafts/articles-2026-11-30-systems.mjs`；来源同上 | 本地草稿 needs-review | GPT 实施会话，2026-11-30，未提交 |
-| R4-6 | 计算机网络 21 篇 | 核对协议分层和示例；重点检查 2012 Q33 新增的 PPP 次映射、2025 Q47 仅支持安全背景而非认证原理 | `content/learning/drafts/articles-2026-11-30-network.mjs`；[外部依据和证据边界](learning/member-drafts-2026-11-30.md) | 本地草稿 needs-review | GPT 实施会话，2026-11-30，未提交 |
+| R4-4 | 数据结构 16 篇 | 核对例题、边界、来源映射，特别是 KMP 下标和外部归并两种模型 | `content/learning/drafts/articles-2026-11-30-ds.mjs`；每篇第 2 列为依据题，生成包 article.sources 有题版与页码 | 13 篇通过，3 篇修正通过。本地候选可升格，字段仍为 needs-review | 作者 GPT，`86bff55`。GPT-6.2 Astra T3 子会话独立复核完成，见 [review-results/2026-11-30-member-drafts.md](review-results/2026-11-30-member-drafts.md) |
+| R4-5 | 组成原理 9 篇、操作系统 9 篇 | 核对计时单位、管程语义、寻道等距规则与原题适用条件 | `content/learning/drafts/articles-2026-11-30-systems.mjs`；来源同上 | 16 篇通过，2 篇修正通过。本地候选可升格，字段仍为 needs-review | 作者 GPT，`86bff55`。GPT-6.2 Astra T3 子会话独立复核完成，见 [review-results/2026-11-30-member-drafts.md](review-results/2026-11-30-member-drafts.md) |
+| R4-6 | 计算机网络 21 篇 | 核对协议分层和示例；重点检查 2012 Q33 新增的 PPP 次映射、2025 Q47 仅支持安全背景而非认证原理 | `content/learning/drafts/articles-2026-11-30-network.mjs`；[外部依据和证据边界](learning/member-drafts-2026-11-30.md) | 16 篇通过，5 篇修正通过。本地候选可升格，字段仍为 needs-review | 作者 GPT，`86bff55`。GPT-6.2 Astra T3 子会话独立复核完成，见 [review-results/2026-11-30-member-drafts.md](review-results/2026-11-30-member-drafts.md) |
 
 ## 五、概念映射
 
