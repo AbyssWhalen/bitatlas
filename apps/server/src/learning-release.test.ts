@@ -8,7 +8,8 @@ import { advanceReviewSession, replayCardSchedule, type CardReviewEvent, type Da
 import { createApp } from './app';
 
 it('publishes added cards without changing saved plans or scores, and retains withdrawn card evidence after rollback', async () => {
-  const candidate = parseLearningPack(JSON.parse(readFileSync('apps/web/public/content/learning.json', 'utf8')));
+  // Frozen copy of static pack 2026.11.25.3 (before the 2026-11-30 card review) keeps this historical release exact.
+  const candidate = parseLearningPack(JSON.parse(readFileSync('tests/fixtures/learning-2026-11-25-3.json', 'utf8')));
   // Reconstruct the exact historical 156-card release exercised by this upgrade/rollback test.
   candidate.articles = candidate.articles!.filter((article) => ['2026.11.20.1', '2026.11.25.1'].includes(article.version));
   candidate.version = '2026.11.25.1';

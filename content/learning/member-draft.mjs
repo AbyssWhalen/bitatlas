@@ -16,7 +16,9 @@ export const previousErratum = { questionId: 'cn408-2023-q40', questionContentVe
   version: '2026.11.25.1', originalExcerpt: '二者相差了 64 位', roles: ['answer'],
   text: 'IPv6 地址长 128 位，IPv4 地址长 32 位，相差 96 位。完整理论地址空间的大小之比为 2¹²⁸ / 2³² = 2⁹⁶。答案 D。' };
 
-export const memberDraftVersion = '2026.11.30.1';
+// 2026.11.30.2 is taken by the rollback pack published with 2026.11.30.1.
+export const memberDraftVersion = '2026.11.30.3';
+export const memberCreatedAt = '2026-11-30T05:30:00.000Z';
 export const memberArticles = [dataStructures, systems, networks].flatMap((batch, index) => batch.map(
   ([conceptId, references, explanation, workedExample, commonMistake]) => ({ conceptId, version: `2026.11.30.${index + 1}`,
     explanation, workedExample, commonMistake, sourceQuestionIds: references.split(' ').map((key) => `cn408-${key}`) })));
@@ -24,6 +26,6 @@ const lockedVersions = { 2013: '2013.0-draft.2', 2016: '2016.0-draft.2', 2017: '
   2020: '2020.0-draft.2', 2021: '2021.0-draft.2', 2022: '2022.0-draft.2', 2023: '2023.0-draft.2',
   2024: '2024.0-draft.2', 2025: '2025.0-draft.2' };
 export const memberErrata = [...sourceNotes, ...ocrNotes].map(([key, originalExcerpt, text]) => ({
-  questionId: `cn408-${key}`, questionContentVersion: lockedVersions[key.slice(0, 4)], version: memberDraftVersion,
+  questionId: `cn408-${key}`, questionContentVersion: lockedVersions[key.slice(0, 4)], version: '2026.11.30.1',
   originalExcerpt, text, roles: ['answer', 'question'],
 }));

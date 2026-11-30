@@ -29,8 +29,8 @@
 | R1-12 | cn408-2016-q20 | 解析末句"控制信号即指 PC 中的内容"疑为明显笔误 | docs/learning/article-drafts-2026-11-25.md | R1-17 已处理，PC 与控制信号的区分已核准，见 [review-results/2026-11-30-member-drafts.md](review-results/2026-11-30-member-drafts.md) | docs/learning/article-drafts-2026-11-25.md |
 | R1-13 | 2019/2021/2024/2025 年 OCR 恢复解析 | I/O 误作 VO、帧误作顿、页码碎片、全半角标点等 OCR 噪声逐处核对 | docs/content-quality-backlog.md（P3） | R1-18 已处理本批四卷 23 道命中题，22 条清读已核准，2021 Q44 为虚页号误报，见 [review-results/2026-11-30-member-drafts.md](review-results/2026-11-30-member-drafts.md) | docs/content-quality-backlog.md |
 | R1-14 | 全部题干配图 | 配图为整页扫描原图、未裁切定位，是否影响判读 | docs/content-quality-backlog.md（P3） | 未处理 | docs/content-quality-backlog.md |
-| R1-15（批次） | 2024 年 40 条补充解析（Q01–Q40，摩卡编写） | 逐条核对答案、逐题推导、干扰项及页码；Q20 核带宽计算口径，Q36 核来源卷时间单位错印；组长已抽查 Q05、Q12 | 私有输入 `output/supplements-release/input.json` 的 40 条 supplement（各自绑定题页和答案总表第 1 页）；草稿 `content/learning/drafts/supplements-2024-draft-2026-11-25.mjs`；草稿说明 `docs/learning/supplements-2024-draft-2026-11-25.md` | 已上线（学习包 2026.11.25.5），needs-review，待独立 AI 复核 | docs/learning/supplements-release-2026-11-25.md、提交 6b497ef |
-| R1-16（批次） | 2025 年 40 条补充解析（Q01–Q40，拿铁编写） | 逐条核对答案、推导和干扰项辨析；6 条 doubts 重点核：Q12、Q13、Q33 的上标在题包被展平，Q20 的 MT/s 口径，Q36 的 DHCPREQUEST yiaddr，Q37 的端口转换与 UDP 校验惯例；组长已抽查 Q07、Q23、Q38 | 草稿 `content/learning/drafts/supplements-2025-draft-2026-11-26.mjs`（与上线内容相同，每条带 sources 与 doubts）；草稿说明 `docs/learning/supplements-2025-draft-2026-11-26.md`；答案总表 `apps/web/public/content/cn408-2025/source/answers-1.jpg` | 已上线（学习包 2026.11.26.1），needs-review，待独立 AI 复核 | docs/learning/supplements-release-2026-11-26.md、提交 ebd3357 |
+| R1-15（批次） | 2024 年 40 条补充解析（Q01–Q40，摩卡编写） | 逐条核对答案、逐题推导、干扰项及页码；Q20 核带宽计算口径，Q36 核来源卷时间单位错印；组长已抽查 Q05、Q12 | 私有输入 `output/supplements-release/input.json` 的 40 条 supplement（各自绑定题页和答案总表第 1 页）；草稿 `content/learning/drafts/supplements-2024-draft-2026-11-25.mjs`；草稿说明 `docs/learning/supplements-2024-draft-2026-11-25.md` | 独立复核完成，见 [review-results/2026-11-30-supplements-2024-2025.md](review-results/2026-11-30-supplements-2024-2025.md)。25 条通过，15 条草稿已修正，0 条存疑。成员包旧版摘要校验阻塞，待组长整合。 | docs/learning/supplements-release-2026-11-25.md、提交 6b497ef |
+| R1-16（批次） | 2025 年 40 条补充解析（Q01–Q40，拿铁编写） | 逐条核对答案、推导和干扰项辨析；6 条 doubts 重点核：Q12、Q13、Q33 的上标在题包被展平，Q20 的 MT/s 口径，Q36 的 DHCPREQUEST yiaddr，Q37 的端口转换与 UDP 校验惯例；组长已抽查 Q07、Q23、Q38 | 草稿 `content/learning/drafts/supplements-2025-draft-2026-11-26.mjs`（每条带 sources 与 doubts）；草稿说明 `docs/learning/supplements-2025-draft-2026-11-26.md`；答案总表 `apps/web/public/content/cn408-2025/source/answers-1.jpg` | 独立复核完成，见 [review-results/2026-11-30-supplements-2024-2025.md](review-results/2026-11-30-supplements-2024-2025.md)。38 条通过，2 条草稿已修正，0 条存疑。成员包旧版摘要校验阻塞，待组长整合。 | docs/learning/supplements-release-2026-11-26.md、提交 ebd3357 |
 
 | R1-17 | R1-2、R1-5～R1-12 所列 10 题 | 对照原图与推导；9 条新勘误，2022 Q31 原解析可成立、不增条。2013 Q42 改的是题干数字，借答案段定位；PSW 不作跨架构断言 | [逐题页码与结论](learning/member-drafts-2026-11-30.md)；`content/learning/drafts/errata-2026-11-30.mjs` 的 `sourceNotes` | 8 条通过，1 条修正通过；2022 Q31 不增勘误。本地候选可升格，字段仍为 needs-review | 作者 GPT，`86bff55`。GPT-6.2 Astra T3 子会话独立复核完成，见 [review-results/2026-11-30-member-drafts.md](review-results/2026-11-30-member-drafts.md) |
 | R1-18 | R1-13 的 2019/2021/2024/2025 四卷 | 22 条 OCR 清读，用逐题原图核字符、数值与图表，不把检出标点都当错误 | [扫描范围和逐题页码](learning/member-drafts-2026-11-30.md)；同一草稿文件 `ocrNotes` | 14 条通过，8 条修正通过；2021 Q44 为误报。本地候选可升格，字段仍为 needs-review | 作者 GPT，`86bff55`。GPT-6.2 Astra T3 子会话独立复核完成，见 [review-results/2026-11-30-member-drafts.md](review-results/2026-11-30-member-drafts.md) |
@@ -47,7 +47,7 @@
 
 | 编号 | 对象 | 要核什么 | 证据位置 | 当前状态 | 引入来源 |
 | --- | --- | --- | --- | --- | --- |
-| R3-1（批次） | 156 张卡（80 旧卡 + 76 新卡），humanReviewedCards: 0 | 逐卡核对 front/back 与依据题、概念一致；76 张新卡中 22 张含存疑说明需优先确认 | content/learning/cards.tsv；docs/learning/card-review-2026-11-20.md（旧 80 张：正文约 85% 逐字摘自题包解析，11 张精简率 ≥40%，5 个流程存疑）；docs/learning/card-drafts-2026-11-25.md 与 card-release-2026-11-25.md（新 76 张：版本 2026.11.25.1，正文全部逐字摘自题包解析） | 全部 needs-review；科目分布：数据结构 39、计算机组成原理 39、操作系统 36、计算机网络 42。建议复核方法：按科目分层抽样逐卡验证概念映射与依据题，含存疑说明的卡全量复核 | card-review-2026-11-20.md、card-drafts-2026-11-25.md、card-release-2026-11-25.md |
+| R3-1（批次） | 156 张卡（80 旧卡 + 76 新卡） | 逐卡核对问答、概念及据题改写，核清 12 张已发布存疑卡与 4 个未发布候选 | content/learning/cards.tsv；原始草稿与答案页详见复核报告 | 独立复核完成，见 [review-results/2026-11-30-cards.md](review-results/2026-11-30-cards.md)。142 张直接通过、14 张修正后通过、0 张存疑。成员包构建被 11 月 26 日基线收据校验阻止，修正尚未发布 | 旧卡 `0e788a6`、新卡 `857af17`；GPT-6.2 Astra（T3 子会话），2026-11-30 本地复核与修正 |
 
 ## 四、短讲解
 
@@ -80,7 +80,7 @@
 | 编号 | 对象 | 要核什么 | 证据位置 | 当前状态 | 引入来源 |
 | --- | --- | --- | --- | --- | --- |
 | R7-1 | 题包与学习包整体状态 | 区分原始 reviewStatus 和版本绑定决定 | docs/server/content-review.md；docs/learning/coverage.json；R1-1 | 原始状态未改；2009 指定版本整包有效状态为 verified，其余题包及学习包不沿用 | docs/server/content-review.md、docs/learning/coverage.json；维护者决定 2026-11-29 |
-| R7-2 | README 口径 | README"内容复核与学习分析"节写"799 道题、156 张记忆卡和 20 篇原创短讲解"，与 article-release-2026-11-25.md/coverage.json 记录的 32 篇不一致 | README.md；docs/learning/article-release-2026-11-25.md；docs/learning/coverage.json | README 数字早于第一批讲解发布，待更新；拿铁处理中 | 本清单对比 |
+| R7-2 | README 口径 | README"内容复核与学习分析"节写"799 道题、156 张记忆卡和 20 篇原创短讲解"，与 article-release-2026-11-25.md/coverage.json 记录的 32 篇不一致 | README.md；docs/learning/article-release-2026-11-25.md；docs/learning/coverage.json | 已更新（2026-11-30，README 与学习包 2026.11.30.1 一致） | 本清单对比 |
 
 ## 如何复核
 

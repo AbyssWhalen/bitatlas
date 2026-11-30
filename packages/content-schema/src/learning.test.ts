@@ -61,16 +61,26 @@ describe('independent cross-year learning content', () => {
     }
   });
   it('preserves the original 80 card objects and the explicit draft sources', () => {
-    const legacy = pack.cards.filter((card) => /^card-(ds|co|os|cn)-(0[1-9]|1\d|20)$/.test(card.id));
+    // Checked against the frozen 2026.11.25.3 pack; reviewed edits after that must raise the card version (see the next test).
+    const released = JSON.parse(readFileSync(path.resolve('tests/fixtures/learning-2026-11-25-3.json'), 'utf8')) as LearningPack;
+    const legacy = released.cards.filter((card) => /^card-(ds|co|os|cn)-(0[1-9]|1\d|20)$/.test(card.id));
     expect(legacy).toHaveLength(80);
     expect(sha256(canonicalSerialize(legacy))).toBe('8ae3ebad82e7e0c5588a8990535abd7b5178971be395c76b855c096d7b2f554f');
     const drafts = readFileSync(path.resolve('content/learning/drafts/cards-draft-2026-11-25.tsv'), 'utf8').trim().split(/\r?\n/).slice(1).map((row) => row.split('\t'));
     for (const [id, , , back, sources] of drafts) {
-      const card = pack.cards.find((entry) => entry.id === id);
+      const card = released.cards.find((entry) => entry.id === id);
       if (!back?.trim() || !sources?.trim()) { expect(card).toBeUndefined(); continue; }
       expect(card?.version).toBe('2026.11.25.1');
       expect(card?.sources.map((source) => source.questionId)).toEqual(sources.split(','));
     }
+  });
+  it('raises the version of every card changed since the 2026.11.25.3 release', () => {
+    const released = JSON.parse(readFileSync(path.resolve('tests/fixtures/learning-2026-11-25-3.json'), 'utf8')) as LearningPack;
+    const before = new Map(released.cards.map((card) => [card.id, card]));
+    expect(pack.cards.map((card) => card.id).sort()).toEqual([...before.keys()].sort());
+    const changed = pack.cards.filter((card) => canonicalSerialize(card) !== canonicalSerialize(before.get(card.id)));
+    expect(changed.length).toBeGreaterThan(0);
+    for (const card of changed) expect(card.version.localeCompare(before.get(card.id)!.version, 'en', { numeric: true })).toBeGreaterThan(0);
   });
   it('contains the released articles per subject with exact source and card links', () => {
     expect(pack.articles).toHaveLength(32);

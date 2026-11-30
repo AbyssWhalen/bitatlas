@@ -1,5 +1,12 @@
+import { readFileSync } from 'node:fs';
 import { computeLearningPackHash, parseLearningPack, supplementBlockers } from '@408os/content-schema';
-import { memberArticles, memberDraftVersion, memberErrata, previousArticles, previousErratum, previousSupplements } from '../../../content/learning/member-draft.mjs';
+import { memberArticles, memberCreatedAt, memberDraftVersion, memberErrata, previousArticles, previousErratum, previousSupplements } from '../../../content/learning/member-draft.mjs';
+
+// The member pack published on 2026-11-30 is the frozen baseline: reviewed edits to its cards and supplements are
+// checked against it, so anything changed must carry a higher item version.
+const publishedFile = new URL('../../../content/learning/published/member-2026-11-30-1.json', import.meta.url);
+const publishedSha256 = '4d9b4995907cdee87b53adeb3150a0543ed044144ffbcef6dcdc88c498f3a9f4';
+const versionAbove = (next, old) => next.localeCompare(old, 'en', { numeric: true }) > 0;
 
 const digest = (pack) => parseLearningPack({ ...pack, sha256: computeLearningPackHash(pack) });
 const sortById = (entries) => entries.sort((left, right) => left.id.localeCompare(right.id));
@@ -29,18 +36,28 @@ export function buildMemberDraft(publicPack, questions) {
         return { role, questionId: question.id, questionContentVersion: draft.questionContentVersion, documentSha256: sha256, pages, locator }; }),
       authorship: 'ai-assisted', reviewStatus: 'needs-review' };
   };
+  const published = parseLearningPack(JSON.parse(readFileSync(publishedFile, 'utf8')));
+  if (published.sha256 !== publishedSha256 || published.version !== '2026.11.30.1') throw new Error('Published member baseline differs from the 2026-11-30 receipt');
   const previous = new Map(publicPack.articles.map((article) => [article.conceptId, article]));
   for (const draft of previousArticles) previous.set(draft.conceptId, articleFrom(draft, publicPack.mappings));
-  const baseline = digest({ ...publicPack, schemaVersion: 2, version: '2026.11.26.1', createdAt: '2026-11-25T16:30:11.519Z',
-    articles: byConcept([...previous.values()]), questionSupplements: sortById([...previousSupplements, erratumFrom(previousErratum)]) });
-  if (baseline.sha256 !== '3d9b4080fcaeb60bffc3d2ba49fdc5bbb6323f74476233db74fb34975a55dec1') throw new Error('Member baseline differs from the November 26 receipt');
-  const mappings = baseline.mappings.map((entry) => entry.questionId === 'cn408-2012-q33'
+  const mappings = publicPack.mappings.map((entry) => entry.questionId === 'cn408-2012-q33'
     ? { ...entry, conceptIds: [...entry.conceptIds, 'cn.link.ppp'] } : entry);
-  const articles = byConcept([...baseline.articles, ...memberArticles.map((draft) => articleFrom(draft, mappings))]);
-  const pack = digest({ ...baseline, mappings, version: memberDraftVersion, createdAt: '2026-11-30T00:00:00.000Z', articles,
-    questionSupplements: sortById([...baseline.questionSupplements, ...memberErrata.map(erratumFrom)]) });
+  const articles = byConcept([...previous.values(), ...memberArticles.map((draft) => articleFrom(draft, mappings))]);
+  const pack = digest({ ...publicPack, schemaVersion: 2, mappings, version: memberDraftVersion, createdAt: memberCreatedAt, articles,
+    questionSupplements: sortById([...previousSupplements, erratumFrom(previousErratum), ...memberErrata.map(erratumFrom)]) });
   if (pack.concepts.some((entry) => entry.level === 'concept' && !articles.some((article) => article.conceptId === entry.id))) throw new Error('Missing leaf article');
-  const blockers = supplementBlockers(pack, byQuestion, baseline);
+  const blockers = supplementBlockers(pack, byQuestion, published);
+  const priorCards = new Map(published.cards.map((card) => [card.id, card]));
+  for (const card of pack.cards) {
+    const old = priorCards.get(card.id);
+    if (old && JSON.stringify(old) !== JSON.stringify(card) && !versionAbove(card.version, old.version)) blockers.push(`${card.id} 修改须提升卡片版本`);
+  }
+  const priorArticles = new Map(published.articles.map((article) => [article.id, article]));
+  for (const article of pack.articles) {
+    const old = priorArticles.get(article.id);
+    if (old && JSON.stringify(old) !== JSON.stringify(article) && !versionAbove(article.version, old.version)) blockers.push(`${article.id} 修改须提升讲解版本`);
+  }
   if (blockers.length) throw new Error(blockers.join('\n'));
+  if (memberDraftVersion === published.version && pack.sha256 !== published.sha256) throw new Error('Member pack changed; raise memberDraftVersion');
   return pack;
 }

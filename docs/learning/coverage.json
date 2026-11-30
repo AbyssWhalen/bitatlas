@@ -1,10 +1,10 @@
 {
   "scope": "local-member-draft",
-  "version": "2026.11.30.1",
-  "sha256": "4d9b4995907cdee87b53adeb3150a0543ed044144ffbcef6dcdc88c498f3a9f4",
+  "version": "2026.11.30.3",
+  "sha256": "b3ddae5bac677d3a1b82030193d99290f19e782bbd753a6d1bc625bd9752e6a0",
   "publicStatic": {
-    "version": "2026.11.25.3",
-    "sha256": "af91c6478b36faa09555a30e1e65fe1d42bce55ef6cf6a079177ce69db5d6dd8",
+    "version": "2026.11.30.1",
+    "sha256": "1afd1c2470fbcea52de61e4d6939d668d4db54cf744eb7f21eb31188f24636f0",
     "articleCount": 32
   },
   "memberBaseline": {
