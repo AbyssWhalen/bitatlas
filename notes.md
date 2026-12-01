@@ -1,5 +1,13 @@
 # Notes
 
+## 2026-12-01 14:40 · 应用 20261201-6ebe1419 上线（四个功能提交）
+
+- 结果：14:15:19 从 `aee1225e` 切到 `6ebe1419`（`d182db7`），回环 12/12，公网 12/12，Chrome 1440/390 通过。schema、题包、学习包都没变。详见[发布记录](docs/server/release-2026-12-01-b.md)。
+- 门禁：Vitest 142 个文件 1567/1567，服务器 E2E 14/14，lint、typecheck、`build:server` 通过。默认 E2E 246 个用例，3 workers，240 通过；6 个失败的 trace 都是 `ERR_NETWORK_CHANGED` 或 `ERR_NETWORK_IO_SUSPENDED`（本机网络变动，127.0.0.1 也受影响），重跑 6/6。
+- 线上发现：`AccountGate` 的 `<main>` 带着 `.account-login`（`max-width: 620px`），所有主题的登录页背景都只铺中间 620 px。示波台网格最明显，其他主题的背景和 body 同色，看不出来。已修为 `66014c1`（`.sec-auth-shell` 满宽，表单仍是 440 px），在线上注入同一规则验证了五套主题 × 1440/390。未部署。
+- 回退的已知影响：旧服务器会拒收已经跳过卡的轮次，客户端显示“同步暂未完成”，outbox 保持 pending，不会丢数据。
+- 并行：Gemini 开始做第 6 套主题「深紫外晶圆」`lithograph`。
+
 ## 2026-12-01 14:20 · 琥珀示波台第 2 块（次级页面）
 
 - Gemini 只改了 `oscilloscope.css`，组长提交为 `ddf84c0`。覆盖题库、错题本、统计、模考、资料与 PDF 阅读器、更多、登录、概念短讲解卡、原卷弹窗、知识页移动端抽屉。
