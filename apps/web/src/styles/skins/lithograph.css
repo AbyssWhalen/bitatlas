@@ -60,6 +60,26 @@
   --litho-graph-bg: #0A0712;
   --litho-graph-grid: rgba(201, 133, 255, 0.09);
 
+  /* Darkroom reticle, quadrant subject & yield matrix tokens (Day) */
+  --litho-dark-bg: #0A0712;
+  --litho-dark-panel: #161024;
+  --litho-dark-border: #4D3B70;
+  --litho-dark-text: #F3EEFA;
+  --litho-dark-dim: #BDB0D6;
+  --litho-dark-euv: #D39BFF;
+  --litho-dark-copper: #FF9B4A;
+  --litho-dark-nitride: #3FE39B;
+  --litho-dark-cn: #D2C6F2;
+  --litho-subj-ds: #0A6946;
+  --litho-subj-co: #5A189A;
+  --litho-subj-os: #A33B04;
+  --litho-subj-cn: #3A3466;
+  --litho-heat-0: #1B142C;
+  --litho-heat-1: #4E2282;
+  --litho-heat-2: #8E45DE;
+  --litho-heat-3: #1E9C7B;
+  --litho-heat-4: #3FE39B;
+
   /* Chamfer clip-path geometries */
   --litho-cut-sm: polygon(0 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 0 100%);
   --litho-cut-md: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
@@ -119,6 +139,26 @@
   --litho-die-3: #2CC985;
   --litho-graph-bg: #07050D;
   --litho-graph-grid: rgba(201, 133, 255, 0.095);
+
+  /* Darkroom reticle, quadrant subject & yield matrix tokens (Night) */
+  --litho-dark-bg: #07050D;
+  --litho-dark-panel: #130E20;
+  --litho-dark-border: #463668;
+  --litho-dark-text: #F3EEFA;
+  --litho-dark-dim: #BDB0D6;
+  --litho-dark-euv: #D39BFF;
+  --litho-dark-copper: #FF9B4A;
+  --litho-dark-nitride: #3FE39B;
+  --litho-dark-cn: #D2C6F2;
+  --litho-subj-ds: #3FE39B;
+  --litho-subj-co: #C985FF;
+  --litho-subj-os: #FF9B4A;
+  --litho-subj-cn: #B7B8F2;
+  --litho-heat-0: #1B142C;
+  --litho-heat-1: #4E2282;
+  --litho-heat-2: #8E45DE;
+  --litho-heat-3: #1E9C7B;
+  --litho-heat-4: #3FE39B;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -162,6 +202,25 @@
     --litho-die-3: #2CC985;
     --litho-graph-bg: #07050D;
     --litho-graph-grid: rgba(201, 133, 255, 0.095);
+
+    --litho-dark-bg: #07050D;
+    --litho-dark-panel: #130E20;
+    --litho-dark-border: #463668;
+    --litho-dark-text: #F3EEFA;
+    --litho-dark-dim: #BDB0D6;
+    --litho-dark-euv: #D39BFF;
+    --litho-dark-copper: #FF9B4A;
+    --litho-dark-nitride: #3FE39B;
+    --litho-dark-cn: #D2C6F2;
+    --litho-subj-ds: #3FE39B;
+    --litho-subj-co: #C985FF;
+    --litho-subj-os: #FF9B4A;
+    --litho-subj-cn: #B7B8F2;
+    --litho-heat-0: #1B142C;
+    --litho-heat-1: #4E2282;
+    --litho-heat-2: #8E45DE;
+    --litho-heat-3: #1E9C7B;
+    --litho-heat-4: #3FE39B;
   }
 }
 
@@ -665,19 +724,6 @@
 :root[data-skin="lithograph"] .rl-mistake-note-input:focus {
   border-color: var(--litho-euv);
   background: var(--paper);
-}
-
-:root[data-skin="lithograph"] .sec-header,
-:root[data-skin="lithograph"] .knowledge-page .today-hero,
-:root[data-skin="lithograph"] .mock-overview-page .mock-page-header,
-:root[data-skin="lithograph"] .rl-card-header,
-:root[data-skin="lithograph"] .lab-exhibit-header {
-  border-radius: 0;
-  border: 1.5px solid var(--litho-line-heavy);
-  border-top: 4px solid var(--litho-euv);
-  background: var(--paper);
-  padding: 20px 24px 18px;
-  margin-bottom: 20px;
 }
 
 /* ==========================================================================
@@ -1776,25 +1822,104 @@
   background-size: 24px 24px;
 }
 
+:root[data-skin="lithograph"] .knowledge-detail-panel {
+  border-top: 4px solid var(--litho-euv);
+}
+
+:root[data-skin="lithograph"] .knowledge-detail-panel h2 {
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--line);
+}
+
+:root[data-skin="lithograph"] .knowledge-detail-panel .concept-state small {
+  padding: 2px 8px;
+  border-radius: 0;
+  border: 1px solid var(--litho-copper);
+  background: var(--litho-copper-wash);
+  color: var(--litho-copper);
+  font-family: var(--litho-font-mono);
+  font-size: 11.5px;
+  font-weight: 750;
+  clip-path: var(--litho-cut-sm);
+}
+
+:root[data-skin="lithograph"] .knowledge-detail-panel .concept-evidence dd {
+  font-family: var(--litho-font-mono);
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+
 :root[data-skin="lithograph"] .knowledge-page .knowledge-detail-panel .evidence-question-list a {
   border-radius: 0;
   border: 1.5px solid var(--litho-line-heavy);
-  background: var(--bone);
+  border-left: 3.5px solid var(--litho-euv);
+  background-color: var(--bone);
+  background-image: linear-gradient(225deg, var(--litho-line-heavy) 0 5.8px, transparent 6.2px);
+  color: var(--ink-strong);
   font-family: var(--litho-font-mono);
+  font-weight: 700;
   clip-path: var(--litho-cut-sm);
+  transition: border-color 110ms var(--ease), background-color 110ms var(--ease), color 110ms var(--ease), transform 110ms var(--ease);
 }
 
 :root[data-skin="lithograph"] .knowledge-page .knowledge-detail-panel .evidence-question-list a:hover {
   border-color: var(--litho-euv);
-  background: var(--litho-euv-wash);
+  border-left-color: var(--litho-copper);
+  background-color: var(--litho-euv-wash);
+  background-image: linear-gradient(225deg, var(--litho-euv) 0 5.8px, transparent 6.2px);
   color: var(--litho-euv);
+  transform: translateY(-1px);
 }
 
 :root[data-skin="lithograph"] .knowledge-page .concept-article {
   border-radius: 0;
   border: 1.5px solid var(--litho-line-heavy);
+  border-top: 3px solid var(--litho-euv);
   border-left: 4px solid var(--litho-euv);
   background: var(--paper);
+}
+
+:root[data-skin="lithograph"] .knowledge-page .concept-article > h2 {
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+  border-bottom: 1px dashed var(--line);
+}
+
+:root[data-skin="lithograph"] .knowledge-page .concept-article details li a {
+  padding: 2px 8px;
+  border-radius: 0;
+  border: 1.5px solid var(--litho-line-heavy);
+  border-left: 3px solid var(--litho-euv);
+  background: var(--bone);
+  color: var(--ink-strong);
+  font-family: var(--litho-font-mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  text-decoration: none;
+  clip-path: var(--litho-cut-sm);
+}
+
+:root[data-skin="lithograph"] .knowledge-page .concept-article details li a:hover {
+  border-color: var(--litho-euv);
+  background: var(--litho-euv-wash);
+  color: var(--litho-euv);
+}
+
+:root[data-skin="lithograph"] .knowledge-topic-section {
+  border-top: 2px solid var(--litho-line-heavy);
+}
+
+:root[data-skin="lithograph"] .knowledge-topic-list {
+  border: 1.5px solid var(--litho-line-heavy);
+  border-top: 3px solid var(--litho-euv);
+  border-radius: 0;
+  background: var(--paper);
+  overflow: hidden;
+}
+
+:root[data-skin="lithograph"] .knowledge-topic-list button.selected {
+  background: var(--litho-euv-wash);
+  box-shadow: inset 4px 0 0 var(--litho-euv);
 }
 
 /* ==========================================================================
@@ -1956,24 +2081,428 @@
   color: var(--litho-euv-ink);
 }
 
+/* Concept Bridge Photomask Patch Card & Glare-Free Short-Article Datasheet */
 :root[data-skin="lithograph"] .rl-concept-bridge {
   border-radius: 0;
   border: 1.5px solid var(--litho-line-heavy);
   border-left: 4px solid var(--litho-euv);
-  background: var(--bone);
+  background-color: var(--paper);
+  background-image: linear-gradient(225deg, var(--litho-line-heavy) 0 8.5px, transparent 8.9px);
+  clip-path: var(--litho-cut-md);
+}
+
+:root[data-skin="lithograph"] .rl-concept-bridge.is-promoted {
+  border-color: var(--litho-nitride);
+  border-left-width: 5px;
+  background-color: color-mix(in srgb, var(--litho-nitride-wash) 46%, var(--paper));
+  background-image: linear-gradient(225deg, var(--litho-nitride) 0 8.5px, transparent 8.9px);
+}
+
+:root[data-skin="lithograph"] .rl-concept-tabs {
+  gap: 7px;
+  border-bottom: 1px dashed var(--line);
 }
 
 :root[data-skin="lithograph"] .rl-concept-tab {
   border-radius: 0;
-  border: 1.5px solid var(--line);
+  border: 1.5px solid var(--litho-line-heavy);
+  background-color: var(--paper-2);
+  background-image: linear-gradient(225deg, var(--litho-line-heavy) 0 6px, transparent 6.4px);
+  color: var(--ink-strong);
   font-family: var(--litho-font-mono);
+  font-weight: 700;
   clip-path: var(--litho-cut-sm);
+  transition: border-color 110ms var(--ease), background-color 110ms var(--ease), color 110ms var(--ease);
+}
+
+:root[data-skin="lithograph"] .rl-concept-tab:hover:not(.is-active) {
+  border-color: var(--litho-euv);
+  background-color: var(--litho-euv-wash);
+  background-image: linear-gradient(225deg, var(--litho-euv) 0 6px, transparent 6.4px);
+  color: var(--litho-euv);
 }
 
 :root[data-skin="lithograph"] .rl-concept-tab.is-active {
   border-color: var(--litho-euv);
-  background: var(--litho-euv);
+  background-color: var(--litho-euv);
+  background-image: none;
   color: var(--litho-euv-ink);
+}
+
+:root[data-skin="lithograph"] .rl-concept-tab-lit {
+  border-radius: 0;
+  background: var(--litho-nitride);
+  border-color: var(--litho-line-heavy);
+}
+
+:root[data-skin="lithograph"] .rl-concept-tab.is-active .rl-concept-tab-lit {
+  border-color: var(--litho-euv-ink);
+}
+
+:root[data-skin="lithograph"] .rl-concept-name {
+  font-family: var(--litho-font-stencil);
+  font-stretch: condensed;
+  font-size: 16.5px;
+  letter-spacing: 0.03em;
+}
+
+:root[data-skin="lithograph"] .rl-concept-state-badge {
+  border-radius: 0;
+  border: 1.5px solid var(--litho-line-heavy);
+  background: var(--bone);
+  color: var(--ink-strong);
+  font-family: var(--litho-font-mono);
+  font-size: 12.5px;
+  font-weight: 750;
+  clip-path: var(--litho-cut-sm);
+}
+
+:root[data-skin="lithograph"] .rl-concept-metrics {
+  font-family: var(--litho-font-mono);
+  color: var(--muted);
+}
+
+:root[data-skin="lithograph"] .concept-promotion-badge {
+  border-radius: 0;
+  border: 1.5px solid var(--litho-nitride);
+  background: var(--litho-nitride-wash);
+  color: var(--litho-nitride);
+  font-family: var(--litho-font-mono);
+  font-weight: 750;
+  clip-path: var(--litho-cut-sm);
+}
+
+:root[data-skin="lithograph"] .rl-concept-article {
+  border-top: 1px dashed var(--line);
+  padding-top: 12px;
+}
+
+:root[data-skin="lithograph"] .rl-concept-article > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 13px;
+  border: 1.5px solid var(--litho-line-heavy);
+  background-color: var(--paper-2);
+  background-image: linear-gradient(225deg, var(--litho-line-heavy) 0 6px, transparent 6.4px);
+  color: var(--ink-strong);
+  font-family: var(--litho-font-mono);
+  font-size: 13px;
+  font-weight: 750;
+  list-style: none;
+  clip-path: var(--litho-cut-sm);
+  transition: border-color 110ms var(--ease), background-color 110ms var(--ease), color 110ms var(--ease);
+}
+
+:root[data-skin="lithograph"] .rl-concept-article > summary::-webkit-details-marker {
+  display: none;
+}
+
+:root[data-skin="lithograph"] .rl-concept-article > summary::before {
+  content: "▸";
+  color: var(--litho-euv);
+  font-size: 13px;
+  line-height: 1;
+}
+
+:root[data-skin="lithograph"] .rl-concept-article[open] > summary {
+  border-color: var(--litho-euv);
+  background-color: var(--litho-euv-wash);
+  background-image: linear-gradient(225deg, var(--litho-euv) 0 6px, transparent 6.4px);
+  color: var(--litho-euv);
+}
+
+:root[data-skin="lithograph"] .rl-concept-article[open] > summary::before {
+  content: "▾";
+}
+
+:root[data-skin="lithograph"] .rl-concept-article > summary:hover {
+  border-color: var(--litho-euv);
+  background-color: var(--litho-euv-wash);
+  background-image: linear-gradient(225deg, var(--litho-euv) 0 6px, transparent 6.4px);
+  color: var(--litho-euv);
+}
+
+:root[data-skin="lithograph"] .rl-concept-article-body {
+  border-radius: 0;
+  border: 1.5px solid var(--litho-line-heavy);
+  border-left: 4px solid var(--litho-euv);
+  background: var(--bone);
+  color: var(--ink);
+  text-shadow: none;
+}
+
+:root[data-skin="lithograph"] .rl-concept-article-example,
+:root[data-skin="lithograph"] .knowledge-page .concept-article .concept-article-example {
+  margin: 14px 0;
+  padding: 13px 16px;
+  border: 1.5px solid color-mix(in srgb, var(--litho-nitride) 60%, var(--litho-line-heavy));
+  border-left: 4px solid var(--litho-nitride);
+  border-radius: 0;
+  background: color-mix(in srgb, var(--litho-nitride-wash) 54%, var(--paper));
+}
+
+:root[data-skin="lithograph"] .rl-concept-article-example h4,
+:root[data-skin="lithograph"] .knowledge-page .concept-article .concept-article-example h3 {
+  margin-top: 0;
+  font-family: var(--litho-font-stencil);
+  font-stretch: condensed;
+  letter-spacing: 0.03em;
+}
+
+:root[data-skin="lithograph"] .rl-concept-article-example h4::before,
+:root[data-skin="lithograph"] .knowledge-page .concept-article .concept-article-example h3::before {
+  content: "[CALC] " / "";
+  font-family: var(--litho-font-mono);
+  font-size: 0.88em;
+  color: var(--litho-nitride);
+}
+
+:root[data-skin="lithograph"] .rl-concept-article-mistake,
+:root[data-skin="lithograph"] .knowledge-page .concept-article .concept-article-mistake {
+  margin: 14px 0 4px;
+  padding: 13px 16px;
+  border: 1.5px solid color-mix(in srgb, var(--litho-copper) 60%, var(--litho-line-heavy));
+  border-left: 4px solid var(--litho-copper);
+  border-radius: 0;
+  background: color-mix(in srgb, var(--litho-copper-wash) 56%, var(--paper));
+}
+
+:root[data-skin="lithograph"] .rl-concept-article-mistake h4,
+:root[data-skin="lithograph"] .knowledge-page .concept-article .concept-article-mistake h3 {
+  margin-top: 0;
+  font-family: var(--litho-font-stencil);
+  font-stretch: condensed;
+  letter-spacing: 0.03em;
+}
+
+:root[data-skin="lithograph"] .rl-concept-article-mistake h4::before,
+:root[data-skin="lithograph"] .knowledge-page .concept-article .concept-article-mistake h3::before {
+  content: "[TRAP] " / "";
+  font-family: var(--litho-font-mono);
+  font-size: 0.88em;
+  color: var(--litho-copper);
+}
+
+:root[data-skin="lithograph"] .rl-concept-audit {
+  border-top: 1px dashed var(--line);
+  font-family: var(--litho-font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+:root[data-skin="lithograph"] .answer-panel.rl-answer-panel .rl-bridge-btn {
+  border-radius: 0;
+  border: 1.5px solid var(--litho-line-heavy);
+  background-color: var(--paper-2);
+  background-image:
+    linear-gradient(225deg, var(--litho-line-heavy) 0 6.8px, transparent 7.2px),
+    linear-gradient(45deg, var(--litho-line-heavy) 0 6.8px, transparent 7.2px);
+  color: var(--ink-strong);
+  font-family: var(--litho-font-mono);
+  font-weight: 700;
+  clip-path: var(--litho-cut-btn);
+}
+
+:root[data-skin="lithograph"] .answer-panel.rl-answer-panel .rl-bridge-btn:hover {
+  border-color: var(--litho-euv);
+  background-color: var(--litho-euv-wash);
+  background-image:
+    linear-gradient(225deg, var(--litho-euv) 0 6.8px, transparent 7.2px),
+    linear-gradient(45deg, var(--litho-euv) 0 6.8px, transparent 7.2px);
+  color: var(--litho-euv);
+}
+
+:root[data-skin="lithograph"] .answer-panel.rl-answer-panel a.rl-concept-more-link {
+  font-family: var(--litho-font-mono);
+  font-weight: 700;
+  color: var(--litho-euv);
+  text-decoration-color: var(--litho-euv);
+}
+
+:root[data-skin="lithograph"] .answer-panel.rl-answer-panel a.rl-concept-more-link:hover {
+  color: var(--litho-copper);
+  text-decoration-color: var(--litho-copper);
+}
+
+/* Question Supplement & Erratum */
+:root[data-skin="lithograph"] .rl-explanation-section blockquote {
+  margin: 10px 0;
+  padding: 10px 14px;
+  border: 1.5px solid var(--litho-line-heavy);
+  border-left: 4px solid var(--litho-copper);
+  border-radius: 0;
+  background: var(--bone);
+  color: var(--ink);
+}
+
+:root[data-skin="lithograph"] .draft-badge {
+  border-radius: 0;
+  border: 1px solid var(--litho-copper);
+  background: var(--litho-copper-wash);
+  color: var(--litho-copper);
+  font-family: var(--litho-font-mono);
+  font-weight: 750;
+  clip-path: var(--litho-cut-sm);
+}
+
+/* Source Paper Modal — Dual-Reticle EUV Photomask Inspection Console */
+:root[data-skin="lithograph"] .source-modal.rl-source-modal {
+  border-radius: 0;
+  border: 2px solid var(--litho-line-heavy);
+  background: var(--bone);
+  box-shadow: var(--shadow-md);
+}
+
+:root[data-skin="lithograph"] .source-modal-header.rl-source-modal-header {
+  background-color: var(--litho-dark-bg);
+  background-image:
+    linear-gradient(to right, var(--litho-graph-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--litho-graph-grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--litho-dark-text);
+  border-bottom: 3px solid var(--litho-euv);
+}
+
+:root[data-skin="lithograph"] .source-modal-header.rl-source-modal-header span {
+  color: var(--litho-dark-copper);
+  font-family: var(--litho-font-mono);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+:root[data-skin="lithograph"] .source-modal-header.rl-source-modal-header strong {
+  color: var(--litho-dark-text);
+  font-family: var(--litho-font-stencil);
+  font-stretch: condensed;
+  font-size: 16px;
+  letter-spacing: 0.03em;
+}
+
+:root[data-skin="lithograph"] .source-modal-header.rl-source-modal-header .rl-icon-btn:not(:disabled) {
+  border: 1.5px solid var(--litho-dark-border);
+  border-radius: 0;
+  background-color: var(--litho-dark-panel);
+  background-image: none;
+  color: var(--litho-dark-text);
+  clip-path: var(--litho-cut-sm);
+}
+
+:root[data-skin="lithograph"] .source-modal-header.rl-source-modal-header .rl-icon-btn:hover:not(:disabled) {
+  border-color: var(--litho-dark-copper);
+  background-color: #2A1912;
+  color: var(--litho-dark-copper);
+}
+
+:root[data-skin="lithograph"] .source-tabs-label.rl-source-tabs {
+  background: var(--paper-2);
+  border-bottom: 1.5px solid var(--litho-line-heavy);
+  color: var(--ink-strong);
+  font-family: var(--litho-font-mono);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+:root[data-skin="lithograph"] .source-tabs-label.rl-source-tabs span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+:root[data-skin="lithograph"] .source-tabs-label.rl-source-tabs span::before {
+  content: "";
+  width: 7px;
+  height: 12px;
+  background: var(--litho-euv);
+}
+
+:root[data-skin="lithograph"] .source-tabs-label.rl-source-tabs span:last-child::before {
+  background: var(--litho-nitride);
+}
+
+:root[data-skin="lithograph"] .source-pages.rl-source-pages {
+  background-color: var(--bone);
+  background-image:
+    linear-gradient(to right, var(--litho-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--litho-grid) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+:root[data-skin="lithograph"] .source-pages.rl-source-pages > div {
+  border: 1.5px solid var(--litho-line-heavy);
+  border-radius: 0;
+  background: var(--paper);
+}
+
+:root[data-skin="lithograph"] .source-pages.rl-source-pages img {
+  border: 1.5px solid var(--litho-line-heavy);
+  border-radius: 0;
+}
+
+/* Image Zoom Lightbox — EUV Darkroom Optical Loupe */
+:root[data-skin="lithograph"] .rl-lightbox {
+  background: color-mix(in srgb, var(--litho-dark-bg) 90%, transparent);
+}
+
+:root[data-skin="lithograph"] .rl-lightbox-bar {
+  background-color: var(--litho-dark-bg);
+  background-image:
+    linear-gradient(to right, var(--litho-graph-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--litho-graph-grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  border-bottom: 2.5px solid var(--litho-euv);
+  color: var(--litho-dark-text);
+}
+
+:root[data-skin="lithograph"] .rl-lightbox-caption {
+  color: var(--litho-dark-text);
+  font-family: var(--litho-font-mono);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+:root[data-skin="lithograph"] .rl-lightbox-scale {
+  padding: 3px 9px;
+  border-radius: 0;
+  border: 1.5px solid var(--litho-dark-border);
+  background: var(--litho-dark-panel);
+  color: var(--litho-dark-euv);
+  font-family: var(--litho-font-mono);
+  font-weight: 800;
+  clip-path: var(--litho-cut-sm);
+}
+
+:root[data-skin="lithograph"] .rl-lightbox-controls .rl-icon-btn:not(:disabled),
+:root[data-skin="lithograph"] .rl-lightbox-controls .rl-lightbox-mode-btn:not(:disabled) {
+  border: 1.5px solid var(--litho-dark-border);
+  border-radius: 0;
+  background-color: var(--litho-dark-panel);
+  background-image: none;
+  color: var(--litho-dark-text);
+  font-family: var(--litho-font-mono);
+  clip-path: var(--litho-cut-sm);
+}
+
+:root[data-skin="lithograph"] .rl-lightbox-controls .rl-icon-btn:hover:not(:disabled),
+:root[data-skin="lithograph"] .rl-lightbox-controls .rl-lightbox-mode-btn:hover:not(:disabled) {
+  border-color: var(--litho-dark-euv);
+  background-color: #24153B;
+  color: var(--litho-dark-euv);
+}
+
+:root[data-skin="lithograph"] .rl-lightbox-controls .rl-icon-btn:disabled {
+  border: 1.5px solid #2A203E;
+  background-color: #110C1C;
+  background-image: none;
+  color: #6E5F8A;
+  clip-path: var(--litho-cut-sm);
+  opacity: 1;
+}
+
+:root[data-skin="lithograph"] .rl-lightbox-img,
+:root[data-skin="lithograph"] .rl-lightbox-crop-frame {
+  border: 2px solid var(--litho-line-heavy);
+  border-radius: 0;
 }
 
 :root[data-skin="lithograph"] .rating-actions.rl-rating-keys > button {
@@ -2145,7 +2674,2060 @@
 }
 
 /* ==========================================================================
-   12. Micro-Animations & Strict Reduced-Motion Guard
+   12. Secondary Page Mastheads, Inline Reticle Plaques & Shared Chrome
+   ========================================================================== */
+
+:root[data-skin="lithograph"] .sec-header,
+:root[data-skin="lithograph"] .knowledge-page .today-hero,
+:root[data-skin="lithograph"] .mock-overview-page .mock-page-header,
+:root[data-skin="lithograph"] .rl-card-header,
+:root[data-skin="lithograph"] .lab-exhibit-header {
+  position: relative;
+  border-radius: 0;
+  border: 1.5px solid var(--litho-line-heavy);
+  border-top: 3px solid var(--litho-line-heavy);
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(90deg, var(--litho-euv) 0 88px, var(--litho-copper) 88px 112px, transparent 112px),
+    linear-gradient(225deg, var(--litho-line-heavy) 0 11px, transparent 11.4px);
+  background-size: 100% 3px, 100% 100%;
+  background-repeat: no-repeat;
+  background-position: top left, top right;
+  padding: 20px 24px 18px;
+  margin-bottom: 20px;
+  clip-path: var(--litho-cut-lg);
+}
+
+:root[data-skin="lithograph"] .sec-header h1,
+:root[data-skin="lithograph"] .knowledge-page .today-hero h1,
+:root[data-skin="lithograph"] .mock-overview-page .mock-page-header h1,
+:root[data-skin="lithograph"] .lab-exhibit-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+:root[data-skin="lithograph"] .sec-header h1::before,
+:root[data-skin="lithograph"] .knowledge-page .today-hero h1::before,
+:root[data-skin="lithograph"] .mock-overview-page .mock-page-header h1::before,
+:root[data-skin="lithograph"] .lab-exhibit-kicker::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  flex: 0 0 8px;
+  background: var(--litho-euv);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 3px 100%, 0 calc(100% - 3px));
+}
+
+/* Inline Darkroom Reticle Numeric Plaque inside Secondary Statements */
+:root[data-skin="lithograph"] .sec-statement b,
+:root[data-skin="lithograph"] .knowledge-page .today-statement b,
+:root[data-skin="lithograph"] .mock-overview-page .today-statement b {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.75em;
+  padding: 0.04em 0.34em;
+  margin-inline: 0.08em;
+  border: 1.5px solid var(--litho-euv);
+  background-color: var(--litho-dark-bg);
+  background-image:
+    linear-gradient(225deg, var(--litho-euv) 0 5.8px, transparent 6.2px),
+    linear-gradient(to right, var(--litho-graph-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--litho-graph-grid) 1px, transparent 1px);
+  background-size: 100% 100%, 10px 10px, 10px 10px;
+  color: var(--litho-dark-euv);
+  font-family: var(--litho-font-mono);
+  font-weight: 800;
+  line-height: 1.15;
+  vertical-align: baseline;
+  clip-path: var(--litho-cut-sm);
+}
+
+:root[data-skin="lithograph"] .sec-mode-switch {
+  padding: 3px;
+  border: 1.5px solid var(--litho-line-heavy);
+  border-radius: 0;
+  background: var(--bone);
+}
+
+:root[data-skin="lithograph"] .sec-mode-tab {
+  border-radius: 0;
+  font-family: var(--litho-font-mono);
+  font-weight: 700;
+  clip-path: var(--litho-cut-sm);
+}
+
+:root[data-skin="lithograph"] .sec-tab-badge {
+  border-radius: 0;
+  border-color: var(--litho-copper);
+  background: var(--litho-copper-wash);
+  color: var(--litho-copper);
+  font-family: var(--litho-font-mono);
+  font-weight: 800;
+}
+
+:root[data-skin="lithograph"] .sec-mode-tab.is-active .sec-tab-badge {
+  border-color: transparent;
+  background: var(--litho-euv-ink);
+  color: var(--litho-euv);
+}
+
+:root[data-skin="lithograph"] .sec-jump-nav {
+  padding: 8px 14px;
+  border: 1.5px solid var(--litho-line-heavy);
+  border-left: 4px solid var(--litho-euv);
+  border-radius: 0;
+  background: var(--paper);
+}
+
+:root[data-skin="lithograph"] .sec-jump-nav a {
+  padding: 2px 7px;
+  border-radius: 0;
+  font-family: var(--litho-font-mono);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+:root[data-skin="lithograph"] .sec-jump-nav a:hover {
+  background: var(--litho-euv-wash);
+  color: var(--litho-euv);
+  text-decoration: none;
+}
+
+:root[data-skin="lithograph"] .sec-inline-alert,
+:root[data-skin="lithograph"] .status-message.error,
+:root[data-skin="lithograph"] .pdf-position-error,
+:root[data-skin="lithograph"] .lab-exhibit-inline-alert,
+:root[data-skin="lithograph"] .lab-exhibit-error {
+  border-radius: 0;
+  border: 1.5px solid var(--litho-copper);
+  border-left-width: 4px;
+  background: var(--litho-copper-wash);
+  color: var(--ink-strong);
+}
+
+:root[data-skin="lithograph"] .sec-inline-status,
+:root[data-skin="lithograph"] .status-message {
+  border-radius: 0;
+  border: 1.5px solid var(--litho-line-heavy);
+  border-left: 4px solid var(--litho-nitride);
+  background: var(--paper);
+}
+
+:root[data-skin="lithograph"] .sec-empty-box,
+:root[data-skin="lithograph"] .sec-questions .empty-result,
+:root[data-skin="lithograph"] .sec-questions .large-empty,
+:root[data-skin="lithograph"] .large-empty.content-pack-empty {
+  border-radius: 0;
+  border: 1.5px solid var(--litho-line-heavy);
+  border-top: 3px solid var(--litho-euv);
+  background: var(--paper);
+}
+
+:root[data-skin="lithograph"] .sec-empty-box > svg,
+:root[data-skin="lithograph"] .empty-result svg,
+:root[data-skin="lithograph"] .large-empty > svg,
+:root[data-skin="lithograph"] .mock-empty-state svg,
+:root[data-skin="lithograph"] .document-empty-state svg {
+  border-radius: 0;
+  border: 1.5px solid var(--litho-line-heavy);
+  background: var(--bone);
+  color: var(--litho-euv);
+  clip-path: var(--litho-cut-sm);
+}
+
+/* ==========================================================================
+   13. Question Bank — Wafer Lot Calibration Ruler & 4-Quadrant Mask Chips (/questions)
+   ========================================================================== */
+
+:root[data-skin="lithograph"] .questions-page.sec-questions .filter-band.sec-filter-panel {
+  border: 1.5px solid var(--litho-line-heavy);
+  border-top: 3px solid var(--litho-euv);
+  background: var(--paper);
+}
+
+:root[data-skin="lithograph"] .sec-filter-row {
+  border-top: 1px dashed var(--line);
+}
+
+:root[data-skin="lithograph"] .sec-filter-label {
+  font-family: var(--litho-font-mono);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--ink-strong);
+}
+
+/* Wafer Lot Calibration Ruler for Year Selection */
+:root[data-skin="lithograph"] .sec-questions .segmented-control[aria-label="年份筛选"] {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 3px;
+  padding: 6px 6px 11px;
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1.5px solid var(--litho-line-heavy);
+  border-radius: 0;
+  background-color: var(--litho-dark-bg);
+  background-image:
+    repeating-linear-gradient(90deg, rgba(201, 133, 255, 0.34) 0 1px, transparent 1px 12px),
+    repeating-linear-gradient(90deg, rgba(255, 155, 74, 0.42) 0 1px, transparent 1px 60px);
+  background-size: 100% 5px, 100% 8px;
+  background-position: bottom left, bottom left;
+  background-repeat: no-repeat;
+  scrollbar-width: thin;
+}
+
+:root[data-skin="lithograph"] .sec-questions .segmented-control[aria-label="年份筛选"] button {
+  position: relative;
+  min-height: 35px;
+  padding: 11px 7.5px 4px;
+  border: 1.5px solid var(--litho-dark-border);
+  border-radius: 0;
+  background-color: var(--litho-dark-panel);
+  background-image: linear-gradient(225deg, var(--litho-dark-border) 0 5.6px, transparent 6px);
+  color: var(--litho-dark-dim);
+  font-family: var(--litho-font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  clip-path: var(--litho-cut-sm);
+  transition: border-color 110ms var(--ease), background-color 110ms var(--ease), color 110ms var(--ease);
+}
+
+:root[data-skin="lithograph"] .sec-questions .segmented-control[aria-label="年份筛选"] button::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 12px;
+  height: 2.5px;
+  background: #3D2E5E;
+  transition: background-color 110ms var(--ease);
+}
+
+:root[data-skin="lithograph"] .sec-questions .segmented-control[aria-label="年份筛选"] button:hover:not(:disabled):not(.active) {
+  border-color: var(--litho-dark-euv);
+  background: #23183A;
+  color: var(--litho-dark-text);
+}
+
+:root[data-skin="lithograph"] .sec-questions .segmented-control[aria-label="年份筛选"] button:hover:not(:disabled):not(.active)::before {
+  background: var(--litho-dark-euv);
+}
+
+:root[data-skin="lithograph"] .sec-questions .segmented-control[aria-label="年份筛选"] button.active {
+  border-color: var(--litho-euv);
+  background: var(--litho-euv);
+  color: var(--litho-euv-ink);
+  font-weight: 800;
+}
+
+:root[data-skin="lithograph"] .sec-questions .segmented-control[aria-label="年份筛选"] button.active::before {
+  background: var(--litho-dark-copper);
+}
+
+:root[data-skin="lithograph"][data-theme="night"] .sec-questions .segmented-control[aria-label="年份筛选"] button.active::before {
+  background: var(--litho-euv-ink);
+}
+
+/* 4-Quadrant Chamfered Photomask Chips for Subject Selection */
+:root[data-skin="lithograph"] .sec-questions .segmented-control[aria-label="科目筛选"] {
+  display: flex;
+  flex-wrap: wrap;
+  width: fit-content;
+  max-width: 100%;
+  overflow: visible;
+  gap: 7px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+:root[data-skin="lithograph"] .sec-questions .segmented-control[aria-label="科目筛选"] button {
+  min-height: 36px;
+  padding: 5px 12px;
+  border: 1.5px solid var(--litho-line-heavy);
+  border-left-width: 3.5px;
+  border-radius: 0;
+  background-color: var(--paper-2);
+  background-image: linear-gradient(225deg, var(--litho-line-heavy) 0 6.5px, transparent 6.9px);
+  color: var(--ink-strong);
+  font-family: var(--litho-font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  clip-path: var(--litho-cut-sm);
+  transition: border-color 110ms var(--ease), background-color 110ms var(--ease), color 110ms var(--ease);
+}
+
+:root[data-skin="lithograph"] .sec-questions .segmented-control[aria-label="科目筛选"] button:nth-child(2) {
+  border-left-color: var(--litho-subj-ds);
+}
+
+:root[data-skin="lithograph"] .sec-questions .segmented-control[aria-label="科目筛选"] button:nth-child(2) .subject-shape {
+  color: var(--litho-subj-ds);
+}
+
+:root[data-skin="lithograph"] .sec-questions .segmented-control[aria-label="科目筛选"] button:nth-child(2)::before {
+  content: "Q1" / "";
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+
+:root[data-skin="lithograph"] .sec-questions .segmented-control[aria-label="科目筛选"] button:nth-child(3) {
+  border-left-color: var(--litho-subj-co);
+}
+
+:root[data-skin="lithograph"] .sec-questions .segmented-control[aria-label="科目筛选"] button:nth-child(3) .subject-shape {
+  color: var(--litho-subj-co);
+}
+
+:root[data-skin="lithograph"] .sec-questions .segmented-control[aria-label="科目筛选"] button:nth-child(3)::before {
+  content: "Q2" / "";
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+
+:root[data-skin="lithograph"] .sec-questions .segmented-control[aria-label="科目筛选"] button:nth-child(4) {
+  border-left-color: var(--litho-subj-os);
+}
+
+:root[data-skin="lithograph"] .sec-questions .segmented-control[aria-label="科目筛选"] button:nth-child(4) .subject-shape {
+  color: var(--litho-subj-os);
+}
+
+:root[data-skin="lithograph"] .sec-questions .segmented-control[aria-label="科目筛选"] button:nth-child(4)::before {
+  content: "Q3" / "";
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+
+:root[data-skin="lithograph"] .sec-questions .segmented-control[aria-label="科目筛选"] button:nth-child(5) {
+  border-left-color: var(--litho-subj-cn);
+}
+
+:root[data-skin="lithograph"] .sec-questions .segmented-control[aria-label="科目筛选"] button:nth-child(5) .subject-shape {
+  color: var(--litho-subj-cn);
+}
+
+:root[data-skin="lithograph"] .sec-questions .segmented-control[aria-label="科目筛选"] button:nth-child(5)::before {
+  content: "Q4" / "";
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+
+:root[data-skin="lithograph"] .sec-questions .segmented-control[aria-label="科目筛选"] button:hover:not(:disabled):not(.active) {
+  border-color: var(--litho-euv);
+  background-color: var(--litho-euv-wash);
+  background-image: linear-gradient(225deg, var(--litho-euv) 0 6.5px, transparent 6.9px);
+  color: var(--litho-euv);
+}
+
+:root[data-skin="lithograph"] .sec-questions .segmented-control[aria-label="科目筛选"] button.active {
+  border-color: var(--litho-euv);
+  border-left-color: var(--litho-euv);
+  background-color: var(--litho-euv);
+  background-image: none;
+  color: var(--litho-euv-ink);
+}
+
+:root[data-skin="lithograph"] .sec-questions .segmented-control[aria-label="科目筛选"] button.active .subject-shape,
+:root[data-skin="lithograph"] .sec-questions .segmented-control[aria-label="科目筛选"] button.active::before {
+  color: var(--litho-euv-ink);
+  opacity: 0.9;
+}
+
+:root[data-skin="lithograph"] .result-summary.sec-result-bar {
+  font-family: var(--litho-font-mono);
+}
+
+:root[data-skin="lithograph"] .result-summary.sec-result-bar .sec-result-count strong {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  padding: 2px 9px;
+  border: 1.5px solid var(--litho-line-heavy);
+  background: var(--litho-dark-bg);
+  color: var(--litho-dark-euv);
+  font-family: var(--litho-font-mono);
+  font-size: 14px;
+  font-weight: 800;
+  clip-path: var(--litho-cut-sm);
+}
+
+/* Question Ledger Rows with Silkscreen Die Index & 4-Quadrant Subject Marks */
+:root[data-skin="lithograph"] .question-list.sec-q-list {
+  border: 1.5px solid var(--litho-line-heavy);
+  border-top: 3px solid var(--litho-euv);
+  background: var(--paper);
+}
+
+:root[data-skin="lithograph"] .question-list.sec-q-list .question-row {
+  grid-template-columns: 48px minmax(0, 1fr) 38px;
+  border-bottom-color: var(--line);
+  transition: background-color 110ms var(--ease);
+}
+
+:root[data-skin="lithograph"] .question-list.sec-q-list .question-row:has(.subject-data-structures) {
+  box-shadow: inset 3.5px 0 0 var(--litho-subj-ds);
+}
+
+:root[data-skin="lithograph"] .question-list.sec-q-list .question-row:has(.subject-computer-organization) {
+  box-shadow: inset 3.5px 0 0 var(--litho-subj-co);
+}
+
+:root[data-skin="lithograph"] .question-list.sec-q-list .question-row:has(.subject-operating-systems) {
+  box-shadow: inset 3.5px 0 0 var(--litho-subj-os);
+}
+
+:root[data-skin="lithograph"] .question-list.sec-q-list .question-row:has(.subject-computer-networks) {
+  box-shadow: inset 3.5px 0 0 var(--litho-subj-cn);
+}
+
+:root[data-skin="lithograph"] .question-list.sec-q-list .question-row:hover {
+  background: color-mix(in srgb, var(--litho-euv-wash) 44%, var(--paper));
+}
+
+:root[data-skin="lithograph"] .question-list.sec-q-list .question-number {
+  width: 48px;
+  height: 46px;
+  min-width: 48px;
+  min-height: 46px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border-radius: 0;
+  border: 1.5px solid var(--litho-line-heavy);
+  background-color: var(--litho-dark-bg);
+  color: var(--litho-dark-text);
+  font-family: var(--litho-font-mono);
+  font-size: 14.5px;
+  font-weight: 800;
+  line-height: 1;
+  clip-path: var(--litho-cut-sm);
+  transition: border-color 110ms var(--ease), background-color 110ms var(--ease), color 110ms var(--ease);
+}
+
+:root[data-skin="lithograph"] .question-list.sec-q-list .question-number::before {
+  content: "Q//" / "";
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  color: var(--litho-dark-euv);
+  line-height: 1;
+}
+
+:root[data-skin="lithograph"] .question-list.sec-q-list .question-row:hover .question-number:not(:disabled) {
+  border-color: var(--litho-euv);
+}
+
+:root[data-skin="lithograph"] .question-list.sec-q-list .question-number:hover:not(:disabled) {
+  border-color: var(--litho-euv);
+  background-color: var(--litho-euv);
+  color: var(--litho-euv-ink);
+}
+
+:root[data-skin="lithograph"] .question-list.sec-q-list .question-number:hover:not(:disabled)::before {
+  color: var(--litho-euv-ink);
+  opacity: 0.85;
+}
+
+/* 4-Quadrant Color-Coded Geometric Subject Tags & Die Status Chips */
+:root[data-skin="lithograph"] .subject-tag.sec-subject-chip,
+:root[data-skin="lithograph"] .question-list.sec-q-list .subject-tag.sec-subject-chip {
+  border-radius: 0;
+  border: 1.5px solid var(--litho-line-heavy);
+  border-left-width: 3.5px;
+  background-color: var(--bone);
+  background-image: linear-gradient(225deg, var(--litho-line-heavy) 0 5.8px, transparent 6.2px);
+  color: var(--ink-strong);
+  font-family: var(--litho-font-mono);
+  font-size: 12.5px;
+  font-weight: 750;
+  clip-path: var(--litho-cut-sm);
+}
+
+:root[data-skin="lithograph"] .subject-tag.subject-data-structures.sec-subject-chip {
+  border-left-color: var(--litho-subj-ds);
+}
+
+:root[data-skin="lithograph"] .subject-tag.subject-data-structures.sec-subject-chip .subject-shape {
+  color: var(--litho-subj-ds);
+}
+
+:root[data-skin="lithograph"] .subject-tag.subject-data-structures.sec-subject-chip::after {
+  content: "Q1" / "";
+  margin-left: 2px;
+  padding-left: 5px;
+  border-left: 1px solid var(--line);
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--muted);
+}
+
+:root[data-skin="lithograph"] .subject-tag.subject-computer-organization.sec-subject-chip {
+  border-left-color: var(--litho-subj-co);
+}
+
+:root[data-skin="lithograph"] .subject-tag.subject-computer-organization.sec-subject-chip .subject-shape {
+  color: var(--litho-subj-co);
+}
+
+:root[data-skin="lithograph"] .subject-tag.subject-computer-organization.sec-subject-chip::after {
+  content: "Q2" / "";
+  margin-left: 2px;
+  padding-left: 5px;
+  border-left: 1px solid var(--line);
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--muted);
+}
+
+:root[data-skin="lithograph"] .subject-tag.subject-operating-systems.sec-subject-chip {
+  border-left-color: var(--litho-subj-os);
+}
+
+:root[data-skin="lithograph"] .subject-tag.subject-operating-systems.sec-subject-chip .subject-shape {
+  color: var(--litho-subj-os);
+}
+
+:root[data-skin="lithograph"] .subject-tag.subject-operating-systems.sec-subject-chip::after {
+  content: "Q3" / "";
+  margin-left: 2px;
+  padding-left: 5px;
+  border-left: 1px solid var(--line);
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--muted);
+}
+
+:root[data-skin="lithograph"] .subject-tag.subject-computer-networks.sec-subject-chip {
+  border-left-color: var(--litho-subj-cn);
+}
+
+:root[data-skin="lithograph"] .subject-tag.subject-computer-networks.sec-subject-chip .subject-shape {
+  color: var(--litho-subj-cn);
+}
+
+:root[data-skin="lithograph"] .subject-tag.subject-computer-networks.sec-subject-chip::after {
+  content: "Q4" / "";
+  margin-left: 2px;
+  padding-left: 5px;
+  border-left: 1px solid var(--line);
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--muted);
+}
+
+:root[data-skin="lithograph"] .sec-q-year {
+  font-family: var(--litho-font-mono);
+  font-weight: 750;
+  color: var(--ink-strong);
+}
+
+:root[data-skin="lithograph"] .sec-q-year::before {
+  content: "LOT·" / "";
+  color: var(--muted);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+:root[data-skin="lithograph"] .question-list.sec-q-list .mastery-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border-radius: 0;
+  border-width: 1.5px;
+  font-family: var(--litho-font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  clip-path: var(--litho-cut-sm);
+}
+
+:root[data-skin="lithograph"] .question-list.sec-q-list .mastery-chip::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  border: 1px solid var(--litho-line-heavy);
+  background: var(--litho-die-0);
+}
+
+:root[data-skin="lithograph"] .mastery-chip.mastery-unseen {
+  border-color: var(--line);
+  background-color: var(--bone);
+  background-image: linear-gradient(225deg, var(--line) 0 5.6px, transparent 6px);
+  color: var(--muted);
+}
+
+:root[data-skin="lithograph"] .mastery-chip.mastery-learning {
+  border-color: var(--litho-copper);
+  background-color: var(--litho-copper-wash);
+  background-image: linear-gradient(225deg, var(--litho-copper) 0 5.6px, transparent 6px);
+  color: var(--litho-copper);
+}
+
+:root[data-skin="lithograph"] .mastery-chip.mastery-learning::before {
+  border-color: var(--litho-copper);
+  background: var(--litho-copper);
+}
+
+:root[data-skin="lithograph"] .mastery-chip.mastery-familiar {
+  border-color: var(--litho-euv);
+  background-color: var(--litho-euv-wash);
+  background-image: linear-gradient(225deg, var(--litho-euv) 0 5.6px, transparent 6px);
+  color: var(--litho-euv);
+}
+
+:root[data-skin="lithograph"] .mastery-chip.mastery-familiar::before {
+  border-color: var(--litho-euv);
+  background: linear-gradient(to top, var(--litho-euv) 50%, transparent 50%);
+}
+
+:root[data-skin="lithograph"] .mastery-chip.mastery-mastered {
+  border-color: var(--litho-nitride);
+  background-color: var(--litho-nitride-wash);
+  background-image: linear-gradient(225deg, var(--litho-nitride) 0 5.6px, transparent 6px);
+  color: var(--litho-nitride);
+}
+
+:root[data-skin="lithograph"] .mastery-chip.mastery-mastered::before {
+  border-color: var(--litho-nitride);
+  background: var(--litho-nitride);
+}
+
+:root[data-skin="lithograph"] .question-list.sec-q-list .row-play:not(:disabled) {
+  border-radius: 0;
+  border: 1.5px solid var(--litho-line-heavy);
+  background-color: var(--paper-2);
+  background-image:
+    linear-gradient(225deg, var(--litho-line-heavy) 0 6.5px, transparent 6.9px),
+    linear-gradient(45deg, var(--litho-line-heavy) 0 6.5px, transparent 6.9px);
+  color: var(--ink-strong);
+  clip-path: var(--litho-cut-btn);
+  transition: background-color 110ms var(--ease), border-color 110ms var(--ease), color 110ms var(--ease);
+}
+
+:root[data-skin="lithograph"] .question-list.sec-q-list .question-row:hover .row-play:not(:disabled),
+:root[data-skin="lithograph"] .question-list.sec-q-list .row-play:hover:not(:disabled) {
+  border-color: var(--litho-euv);
+  background-color: var(--litho-euv);
+  background-image: none;
+  color: var(--litho-euv-ink);
+}
+
+/* ==========================================================================
+   14. Wrong Book — Wafer Defect Inspection & Fault Binning Console (/wrong)
+   ========================================================================== */
+
+:root[data-skin="lithograph"] .diagnostic-filters {
+  padding: 16px 18px;
+  margin-bottom: 18px;
+  border: 1.5px solid var(--litho-line-heavy);
+  border-top: 3px solid var(--litho-copper);
+  border-radius: 0;
+  background: var(--paper);
+}
+
+:root[data-skin="lithograph"] .diagnostic-filter-label {
+  min-width: 36px;
+  font-family: var(--litho-font-mono);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--ink-strong);
+}
+
+:root[data-skin="lithograph"] .diagnostic-subject-group button {
+  border-radius: 0;
+  border: 1.5px solid var(--litho-line-heavy);
+  border-left-width: 3.5px;
+  background-color: var(--paper-2);
+  background-image: linear-gradient(225deg, var(--litho-line-heavy) 0 6.5px, transparent 6.9px);
+  color: var(--ink-strong);
+  font-family: var(--litho-font-mono);
+  font-weight: 700;
+  clip-path: var(--litho-cut-sm);
+  transition: border-color 110ms var(--ease), background-color 110ms var(--ease), color 110ms var(--ease);
+}
+
+:root[data-skin="lithograph"] .diagnostic-subject-group button:nth-of-type(2) {
+  border-left-color: var(--litho-subj-ds);
+}
+
+:root[data-skin="lithograph"] .diagnostic-subject-group button:nth-of-type(2) .subject-shape {
+  color: var(--litho-subj-ds);
+}
+
+:root[data-skin="lithograph"] .diagnostic-subject-group button:nth-of-type(2)::before {
+  content: "Q1" / "";
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+
+:root[data-skin="lithograph"] .diagnostic-subject-group button:nth-of-type(3) {
+  border-left-color: var(--litho-subj-co);
+}
+
+:root[data-skin="lithograph"] .diagnostic-subject-group button:nth-of-type(3) .subject-shape {
+  color: var(--litho-subj-co);
+}
+
+:root[data-skin="lithograph"] .diagnostic-subject-group button:nth-of-type(3)::before {
+  content: "Q2" / "";
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+
+:root[data-skin="lithograph"] .diagnostic-subject-group button:nth-of-type(4) {
+  border-left-color: var(--litho-subj-os);
+}
+
+:root[data-skin="lithograph"] .diagnostic-subject-group button:nth-of-type(4) .subject-shape {
+  color: var(--litho-subj-os);
+}
+
+:root[data-skin="lithograph"] .diagnostic-subject-group button:nth-of-type(4)::before {
+  content: "Q3" / "";
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+
+:root[data-skin="lithograph"] .diagnostic-subject-group button:nth-of-type(5) {
+  border-left-color: var(--litho-subj-cn);
+}
+
+:root[data-skin="lithograph"] .diagnostic-subject-group button:nth-of-type(5) .subject-shape {
+  color: var(--litho-subj-cn);
+}
+
+:root[data-skin="lithograph"] .diagnostic-subject-group button:nth-of-type(5)::before {
+  content: "Q4" / "";
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+
+:root[data-skin="lithograph"] .diagnostic-subject-group button:hover:not([aria-pressed="true"]) {
+  border-color: var(--litho-euv);
+  background-color: var(--litho-euv-wash);
+  background-image: linear-gradient(225deg, var(--litho-euv) 0 6.5px, transparent 6.9px);
+  color: var(--litho-euv);
+}
+
+:root[data-skin="lithograph"] .diagnostic-subject-group button:active,
+:root[data-skin="lithograph"] .diagnostic-subject-group button[aria-pressed="true"] {
+  transform: none;
+}
+
+:root[data-skin="lithograph"] .diagnostic-subject-group button[aria-pressed="true"] {
+  border-color: var(--litho-euv);
+  border-left-color: var(--litho-euv);
+  background-color: var(--litho-euv);
+  background-image: none;
+  color: var(--litho-euv-ink);
+}
+
+:root[data-skin="lithograph"] .diagnostic-subject-group button[aria-pressed="true"] .subject-shape,
+:root[data-skin="lithograph"] .diagnostic-subject-group button[aria-pressed="true"]::before {
+  color: var(--litho-euv-ink);
+  opacity: 0.9;
+}
+
+/* Fault Binning Reason Chips */
+:root[data-skin="lithograph"] .diagnostic-mistake-group button.diagnostic-reason-chip {
+  border-radius: 0;
+  border: 1.5px solid var(--litho-line-heavy);
+  background-color: var(--bone);
+  background-image: linear-gradient(225deg, var(--litho-line-heavy) 0 6px, transparent 6.4px);
+  color: var(--ink-strong);
+  font-family: var(--litho-font-mono);
+  font-weight: 700;
+  clip-path: var(--litho-cut-sm);
+  transition: border-color 110ms var(--ease), background-color 110ms var(--ease), color 110ms var(--ease);
+}
+
+:root[data-skin="lithograph"] .diagnostic-mistake-group button.diagnostic-reason-chip::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  flex: 0 0 6px;
+  background: var(--litho-copper);
+}
+
+:root[data-skin="lithograph"] .diagnostic-mistake-group button.diagnostic-reason-chip:hover:not([aria-pressed="true"]) {
+  border-color: var(--litho-copper);
+  background-color: var(--litho-copper-wash);
+  background-image: linear-gradient(225deg, var(--litho-copper) 0 6px, transparent 6.4px);
+  color: var(--litho-copper);
+}
+
+:root[data-skin="lithograph"] .diagnostic-mistake-group button.diagnostic-reason-chip:active,
+:root[data-skin="lithograph"] .diagnostic-mistake-group button.diagnostic-reason-chip[aria-pressed="true"] {
+  transform: none;
+}
+
+:root[data-skin="lithograph"] .diagnostic-mistake-group button.diagnostic-reason-chip[aria-pressed="true"] {
+  border-color: var(--litho-copper);
+  background-color: var(--litho-copper);
+  background-image: none;
+  color: var(--litho-copper-ink);
+}
+
+:root[data-skin="lithograph"] .diagnostic-mistake-group button.diagnostic-reason-chip[aria-pressed="true"]::before {
+  background: var(--litho-copper-ink);
+}
+
+:root[data-skin="lithograph"] .diagnostic-filters .sec-wrong-toolbar {
+  padding-top: 12px;
+  margin-bottom: 0;
+  border-top: 1px dashed var(--line);
+}
+
+:root[data-skin="lithograph"] .sec-wrong-count {
+  font-family: var(--litho-font-mono);
+}
+
+:root[data-skin="lithograph"] .sec-wrong-count strong {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  padding: 2px 8px;
+  margin-inline: 3px;
+  border: 1.5px solid var(--litho-copper);
+  background: var(--litho-dark-bg);
+  color: var(--litho-dark-copper);
+  font-family: var(--litho-font-mono);
+  font-weight: 800;
+  clip-path: var(--litho-cut-sm);
+}
+
+:root[data-skin="lithograph"] .question-list.wrong-list.sec-q-list {
+  border-top-color: var(--litho-copper);
+}
+
+:root[data-skin="lithograph"] .question-list.wrong-list.sec-q-list .question-row.sec-wrong-row {
+  grid-template-columns: 48px minmax(0, 1fr) auto;
+  box-shadow: inset 3.5px 0 0 var(--litho-copper);
+}
+
+:root[data-skin="lithograph"] .wrong-list .question-number.static {
+  border-color: var(--litho-copper);
+  border-top-width: 2.5px;
+  color: var(--litho-dark-copper);
+}
+
+:root[data-skin="lithograph"] .wrong-list .question-number.static::before {
+  content: "ERR" / "";
+  color: var(--litho-dark-copper);
+}
+
+:root[data-skin="lithograph"] .sec-wrong-tally {
+  padding: 2px 8px;
+  border: 1px solid var(--litho-copper);
+  background-color: var(--litho-copper-wash);
+  background-image: linear-gradient(225deg, var(--litho-copper) 0 5.5px, transparent 5.9px);
+  color: var(--litho-copper);
+  font-family: var(--litho-font-mono);
+  font-size: 12px;
+  font-weight: 750;
+  clip-path: var(--litho-cut-sm);
+}
+
+:root[data-skin="lithograph"] .diagnostic-reason {
+  border-radius: 0;
+  border: 1.5px solid var(--litho-copper);
+  background-color: var(--litho-copper-wash);
+  background-image: linear-gradient(225deg, var(--litho-copper) 0 5.8px, transparent 6.2px);
+  color: var(--litho-copper);
+  font-family: var(--litho-font-mono);
+  font-size: 12px;
+  font-weight: 750;
+  clip-path: var(--litho-cut-sm);
+}
+
+:root[data-skin="lithograph"] .diagnostic-reason.is-unmarked {
+  border-style: dashed;
+  border-color: var(--line);
+  background-color: var(--bone);
+  background-image: none;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+:root[data-skin="lithograph"] .diagnostic-note {
+  border-radius: 0;
+  border: 1.5px solid var(--litho-line-heavy);
+  border-left: 4px solid var(--litho-copper);
+  background: var(--bone);
+}
+
+:root[data-skin="lithograph"] .diagnostic-note[open] {
+  border-color: var(--litho-copper);
+  background: color-mix(in srgb, var(--litho-copper-wash) 44%, var(--paper));
+}
+
+:root[data-skin="lithograph"] .diagnostic-note-toggle {
+  font-family: var(--litho-font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--litho-euv);
+}
+
+/* ==========================================================================
+   15. Stats Telemetry — Mask Numeric Nameplates, Etched Bars & Yield Matrix (/stats)
+   ========================================================================== */
+
+:root[data-skin="lithograph"] .sec-stats .sec-metric-grid,
+:root[data-skin="lithograph"] .sec-summary .sec-metric-grid,
+:root[data-skin="lithograph"] .settings-page.sec-settings .data-summary {
+  counter-reset: litho-metric;
+}
+
+:root[data-skin="lithograph"] .sec-stats .sec-metric-grid article,
+:root[data-skin="lithograph"] .sec-summary .sec-metric-grid article,
+:root[data-skin="lithograph"] .settings-page.sec-settings .data-summary article {
+  counter-increment: litho-metric;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-top: 3px solid var(--litho-euv);
+}
+
+:root[data-skin="lithograph"] .sec-stats .sec-metric-grid article:nth-child(2),
+:root[data-skin="lithograph"] .sec-summary .sec-metric-grid article:nth-child(2),
+:root[data-skin="lithograph"] .settings-page.sec-settings .data-summary article:nth-child(2) {
+  border-top-color: var(--litho-nitride);
+}
+
+:root[data-skin="lithograph"] .sec-stats .sec-metric-grid article:nth-child(3),
+:root[data-skin="lithograph"] .sec-summary .sec-metric-grid article:nth-child(3),
+:root[data-skin="lithograph"] .settings-page.sec-settings .data-summary article:nth-child(3) {
+  border-top-color: var(--litho-copper);
+}
+
+:root[data-skin="lithograph"] .sec-stats .sec-metric-grid article:nth-child(4),
+:root[data-skin="lithograph"] .sec-summary .sec-metric-grid article:nth-child(4) {
+  border-top-color: var(--litho-line-heavy);
+}
+
+:root[data-skin="lithograph"] .sec-stats .sec-metric-grid article .sec-metric-label,
+:root[data-skin="lithograph"] .settings-page.sec-settings .data-summary article .sec-metric-label {
+  margin-bottom: 0;
+  font-family: var(--litho-font-mono);
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: 0.03em;
+}
+
+:root[data-skin="lithograph"] .sec-stats .sec-metric-grid article .sec-metric-label::after,
+:root[data-skin="lithograph"] .settings-page.sec-settings .data-summary article .sec-metric-label::after {
+  content: "M0" counter(litho-metric) / "";
+  margin-left: auto;
+  padding-right: 10px;
+  font-family: var(--litho-font-mono);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+:root[data-skin="lithograph"] .sec-summary .sec-metric-grid article > span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0;
+  font-family: var(--litho-font-mono);
+  font-size: 12px;
+  font-weight: 750;
+}
+
+:root[data-skin="lithograph"] .sec-summary .sec-metric-grid article > span::after {
+  content: "M0" counter(litho-metric) / "";
+  padding-right: 10px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+/* Monospace Recessed Photomask Numeric Nameplate */
+:root[data-skin="lithograph"] .sec-stats .sec-metric-grid article > strong,
+:root[data-skin="lithograph"] .sec-summary .sec-metric-grid article > strong,
+:root[data-skin="lithograph"] .settings-page.sec-settings .data-summary article > strong {
+  display: inline-flex;
+  align-items: baseline;
+  align-self: flex-start;
+  gap: 5px;
+  padding: 7px 14px;
+  border: 1.5px solid var(--litho-line-heavy);
+  border-left: 3.5px solid var(--litho-dark-euv);
+  background-color: var(--litho-dark-bg);
+  background-image:
+    linear-gradient(225deg, var(--litho-line-heavy) 0 5.8px, transparent 6.2px),
+    linear-gradient(to right, var(--litho-graph-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--litho-graph-grid) 1px, transparent 1px);
+  background-size: 100% 100%, 12px 12px, 12px 12px;
+  color: var(--litho-dark-euv);
+  font-family: var(--litho-font-mono);
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  clip-path: var(--litho-cut-sm);
+}
+
+:root[data-skin="lithograph"] .sec-stats .sec-metric-grid article:nth-child(2) > strong,
+:root[data-skin="lithograph"] .sec-summary .sec-metric-grid article:nth-child(2) > strong,
+:root[data-skin="lithograph"] .settings-page.sec-settings .data-summary article:nth-child(2) > strong {
+  border-left-color: var(--litho-dark-nitride);
+  color: var(--litho-dark-nitride);
+}
+
+:root[data-skin="lithograph"] .sec-stats .sec-metric-grid article:nth-child(3) > strong,
+:root[data-skin="lithograph"] .sec-summary .sec-metric-grid article:nth-child(3) > strong,
+:root[data-skin="lithograph"] .settings-page.sec-settings .data-summary article:nth-child(3) > strong {
+  border-left-color: var(--litho-dark-copper);
+  color: var(--litho-dark-copper);
+}
+
+:root[data-skin="lithograph"] .sec-stats .sec-metric-grid article:nth-child(4) > strong,
+:root[data-skin="lithograph"] .sec-summary .sec-metric-grid article:nth-child(4) > strong {
+  border-left-color: var(--litho-dark-cn);
+  color: var(--litho-dark-text);
+}
+
+:root[data-skin="lithograph"] .sec-stats .sec-metric-grid article > strong small,
+:root[data-skin="lithograph"] .sec-summary .sec-metric-grid article > strong small,
+:root[data-skin="lithograph"] .settings-page.sec-settings .data-summary article > strong small {
+  color: var(--litho-dark-dim);
+  font-size: 13px;
+}
+
+:root[data-skin="lithograph"] .sec-evidence-panel,
+:root[data-skin="lithograph"] .sec-stats-grid .sec-panel,
+:root[data-skin="lithograph"] .sec-stats .weakness-section.sec-panel {
+  border: 1.5px solid var(--litho-line-heavy);
+  border-top: 3px solid var(--litho-euv);
+}
+
+:root[data-skin="lithograph"] .sec-evidence-grid > div {
+  border-radius: 0;
+  border: 1.5px solid var(--litho-line-heavy);
+  border-left: 3.5px solid var(--litho-euv);
+  background-color: var(--bone);
+  background-image: linear-gradient(225deg, var(--litho-line-heavy) 0 5.8px, transparent 6.2px);
+  clip-path: var(--litho-cut-sm);
+}
+
+:root[data-skin="lithograph"] .sec-evidence-grid > div:nth-child(2) {
+  border-left-color: var(--litho-nitride);
+}
+
+:root[data-skin="lithograph"] .sec-evidence-grid > div:nth-child(3) {
+  border-left-color: var(--litho-copper);
+}
+
+:root[data-skin="lithograph"] .sec-evidence-grid > div:nth-child(4) {
+  border-left-color: var(--litho-subj-cn);
+}
+
+:root[data-skin="lithograph"] .sec-evidence-grid dt {
+  font-family: var(--litho-font-mono);
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: 0.03em;
+}
+
+:root[data-skin="lithograph"] .sec-evidence-grid dd strong {
+  font-family: var(--litho-font-mono);
+  font-size: 20px;
+}
+
+/* 4-Subject Segmented Photolithography Etched Accuracy Bars */
+:root[data-skin="lithograph"] .sec-accuracy-row:has(.sec-bar-ds) .subject-shape {
+  color: var(--litho-subj-ds);
+}
+
+:root[data-skin="lithograph"] .sec-accuracy-row:has(.sec-bar-co) .subject-shape {
+  color: var(--litho-subj-co);
+}
+
+:root[data-skin="lithograph"] .sec-accuracy-row:has(.sec-bar-os) .subject-shape {
+  color: var(--litho-subj-os);
+}
+
+:root[data-skin="lithograph"] .sec-accuracy-row:has(.sec-bar-cn) .subject-shape {
+  color: var(--litho-subj-cn);
+}
+
+:root[data-skin="lithograph"] .sec-accuracy-head {
+  font-family: var(--litho-font-mono);
+  font-weight: 700;
+}
+
+:root[data-skin="lithograph"] .sec-accuracy-track {
+  height: 14px;
+  padding: 2px;
+  border-radius: 0;
+  border: 1.5px solid var(--litho-line-heavy);
+  background-color: var(--litho-dark-bg);
+  background-image: repeating-linear-gradient(90deg, rgba(201, 133, 255, 0.14) 0 1px, transparent 1px 10px);
+}
+
+:root[data-skin="lithograph"] .sec-accuracy-track span {
+  border-radius: 0;
+}
+
+:root[data-skin="lithograph"] .sec-bar-ds {
+  background: repeating-linear-gradient(90deg, var(--litho-dark-nitride) 0 8px, rgba(10, 7, 18, 0.72) 8px 10px);
+}
+
+:root[data-skin="lithograph"] .sec-bar-co {
+  background: repeating-linear-gradient(90deg, var(--litho-dark-euv) 0 8px, rgba(10, 7, 18, 0.72) 8px 10px);
+}
+
+:root[data-skin="lithograph"] .sec-bar-os {
+  background: repeating-linear-gradient(90deg, var(--litho-dark-copper) 0 8px, rgba(10, 7, 18, 0.72) 8px 10px);
+}
+
+:root[data-skin="lithograph"] .sec-bar-cn {
+  background: repeating-linear-gradient(90deg, var(--litho-dark-cn) 0 8px, rgba(10, 7, 18, 0.72) 8px 10px);
+}
+
+/* 12-Week Silicon Die Yield Matrix (EUV Violet to Silicon Nitride Green) */
+:root[data-skin="lithograph"] .activity-section .heatmap {
+  grid-template-rows: repeat(7, 17px);
+  grid-auto-columns: 17px;
+  gap: 5px;
+  justify-content: center;
+  padding: 15px 14px;
+  border-radius: 0;
+  border: 1.5px solid var(--litho-line-heavy);
+  background-color: var(--litho-dark-bg);
+  background-image:
+    linear-gradient(to right, var(--litho-graph-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--litho-graph-grid) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+:root[data-skin="lithograph"] .activity-section .heatmap span {
+  width: 17px;
+  height: 17px;
+}
+
+:root[data-skin="lithograph"] .heatmap span,
+:root[data-skin="lithograph"] .heatmap-legend i {
+  border-radius: 0;
+  background: var(--litho-heat-0);
+  box-shadow: inset 0 0 0 1px rgba(201, 133, 255, 0.16);
+  transition: transform 120ms var(--ease), box-shadow 120ms var(--ease);
+}
+
+:root[data-skin="lithograph"] .heatmap span:not([data-future="true"]):hover {
+  transform: scale(1.24);
+  box-shadow: 0 0 0 1.5px var(--litho-dark-bg), 0 0 0 3px var(--litho-dark-copper);
+  z-index: 2;
+}
+
+:root[data-skin="lithograph"] .heatmap span[data-level="0"],
+:root[data-skin="lithograph"] .heatmap-legend i[data-level="0"] {
+  background: var(--litho-heat-0) !important;
+}
+
+:root[data-skin="lithograph"] .heatmap span[data-level="1"],
+:root[data-skin="lithograph"] .heatmap-legend i[data-level="1"] {
+  background: var(--litho-heat-1) !important;
+}
+
+:root[data-skin="lithograph"] .heatmap span[data-level="2"],
+:root[data-skin="lithograph"] .heatmap-legend i[data-level="2"] {
+  background: var(--litho-heat-2) !important;
+}
+
+:root[data-skin="lithograph"] .heatmap span[data-level="3"],
+:root[data-skin="lithograph"] .heatmap-legend i[data-level="3"] {
+  background: var(--litho-heat-3) !important;
+  box-shadow: inset 0 0 0 1px rgba(63, 227, 155, 0.25);
+}
+
+:root[data-skin="lithograph"] .heatmap span[data-level="4"],
+:root[data-skin="lithograph"] .heatmap-legend i[data-level="4"] {
+  background: var(--litho-heat-4) !important;
+  box-shadow: 0 0 6px rgba(63, 227, 155, 0.52);
+}
+
+:root[data-skin="lithograph"] .heatmap span[data-future="true"] {
+  background: transparent !important;
+  box-shadow: inset 0 0 0 1px rgba(201, 133, 255, 0.08);
+}
+
+:root[data-skin="lithograph"] .heatmap-meta {
+  margin-top: 8px;
+  font-family: var(--litho-font-mono);
+}
+
+:root[data-skin="lithograph"] .activity-section .heatmap-legend {
+  width: fit-content;
+  margin-left: auto;
+  padding: 5px 10px;
+  border-radius: 0;
+  border: 1.5px solid var(--litho-line-heavy);
+  background: var(--litho-dark-bg);
+  color: var(--litho-dark-dim);
+  font-family: var(--litho-font-mono);
+  font-size: 12px;
+  clip-path: var(--litho-cut-sm);
+}
+
+:root[data-skin="lithograph"] .diagnostic-concept-state strong {
+  border-left: 3.5px solid var(--litho-copper);
+  font-family: var(--litho-font-mono);
+}
+
+@media (min-width: 761px) {
+  :root[data-skin="lithograph"] .sec-stats .weakness-list article {
+    grid-template-columns: minmax(0, 1fr) minmax(128px, auto) auto;
+  }
+}
+
+/* Practice Summary Log Cards */
+:root[data-skin="lithograph"] .sec-summary .sec-summary-card {
+  border-left: 4px solid var(--litho-line-heavy);
+}
+
+:root[data-skin="lithograph"] .sec-summary .sec-summary-card:has(.sec-outcome-tag.is-ok) {
+  border-left-color: var(--litho-nitride);
+}
+
+:root[data-skin="lithograph"] .sec-summary .sec-summary-card:has(.sec-outcome-tag.is-wrong) {
+  border-left-color: var(--litho-copper);
+}
+
+:root[data-skin="lithograph"] .sec-summary .sec-outcome-tag {
+  border-radius: 0;
+  font-family: var(--litho-font-mono);
+  font-size: 12px;
+  font-weight: 750;
+  clip-path: var(--litho-cut-sm);
+}
+
+:root[data-skin="lithograph"] .sec-summary .sec-outcome-tag.is-ok {
+  border-color: var(--litho-nitride);
+  background: var(--litho-nitride-wash);
+  color: var(--litho-nitride);
+}
+
+:root[data-skin="lithograph"] .sec-summary .sec-outcome-tag.is-wrong {
+  border-color: var(--litho-copper);
+  background: var(--litho-copper-wash);
+  color: var(--litho-copper);
+}
+
+:root[data-skin="lithograph"] .sec-summary .sec-summary-toggle {
+  border-radius: 0;
+  border: 1.5px solid var(--litho-line-heavy);
+  background: var(--paper-2);
+  color: var(--ink-strong);
+  font-family: var(--litho-font-mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 4px 10px;
+  clip-path: var(--litho-cut-sm);
+}
+
+:root[data-skin="lithograph"] .sec-summary .sec-summary-toggle:hover {
+  border-color: var(--litho-euv);
+  background: var(--litho-euv-wash);
+  color: var(--litho-euv);
+}
+
+:root[data-skin="lithograph"] .sec-summary .sec-concept-links li {
+  border-radius: 0;
+  border: 1.5px solid var(--litho-line-heavy);
+  border-left: 3.5px solid var(--litho-euv);
+  background: var(--bone);
+  font-family: var(--litho-font-mono);
+  clip-path: var(--litho-cut-sm);
+}
+
+/* ==========================================================================
+   16. Mock Exam — Exposure Desk, Laser-Pulse Timer & Yield Sign-Off (/mock)
+   ========================================================================== */
+
+:root[data-skin="lithograph"] .mock-overview-page .today-breakdown {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+:root[data-skin="lithograph"] .mock-overview-page .today-breakdown span {
+  padding: 3px 9px;
+  border: 1.5px solid var(--litho-line-heavy);
+  border-radius: 0;
+  background-color: var(--bone);
+  background-image: linear-gradient(225deg, var(--litho-line-heavy) 0 5.8px, transparent 6.2px);
+  color: var(--ink-strong);
+  font-family: var(--litho-font-mono);
+  font-size: 12.5px;
+  font-weight: 750;
+  clip-path: var(--litho-cut-sm);
+}
+
+:root[data-skin="lithograph"] .mock-overview-page .mock-rule-grid {
+  border: 1.5px solid var(--litho-line-heavy);
+  border-top: 3px solid var(--litho-euv);
+  border-radius: 0;
+}
+
+:root[data-skin="lithograph"] .mock-overview-page .mock-rule-grid article {
+  border-right-color: var(--line);
+}
+
+:root[data-skin="lithograph"] .mock-overview-page .mock-rule-grid article svg {
+  color: var(--litho-euv);
+}
+
+:root[data-skin="lithograph"] .mock-overview-page .mock-rule-grid article:nth-child(2) svg {
+  color: var(--litho-copper);
+}
+
+:root[data-skin="lithograph"] .mock-overview-page .mock-rule-grid article:nth-child(3) svg {
+  color: var(--litho-nitride);
+}
+
+:root[data-skin="lithograph"] .mock-overview-page .mock-rule-grid article:nth-child(4) svg {
+  color: var(--litho-subj-cn);
+}
+
+:root[data-skin="lithograph"] .mock-overview-page .mock-rule-grid article strong {
+  font-family: var(--litho-font-mono);
+  font-size: 20px;
+  font-weight: 800;
+}
+
+:root[data-skin="lithograph"] .mock-overview-page .review-warning {
+  border-radius: 0;
+  border: 1.5px solid var(--litho-copper);
+  border-left: 4px solid var(--litho-copper);
+  background: var(--litho-copper-wash);
+}
+
+:root[data-skin="lithograph"] .mock-overview-page .section-heading-row {
+  border-bottom: 1.5px solid var(--litho-line-heavy);
+}
+
+:root[data-skin="lithograph"] .mock-overview-page .section-heading-row > span {
+  padding: 3px 9px;
+  border-radius: 0;
+  border: 1.5px solid var(--litho-line-heavy);
+  background: var(--litho-dark-bg);
+  color: var(--litho-dark-euv);
+  font-family: var(--litho-font-mono);
+  font-weight: 800;
+  clip-path: var(--litho-cut-sm);
+}
+
+:root[data-skin="lithograph"] .mock-history-list {
+  border: 1.5px solid var(--litho-line-heavy);
+  border-top: 3px solid var(--litho-euv);
+  border-radius: 0;
+}
+
+:root[data-skin="lithograph"] .mock-history-list article {
+  border-bottom-color: var(--line);
+}
+
+:root[data-skin="lithograph"] .mock-status-mark {
+  border-radius: 0;
+  background: var(--litho-copper);
+}
+
+:root[data-skin="lithograph"] .mock-status-mark.in-progress {
+  background: var(--litho-euv);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--litho-euv) 68%, transparent);
+}
+
+:root[data-skin="lithograph"] .mock-status-mark.submitted {
+  background: var(--litho-copper);
+}
+
+:root[data-skin="lithograph"] .mock-status-mark.completed {
+  background: var(--litho-nitride);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--litho-nitride) 60%, transparent);
+}
+
+:root[data-skin="lithograph"] .mock-history-score strong {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2px;
+  padding: 4px 10px;
+  border-radius: 0;
+  border: 1.5px solid var(--litho-line-heavy);
+  background: var(--litho-dark-bg);
+  color: var(--litho-dark-nitride);
+  font-family: var(--litho-font-mono);
+  font-size: 16px;
+  font-weight: 800;
+  clip-path: var(--litho-cut-sm);
+}
+
+:root[data-skin="lithograph"] .mock-history-score strong small {
+  color: var(--litho-dark-dim);
+}
+
+/* Mock Exam Active Session — EUV Laser-Pulse Chronometer & Self-Score Desk */
+:root[data-skin="lithograph"] .mock-exam-topbar.rl-topbar {
+  border-bottom: 2px solid var(--litho-line-heavy);
+  background: var(--paper);
+}
+
+:root[data-skin="lithograph"] .mock-exam-topbar.rl-topbar h1 {
+  font-family: var(--litho-font-stencil);
+  font-stretch: condensed;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: var(--ink-strong);
+}
+
+:root[data-skin="lithograph"] .mock-exam-topbar.rl-topbar .mock-topbar-meta .mock-timer {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 4px 12px;
+  border-radius: 0;
+  border: 1.5px solid var(--litho-euv);
+  background-color: var(--litho-dark-bg);
+  background-image:
+    linear-gradient(225deg, var(--litho-euv) 0 5.8px, transparent 6.2px),
+    repeating-linear-gradient(90deg, rgba(201, 133, 255, 0.1) 0 1px, transparent 1px 12px),
+    linear-gradient(180deg, rgba(201, 133, 255, 0.1) 0%, transparent 55%);
+  color: var(--litho-dark-text);
+  font-family: var(--litho-font-mono);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+  clip-path: var(--litho-cut-sm);
+}
+
+:root[data-skin="lithograph"] .mock-exam-topbar.rl-topbar .mock-topbar-meta .mock-timer::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  flex: 0 0 8px;
+  transform: rotate(45deg);
+  background: var(--litho-dark-copper);
+  box-shadow: 0 0 8px rgba(255, 155, 74, 0.9);
+}
+
+:root[data-skin="lithograph"] .mock-exam-topbar.rl-topbar .mock-submit-btn:not(:disabled) {
+  border-color: var(--litho-copper);
+  background-color: var(--litho-copper-wash);
+  background-image:
+    linear-gradient(225deg, var(--litho-copper) 0 6.8px, transparent 7.2px),
+    linear-gradient(45deg, var(--litho-copper) 0 6.8px, transparent 7.2px);
+  color: var(--litho-copper);
+  font-family: var(--litho-font-mono);
+  font-weight: 800;
+}
+
+:root[data-skin="lithograph"] .mock-exam-topbar.rl-topbar .mock-submit-btn:hover:not(:disabled) {
+  border-color: var(--litho-copper);
+  background-color: var(--litho-copper);
+  background-image: none;
+  color: var(--litho-copper-ink);
+}
+
+:root[data-skin="lithograph"] .mock-exam-topbar.rl-topbar .mock-status-pill {
+  border-radius: 0;
+  border: 1.5px solid var(--litho-line-heavy);
+  font-family: var(--litho-font-mono);
+  font-weight: 800;
+  clip-path: var(--litho-cut-sm);
+}
+
+:root[data-skin="lithograph"] .mock-exam-topbar.rl-topbar .mock-status-pill.submitted {
+  border-color: var(--litho-copper);
+  background: var(--litho-copper-wash);
+  color: var(--litho-copper);
+}
+
+:root[data-skin="lithograph"] .mock-exam-topbar.rl-topbar .mock-status-pill.completed {
+  border-color: var(--litho-nitride);
+  background: var(--litho-nitride-wash);
+  color: var(--litho-nitride);
+}
+
+:root[data-skin="lithograph"] .mock-palette .palette-grid.rl-palette-grid button.done {
+  border-color: var(--litho-nitride);
+  background: var(--litho-nitride-wash);
+  color: var(--litho-nitride);
+}
+
+:root[data-skin="lithograph"] .mock-palette .palette-grid.rl-palette-grid button.current {
+  border-color: var(--litho-euv);
+  background: var(--litho-euv);
+  color: var(--litho-euv-ink);
+}
+
+:root[data-skin="lithograph"] .mock-palette .palette-grid.rl-palette-grid button.current.done {
+  box-shadow: inset 0 -3px 0 var(--litho-dark-nitride);
+}
+
+:root[data-skin="lithograph"] .mock-palette .palette-legend i {
+  border-radius: 0;
+  border: 1px solid var(--litho-line-heavy);
+}
+
+:root[data-skin="lithograph"] .mock-palette .palette-legend i.done {
+  border-color: var(--litho-nitride);
+  background: var(--litho-nitride);
+}
+
+:root[data-skin="lithograph"] .mock-palette .palette-legend i.mock-pending {
+  background: var(--litho-die-0);
+}
+
+:root[data-skin="lithograph"] .mock-question-workspace.rl-workspace .mock-result-banner {
+  border-radius: 0;
+  border: 1.5px solid var(--litho-copper);
+  border-left: 5px solid var(--litho-copper);
+  background: var(--litho-copper-wash);
+  color: var(--ink-strong);
+  font-family: var(--litho-font-mono);
+}
+
+:root[data-skin="lithograph"] .mock-question-workspace.rl-workspace .mock-result-banner.complete {
+  border-color: var(--litho-nitride);
+  border-left-width: 5px;
+  background: var(--litho-nitride-wash);
+  color: var(--litho-nitride);
+}
+
+:root[data-skin="lithograph"] .mock-question-workspace.rl-workspace .mock-save-notice {
+  padding: 6px 11px;
+  border-radius: 0;
+  border: 1.5px solid var(--litho-nitride);
+  border-left-width: 4px;
+  background: var(--litho-nitride-wash);
+  color: var(--litho-nitride);
+  font-family: var(--litho-font-mono);
+  font-weight: 700;
+}
+
+:root[data-skin="lithograph"] .mock-question-position {
+  padding: 3px 8px;
+  border: 1.5px solid var(--litho-line-heavy);
+  background-color: var(--bone);
+  background-image: linear-gradient(225deg, var(--litho-line-heavy) 0 5.8px, transparent 6.2px);
+  color: var(--ink-strong);
+  font-family: var(--litho-font-mono);
+  font-weight: 750;
+  clip-path: var(--litho-cut-sm);
+}
+
+:root[data-skin="lithograph"] .rl-badges .rl-subject-badge {
+  border-radius: 0;
+  border: 1.5px solid var(--litho-line-heavy);
+  border-left: 3.5px solid var(--litho-euv);
+  background-color: var(--bone);
+  background-image: linear-gradient(225deg, var(--litho-line-heavy) 0 5.8px, transparent 6.2px);
+  font-family: var(--litho-font-mono);
+  font-weight: 750;
+  clip-path: var(--litho-cut-sm);
+}
+
+:root[data-skin="lithograph"] .mock-exam-tools.rl-tools .mock-score-facts {
+  border-radius: 0;
+  border: 1.5px solid var(--litho-line-heavy);
+  border-top: 3px solid var(--litho-euv);
+}
+
+:root[data-skin="lithograph"] .mock-exam-tools.rl-tools .mock-score-facts > div {
+  border-color: var(--line);
+}
+
+:root[data-skin="lithograph"] .mock-exam-tools.rl-tools .mock-score-facts > div:last-child {
+  background-color: var(--litho-dark-bg);
+  background-image:
+    linear-gradient(to right, var(--litho-graph-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--litho-graph-grid) 1px, transparent 1px);
+  background-size: 12px 12px;
+}
+
+:root[data-skin="lithograph"] .mock-exam-tools.rl-tools .mock-score-facts > div:last-child dt {
+  color: var(--litho-dark-dim);
+  font-family: var(--litho-font-mono);
+}
+
+:root[data-skin="lithograph"] .mock-exam-tools.rl-tools .mock-score-facts > div:last-child dd {
+  color: var(--litho-dark-euv);
+  font-family: var(--litho-font-mono);
+  font-size: 14px;
+}
+
+:root[data-skin="lithograph"] .mock-exam-tools.rl-tools .mock-rubric-list label {
+  border-radius: 0;
+  border: 1.5px solid var(--litho-line-heavy);
+  background-color: var(--bone);
+  background-image: linear-gradient(225deg, var(--litho-line-heavy) 0 5.8px, transparent 6.2px);
+  clip-path: var(--litho-cut-sm);
+  transition: border-color 110ms var(--ease), background-color 110ms var(--ease);
+}
+
+:root[data-skin="lithograph"] .mock-exam-tools.rl-tools .mock-rubric-list label:hover {
+  border-color: var(--litho-euv);
+  background-color: var(--litho-euv-wash);
+  background-image: linear-gradient(225deg, var(--litho-euv) 0 5.8px, transparent 6.2px);
+}
+
+:root[data-skin="lithograph"] .mock-exam-tools.rl-tools .mock-rubric-list label:has(input:checked) {
+  border-color: var(--litho-nitride);
+  background-color: var(--litho-nitride-wash);
+  background-image: linear-gradient(225deg, var(--litho-nitride) 0 5.8px, transparent 6.2px);
+}
+
+:root[data-skin="lithograph"] .mock-exam-tools.rl-tools .mock-self-score-panel blockquote {
+  border-radius: 0;
+  border: 1.5px solid var(--litho-line-heavy);
+  border-left: 4px solid var(--litho-copper);
+  background: var(--bone);
+  color: var(--ink);
+}
+
+:root[data-skin="lithograph"] .mock-exam-tools.rl-tools .mock-complete-summary {
+  padding: 16px 14px;
+  border-radius: 0;
+  border: 1.5px solid var(--litho-nitride);
+  border-top: 4px solid var(--litho-nitride);
+  background: var(--paper);
+}
+
+:root[data-skin="lithograph"] .mock-exam-tools.rl-tools .mock-complete-summary > strong {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  padding: 8px 15px;
+  border-radius: 0;
+  border: 1.5px solid var(--litho-dark-nitride);
+  background-color: var(--litho-dark-bg);
+  background-image:
+    linear-gradient(225deg, var(--litho-dark-nitride) 0 5.8px, transparent 6.2px),
+    linear-gradient(to right, var(--litho-graph-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--litho-graph-grid) 1px, transparent 1px);
+  background-size: 100% 100%, 16px 16px, 16px 16px;
+  color: var(--litho-dark-nitride);
+  font-family: var(--litho-font-mono);
+  font-size: 30px;
+  font-weight: 800;
+  clip-path: var(--litho-cut-sm);
+}
+
+:root[data-skin="lithograph"] .mock-exam-tools.rl-tools .mock-complete-summary > strong small {
+  color: var(--litho-dark-dim);
+}
+
+/* ==========================================================================
+   17. Documents Datasheet Ledger (/documents) & Optical PDF Toolbar (/documents/:id)
+   ========================================================================== */
+
+:root[data-skin="lithograph"] .server-upload {
+  border-top: 3px solid var(--litho-euv);
+}
+
+:root[data-skin="lithograph"] .server-offline-mark {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 8px;
+  border-radius: 0;
+  border: 1px solid var(--litho-nitride);
+  background: var(--litho-nitride-wash);
+  color: var(--litho-nitride);
+  font-family: var(--litho-font-mono);
+  font-size: 12px;
+  font-weight: 750;
+  clip-path: var(--litho-cut-sm);
+}
+
+:root[data-skin="lithograph"] .document-list.sec-doc-list {
+  border: 1.5px solid var(--litho-line-heavy);
+  border-top: 3px solid var(--litho-euv);
+  border-radius: 0;
+}
+
+:root[data-skin="lithograph"] .document-list.sec-doc-list .document-row {
+  border-bottom-color: var(--line);
+  transition: background-color 110ms var(--ease);
+}
+
+:root[data-skin="lithograph"] .document-list.sec-doc-list .document-row:hover {
+  background: color-mix(in srgb, var(--litho-euv-wash) 40%, var(--paper));
+}
+
+:root[data-skin="lithograph"] .sec-doc-icon {
+  border-radius: 0;
+  border: 1.5px solid var(--litho-line-heavy);
+  background-color: var(--paper-2);
+  background-image: linear-gradient(225deg, var(--litho-line-heavy) 0 6px, transparent 6.4px);
+  color: var(--ink-strong);
+  clip-path: var(--litho-cut-sm);
+  transition: background-color 110ms var(--ease), color 110ms var(--ease), border-color 110ms var(--ease);
+}
+
+:root[data-skin="lithograph"] .document-list.sec-doc-list .document-row:hover .sec-doc-icon {
+  border-color: var(--litho-euv);
+  background-color: var(--litho-euv);
+  background-image: none;
+  color: var(--litho-euv-ink);
+}
+
+:root[data-skin="lithograph"] .document-list.sec-doc-list .document-row:hover .document-file-icon {
+  color: var(--litho-euv-ink);
+}
+
+:root[data-skin="lithograph"] .document-actions .icon-command.danger:hover:not(:disabled) {
+  border-color: var(--litho-copper);
+  background-color: var(--litho-copper-wash);
+  background-image:
+    linear-gradient(225deg, var(--litho-copper) 0 6.8px, transparent 7.2px),
+    linear-gradient(45deg, var(--litho-copper) 0 6.8px, transparent 7.2px);
+  color: var(--litho-copper);
+}
+
+/* PDF Reader Optical Photomask Toolbar */
+:root[data-skin="lithograph"] .shell-v2 .pdf-reader-header {
+  border-top: 3px solid var(--litho-euv);
+  border-bottom: 2px solid var(--litho-line-heavy);
+  background: var(--paper);
+}
+
+:root[data-skin="lithograph"] .pdf-reader-kicker {
+  color: var(--litho-euv);
+  font-family: var(--litho-font-mono);
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+:root[data-skin="lithograph"] .pdf-reader-header h1 {
+  font-family: var(--litho-font-stencil);
+  font-stretch: condensed;
+  letter-spacing: 0.03em;
+}
+
+:root[data-skin="lithograph"] .shell-v2 .pdf-reader-header .secondary-command:not(:disabled),
+:root[data-skin="lithograph"] .shell-v2 .pdf-reader-header .icon-command:not(:disabled) {
+  border-radius: 0;
+  border: 1.5px solid var(--litho-line-heavy);
+  background-color: var(--paper-2);
+  background-image:
+    linear-gradient(225deg, var(--litho-line-heavy) 0 6.8px, transparent 7.2px),
+    linear-gradient(45deg, var(--litho-line-heavy) 0 6.8px, transparent 7.2px);
+  color: var(--ink-strong);
+  font-family: var(--litho-font-mono);
+  font-weight: 700;
+  clip-path: var(--litho-cut-btn);
+}
+
+:root[data-skin="lithograph"] .shell-v2 .pdf-reader-header .secondary-command:hover:not(:disabled),
+:root[data-skin="lithograph"] .shell-v2 .pdf-reader-header .icon-command:hover:not(:disabled) {
+  border-color: var(--litho-euv);
+  background-color: var(--litho-euv-wash);
+  background-image:
+    linear-gradient(225deg, var(--litho-euv) 0 6.8px, transparent 7.2px),
+    linear-gradient(45deg, var(--litho-euv) 0 6.8px, transparent 7.2px);
+  color: var(--litho-euv);
+}
+
+:root[data-skin="lithograph"] .shell-v2 .pdf-reader-header .icon-command:disabled {
+  border-radius: 0;
+  border: 1.5px solid var(--line);
+  background-color: var(--off);
+  background-image: none;
+  color: var(--muted);
+  clip-path: var(--litho-cut-btn);
+}
+
+:root[data-skin="lithograph"] .shell-v2 .pdf-reader-position > span,
+:root[data-skin="lithograph"] .shell-v2 .pdf-zoom-controls > span {
+  padding: 4px 9px;
+  border-radius: 0;
+  border: 1.5px solid var(--litho-line-heavy);
+  background-color: var(--litho-dark-bg);
+  background-image: linear-gradient(225deg, var(--litho-line-heavy) 0 5.8px, transparent 6.2px);
+  color: var(--litho-dark-euv);
+  font-family: var(--litho-font-mono);
+  font-size: 12.5px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  clip-path: var(--litho-cut-sm);
+}
+
+:root[data-skin="lithograph"] .shell-v2 .pdf-zoom-controls .secondary-command.selected {
+  border-color: var(--litho-euv);
+  background-color: var(--litho-euv);
+  background-image: none;
+  color: var(--litho-euv-ink);
+}
+
+:root[data-skin="lithograph"] .shell-v2 .pdf-reader-stage {
+  background-color: var(--bone);
+  background-image:
+    linear-gradient(to right, var(--litho-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--litho-grid) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+:root[data-skin="lithograph"] .shell-v2 .pdf-page-canvas canvas {
+  outline: 2px solid var(--litho-line-heavy);
+  box-shadow: var(--shadow-md);
+}
+
+/* ==========================================================================
+   18. More Module Bays (/more) & Cleanroom Server Login Console (AccountGate)
+   ========================================================================== */
+
+:root[data-skin="lithograph"] .more-grid.sec-more-grid {
+  counter-reset: litho-bay;
+}
+
+:root[data-skin="lithograph"] .more-grid.sec-more-grid a.sec-more-card {
+  counter-increment: litho-bay;
+  border-radius: 0;
+  border: 1.5px solid var(--litho-line-heavy);
+  border-left: 4px solid var(--litho-line-heavy);
+  background-color: var(--paper);
+  background-image: linear-gradient(225deg, var(--litho-line-heavy) 0 10.5px, transparent 10.9px);
+  clip-path: var(--litho-cut-lg);
+  transition: border-color 110ms var(--ease), background-color 110ms var(--ease);
+}
+
+:root[data-skin="lithograph"] .more-grid.sec-more-grid a.sec-more-card:nth-child(6) {
+  border-left-color: var(--litho-subj-co);
+}
+
+:root[data-skin="lithograph"] .more-grid.sec-more-grid a.sec-more-card:nth-child(7) {
+  border-left-color: var(--litho-subj-ds);
+}
+
+:root[data-skin="lithograph"] .more-grid.sec-more-grid a.sec-more-card:nth-child(8) {
+  border-left-color: var(--litho-subj-os);
+}
+
+:root[data-skin="lithograph"] .more-grid.sec-more-grid a.sec-more-card:nth-child(9) {
+  border-left-color: var(--litho-subj-cn);
+}
+
+:root[data-skin="lithograph"] .more-grid.sec-more-grid a.sec-more-card:hover {
+  border-color: var(--litho-euv);
+  border-left-color: var(--litho-euv);
+  background-color: color-mix(in srgb, var(--litho-euv-wash) 44%, var(--paper));
+  background-image: linear-gradient(225deg, var(--litho-euv) 0 10.5px, transparent 10.9px);
+}
+
+:root[data-skin="lithograph"] .sec-more-icon {
+  border-radius: 0;
+  border: 1.5px solid var(--litho-line-heavy);
+  background-color: var(--paper-2);
+  background-image: linear-gradient(225deg, var(--litho-line-heavy) 0 6px, transparent 6.4px);
+  color: var(--ink-strong);
+  clip-path: var(--litho-cut-sm);
+  transition: background-color 110ms var(--ease), border-color 110ms var(--ease), color 110ms var(--ease);
+}
+
+:root[data-skin="lithograph"] .more-grid.sec-more-grid a.sec-more-card:hover .sec-more-icon {
+  border-color: var(--litho-euv);
+  background-color: var(--litho-euv);
+  background-image: none;
+  color: var(--litho-euv-ink);
+}
+
+:root[data-skin="lithograph"] .sec-more-copy {
+  gap: 3px;
+}
+
+:root[data-skin="lithograph"] .sec-more-copy::before {
+  content: "MOD-0" counter(litho-bay) / "";
+  font-family: var(--litho-font-mono);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  color: var(--muted);
+  line-height: 1;
+}
+
+:root[data-skin="lithograph"] .more-grid.sec-more-grid a.sec-more-card:hover .sec-more-copy::before {
+  color: var(--litho-euv);
+}
+
+:root[data-skin="lithograph"] .sec-more-copy strong {
+  font-family: var(--litho-font-stencil);
+  font-stretch: condensed;
+  font-size: 16.5px;
+  letter-spacing: 0.03em;
+}
+
+:root[data-skin="lithograph"] .sec-more-arrow {
+  transition: transform 130ms var(--ease), color 110ms var(--ease);
+}
+
+:root[data-skin="lithograph"] .more-grid.sec-more-grid a.sec-more-card:hover .sec-more-arrow {
+  color: var(--litho-copper);
+  transform: translateX(3px);
+}
+
+:root[data-skin="lithograph"] .settings-page.sec-settings .storage-facts.sec-facts-list {
+  border-top: 3px solid var(--litho-euv);
+}
+
+/* Server Mode Cleanroom Login Console (AccountGate — Full Viewport Blueprint Backdrop) */
+:root[data-skin="lithograph"] .sec-auth-shell {
+  background-color: var(--bone);
+  background-image:
+    linear-gradient(to right, var(--litho-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--litho-grid) 1px, transparent 1px),
+    linear-gradient(to right, color-mix(in srgb, var(--litho-line-heavy) 16%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--litho-line-heavy) 16%, transparent) 1px, transparent 1px);
+  background-size: 28px 28px, 28px 28px, 140px 140px, 140px 140px;
+}
+
+:root[data-skin="lithograph"] .sec-auth-loading {
+  padding: 12px 18px;
+  border-radius: 0;
+  border: 1.5px solid var(--litho-euv);
+  background: var(--litho-dark-bg);
+  color: var(--litho-dark-euv);
+  font-family: var(--litho-font-mono);
+  font-weight: 750;
+  clip-path: var(--litho-cut-sm);
+}
+
+:root[data-skin="lithograph"] .sec-auth-box {
+  position: relative;
+}
+
+:root[data-skin="lithograph"] .sec-auth-brand {
+  margin-bottom: 0;
+  padding: 18px 20px;
+  border: 2px solid var(--litho-line-heavy);
+  border-bottom: 3px solid var(--litho-euv);
+  border-radius: 0;
+  background-color: var(--litho-dark-bg);
+  background-image:
+    linear-gradient(to right, var(--litho-graph-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--litho-graph-grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  clip-path: var(--litho-cut-lg);
+}
+
+:root[data-skin="lithograph"] .sec-auth-mark {
+  border: 1.5px solid var(--litho-dark-euv);
+  background: var(--litho-dark-panel);
+  clip-path: var(--litho-cut-sm);
+}
+
+:root[data-skin="lithograph"] .sec-auth-brand h1 {
+  color: var(--litho-dark-text);
+  font-family: var(--litho-font-stencil);
+  font-stretch: condensed;
+  font-size: 24px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+:root[data-skin="lithograph"] .sec-auth-brand p {
+  color: var(--litho-dark-dim);
+  font-family: var(--litho-font-mono);
+  font-size: 12.5px;
+}
+
+:root[data-skin="lithograph"] .study-panel.sec-auth-card {
+  margin-top: 0;
+  border: 2px solid var(--litho-line-heavy);
+  border-top: 0;
+  border-radius: 0;
+  background: var(--paper);
+}
+
+:root[data-skin="lithograph"] .study-panel.sec-auth-card h2 {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--litho-font-stencil);
+  font-stretch: condensed;
+  letter-spacing: 0.04em;
+}
+
+:root[data-skin="lithograph"] .study-panel.sec-auth-card h2::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  flex: 0 0 8px;
+  background: var(--litho-euv);
+}
+
+:root[data-skin="lithograph"] .study-panel.sec-auth-card label span {
+  font-family: var(--litho-font-mono);
+  font-size: 12.5px;
+  font-weight: 750;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+
+:root[data-skin="lithograph"] .study-panel.sec-auth-card input {
+  border-radius: 0;
+  border: 1.5px solid var(--litho-line-heavy);
+  background: var(--bone);
+  color: var(--ink-strong);
+}
+
+:root[data-skin="lithograph"] .study-panel.sec-auth-card input:focus {
+  border-color: var(--litho-euv);
+  background: var(--paper);
+  outline: 2px solid var(--litho-copper);
+  outline-offset: 1px;
+}
+
+:root[data-skin="lithograph"] .sec-auth-footnote {
+  font-family: var(--litho-font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+:root[data-skin="lithograph"] .account-sync-notice.sec-sync-notice {
+  border-radius: 0;
+  border: 1.5px solid var(--litho-line-heavy);
+  border-left: 4px solid var(--litho-copper);
+  background: var(--paper);
+}
+
+/* ==========================================================================
+   19. Micro-Animations & Strict Reduced-Motion Guard
    ========================================================================== */
 
 @keyframes litho-etch-lock {
@@ -2160,6 +4742,18 @@
   }
 }
 
+@keyframes litho-laser-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 9px rgba(255, 155, 74, 0.92), 0 0 0 2px rgba(201, 133, 255, 0.35);
+  }
+  50% {
+    opacity: 0.36;
+    box-shadow: 0 0 2px rgba(255, 155, 74, 0.28), 0 0 0 0 transparent;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   :root[data-skin="lithograph"] .task-ticket.is-just-done .task-ticket-btn {
     animation: litho-etch-lock 780ms ease-out 1;
@@ -2167,6 +4761,11 @@
 
   :root[data-skin="lithograph"] .concept-light-mark.is-concept-lit {
     animation: litho-etch-lock 840ms ease-out 1;
+  }
+
+  :root[data-skin="lithograph"] .mock-exam-topbar.rl-topbar .mock-topbar-meta .mock-timer::before,
+  :root[data-skin="lithograph"] .mock-status-mark.in-progress {
+    animation: litho-laser-pulse 1.9s ease-in-out infinite;
   }
 }
 
@@ -2187,13 +4786,16 @@
 
   :root[data-skin="lithograph"] .litho-pipe-stage:hover:not(:disabled),
   :root[data-skin="lithograph"] .litho-fire-btn:active:not(:disabled),
-  :root[data-skin="lithograph"] .primary-command:active:not(:disabled) {
+  :root[data-skin="lithograph"] .primary-command:active:not(:disabled),
+  :root[data-skin="lithograph"] .more-grid.sec-more-grid a.sec-more-card:hover .sec-more-arrow,
+  :root[data-skin="lithograph"] .heatmap span:not([data-future="true"]):hover,
+  :root[data-skin="lithograph"] .knowledge-page .knowledge-detail-panel .evidence-question-list a:hover {
     transform: none !important;
   }
 }
 
 /* ==========================================================================
-   13. Responsive Breakpoints (<= 1079px & <= 760px / 390px)
+   20. Responsive Breakpoints (<= 1079px & <= 760px / 390px)
    ========================================================================== */
 
 @media (max-width: 1079px) {
@@ -2315,12 +4917,153 @@
     padding: 14px 12px;
   }
 
+  /* Questions Filter Ruler & List on Mobile */
+  :root[data-skin="lithograph"] .sec-questions .sec-filter-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+
+  :root[data-skin="lithograph"] .sec-questions .segmented-control[aria-label="年份筛选"],
+  :root[data-skin="lithograph"] .sec-questions .segmented-control[aria-label="科目筛选"] {
+    width: 100%;
+  }
+
+  :root[data-skin="lithograph"] .sec-questions .segmented-control[aria-label="科目筛选"] button {
+    flex: 1 1 auto;
+    padding: 5px 10px;
+  }
+
+  :root[data-skin="lithograph"] .question-list.sec-q-list .question-row,
+  :root[data-skin="lithograph"] .question-list.wrong-list.sec-q-list .question-row.sec-wrong-row {
+    grid-template-columns: 42px minmax(0, 1fr);
+  }
+
+  :root[data-skin="lithograph"] .question-list.sec-q-list .question-number {
+    width: 42px;
+    height: 44px;
+    min-width: 42px;
+    min-height: 44px;
+    font-size: 13.5px;
+  }
+
+  /* Wrong Console & Stats on Mobile */
+  :root[data-skin="lithograph"] .diagnostic-filters {
+    padding: 12px;
+  }
+
+  :root[data-skin="lithograph"] .sec-stats .sec-metric-grid article > strong,
+  :root[data-skin="lithograph"] .sec-summary .sec-metric-grid article > strong,
+  :root[data-skin="lithograph"] .settings-page.sec-settings .data-summary article > strong {
+    font-size: 20px;
+    padding: 5px 10px;
+  }
+
+  :root[data-skin="lithograph"] .activity-section .heatmap {
+    grid-template-rows: repeat(7, 14px);
+    grid-auto-columns: 14px;
+    gap: 4px;
+    padding: 10px;
+    background-size: 18px 18px;
+  }
+
+  :root[data-skin="lithograph"] .activity-section .heatmap span {
+    width: 14px;
+    height: 14px;
+  }
+
+  /* Mock Laser-Pulse Timer on Mobile */
+  :root[data-skin="lithograph"] .mock-exam-topbar.rl-topbar .mock-topbar-meta .mock-timer {
+    padding: 3px 8px;
+    gap: 6px;
+    font-size: 12.5px;
+    letter-spacing: 0.03em;
+  }
+
+  :root[data-skin="lithograph"] .mock-exam-topbar.rl-topbar .mock-topbar-meta .mock-timer::before {
+    width: 6.5px;
+    height: 6.5px;
+    flex-basis: 6.5px;
+  }
+
+  /* Source Paper Modal Mobile Channel Plates */
+  :root[data-skin="lithograph"] .source-modal.rl-source-modal {
+    inset: 10px;
+  }
+
+  :root[data-skin="lithograph"] .source-pages.rl-source-pages > div::before {
+    padding: 5px 10px;
+    border-bottom: 1.5px solid var(--litho-euv);
+    background: var(--litho-dark-bg);
+    color: var(--litho-dark-euv);
+    font-family: var(--litho-font-mono);
+    font-weight: 800;
+    letter-spacing: 0.06em;
+  }
+
+  /* Knowledge Page Mobile Bottom Drawer — Reticle Inspection Sheet */
+  :root[data-skin="lithograph"] .knowledge-drawer-backdrop {
+    background: rgba(8, 6, 14, 0.74);
+  }
+
   :root[data-skin="lithograph"] .knowledge-page .knowledge-detail-panel.is-drawer-open {
     border: 2px solid var(--litho-line-heavy);
     border-top: 3px solid var(--litho-euv);
     border-bottom: 0;
     border-radius: 0;
     background: var(--paper);
+    box-shadow: 0 -14px 36px rgba(8, 6, 14, 0.48);
+  }
+
+  :root[data-skin="lithograph"] .knowledge-page .knowledge-detail-panel.is-drawer-open .knowledge-drawer-bar {
+    padding: 9px 12px;
+    border-bottom: 2px solid var(--litho-line-heavy);
+    background-color: var(--litho-dark-bg);
+    background-image:
+      linear-gradient(to right, var(--litho-graph-grid) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--litho-graph-grid) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  :root[data-skin="lithograph"] .knowledge-page .knowledge-detail-panel.is-drawer-open .knowledge-drawer-grab {
+    width: 48px;
+    height: 4px;
+    border-radius: 0;
+    background: var(--litho-dark-euv);
+    box-shadow: 0 0 8px rgba(201, 133, 255, 0.55);
+  }
+
+  :root[data-skin="lithograph"] .knowledge-page .knowledge-detail-panel.is-drawer-open .knowledge-drawer-close {
+    border: 1.5px solid var(--litho-dark-border);
+    border-radius: 0;
+    background-color: var(--litho-dark-panel);
+    background-image: none;
+    color: var(--litho-dark-text);
+    clip-path: var(--litho-cut-sm);
+  }
+
+  :root[data-skin="lithograph"] .knowledge-page .knowledge-detail-panel.is-drawer-open .knowledge-drawer-close:hover {
+    border-color: var(--litho-dark-copper);
+    color: var(--litho-dark-copper);
+  }
+
+  /* PDF Reader Toolbar on Mobile */
+  :root[data-skin="lithograph"] .shell-v2 .pdf-reader-header {
+    padding: 10px 12px;
+  }
+
+  :root[data-skin="lithograph"] .shell-v2 .pdf-reader-position > span,
+  :root[data-skin="lithograph"] .shell-v2 .pdf-zoom-controls > span {
+    padding: 2px 6px;
+    font-size: 12px;
+  }
+
+  /* Server Auth Console on Mobile */
+  :root[data-skin="lithograph"] .sec-auth-brand {
+    padding: 14px;
+  }
+
+  :root[data-skin="lithograph"] .study-panel.sec-auth-card {
+    padding: 18px 16px;
   }
 
   :root[data-skin="lithograph"] .shell-v2 .mobile-nav {
