@@ -168,7 +168,7 @@ test('reveals the bound supplement in practice and the erratum after exam submis
   await expect(supplement).toContainText('用于验收的解析正文');
   await expect(page.getByText(/本题文字解析缺失/)).toBeVisible();
   await supplement.getByText('查看依据').click();
-  await expect(supplement).toContainText('page 1 assumed');
+  await expect(supplement).toContainText('answers-1.jpg (printed page 84); answer 1');
   await supplement.screenshot({ path: info.outputPath('supplement.png') });
 
   const examId = 'supplement-exam-' + info.project.name;

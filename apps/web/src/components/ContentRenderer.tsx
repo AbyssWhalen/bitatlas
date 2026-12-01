@@ -68,13 +68,15 @@ function ContentImage({ block, asset, compact }: { block: ImageBlock; asset: Ass
   }
 
   const { x, y, width, height } = block.crop;
+  // Small diagrams would otherwise be blown up to the full column; cap them at 1.6x their scanned size.
+  const scanCap = `${Math.round(asset.width * width * 1.6)}px`;
   return (
     <div
       className="source-inline-crop"
       style={{
         position: 'relative',
         overflow: 'hidden',
-        width: compact ? 'min(100%, 240px)' : 'min(100%, 760px)',
+        width: compact ? `min(100%, 240px, ${scanCap})` : `min(100%, 760px, ${scanCap})`,
         aspectRatio: `${asset.width * width} / ${asset.height * height}`,
         margin: compact ? '8px auto' : '18px auto',
         border: '1px solid var(--line)',

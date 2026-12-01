@@ -1,9 +1,9 @@
 import { readFileSync } from 'node:fs';
-import { computeLearningPackHash, parseLearningPack, supplementBlockers } from '@408os/content-schema';
+import { computeLearningPackHash, learningItemFingerprint, parseLearningPack, supplementBlockers } from '@408os/content-schema';
 import { memberArticles, memberCreatedAt, memberDraftVersion, memberErrata, previousArticles, previousErratum, previousSupplements } from '../../../content/learning/member-draft.mjs';
 
 // published/member.json is a copy of the member pack currently in production. Reviewed edits are checked against it,
-// so every changed card, article or supplement must carry a higher item version. Replace it after each publish.
+// 来源题版重新绑定可沿用卡片和讲解版本；补充条目有任何改动均须升版。
 const publishedFile = new URL('../../../content/learning/published/member.json', import.meta.url);
 const publishedVersion = '2026.11.30.5';
 const publishedSha256 = '520c5e572be1a52f4fbedfd8d1d58f10cfbe65f9dd6099bd8e7449af7f1b72cf';
@@ -51,12 +51,12 @@ export function buildMemberDraft(publicPack, questions) {
   const priorCards = new Map(published.cards.map((card) => [card.id, card]));
   for (const card of pack.cards) {
     const old = priorCards.get(card.id);
-    if (old && JSON.stringify(old) !== JSON.stringify(card) && !versionAbove(card.version, old.version)) blockers.push(`${card.id} 修改须提升卡片版本`);
+    if (old && learningItemFingerprint(old) !== learningItemFingerprint(card) && !versionAbove(card.version, old.version)) blockers.push(`${card.id} 修改须提升卡片版本`);
   }
   const priorArticles = new Map(published.articles.map((article) => [article.id, article]));
   for (const article of pack.articles) {
     const old = priorArticles.get(article.id);
-    if (old && JSON.stringify(old) !== JSON.stringify(article) && !versionAbove(article.version, old.version)) blockers.push(`${article.id} 修改须提升讲解版本`);
+    if (old && learningItemFingerprint(old) !== learningItemFingerprint(article) && !versionAbove(article.version, old.version)) blockers.push(`${article.id} 修改须提升讲解版本`);
   }
   if (blockers.length) throw new Error(blockers.join('\n'));
   if (memberDraftVersion === published.version && pack.sha256 !== published.sha256) throw new Error('Member pack changed; raise memberDraftVersion');

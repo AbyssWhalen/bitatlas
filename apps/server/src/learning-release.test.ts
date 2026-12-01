@@ -3,8 +3,8 @@ import { randomUUID } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { expect, it } from 'vitest';
-import { canonicalSerialize, computeLearningPackHash, parseLearningPack } from '@408os/content-schema';
-import { advanceReviewSession, replayCardSchedule, type CardReviewEvent, type DailyPlan, type FlashcardDefinition, type LearningPack, type ReviewSession } from '@408os/domain';
+import { canonicalSerialize, computeContentPackHash, computeLearningPackHash, parseLearningPack } from '@408os/content-schema';
+import { advanceReviewSession, replayCardSchedule, type CardReviewEvent, type ContentPack, type DailyPlan, type FlashcardDefinition, type LearningPack, type ReviewSession } from '@408os/domain';
 import { createApp } from './app';
 
 it('publishes added cards without changing saved plans or scores, and retains withdrawn card evidence after rollback', async () => {
@@ -34,8 +34,13 @@ it('publishes added cards without changing saved plans or scores, and retains wi
     const member = randomUUID();
     server.db.prepare('INSERT INTO accounts(id,username,password_hash,role,created_at) VALUES (?,?,?,?,?)')
       .run(member, 'releasemember', await server.auth.hashPassword(password), 'member', new Date(now).toISOString());
+    const historicalBindings = new Map(candidate.mappings.map((m) => [m.questionId, m.questionContentVersion]));
     for (let year = 2009; year <= 2025; year++) {
-      const pack = JSON.parse(readFileSync(`apps/web/public/content/${year}.json`, 'utf8'));
+      const pack = JSON.parse(readFileSync(`apps/web/public/content/${year}.json`, 'utf8')) as ContentPack;
+      // 历史发布夹具的题版取自该次学习包的映射。
+      for (const q of pack.questions) q.contentVersion = historicalBindings.get(q.id)!;
+      pack.manifest.contentVersion = pack.questions[0]!.contentVersion;
+      pack.manifest.sha256 = computeContentPackHash(pack);
       server.db.prepare('INSERT INTO content_versions(id,version,kind,digest,title,payload,created_by,created_at,published) VALUES (?,?,?,?,?,?,?,?,1)')
         .run(pack.manifest.id, pack.manifest.contentVersion, 'questions', pack.manifest.sha256, pack.manifest.title, JSON.stringify(pack), admin.id, new Date(now).toISOString());
     }

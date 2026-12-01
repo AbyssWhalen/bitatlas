@@ -28,7 +28,7 @@
 | R1-11 | cn408-2013-q41 | 开头串行噪声（已知） | docs/learning/article-drafts-2026-11-25-b.md"本轮新发现的题包题干与解析错误汇总" | R1-17 已处理，前题图签及投票计数已核准，见 [review-results/2026-11-30-member-drafts.md](review-results/2026-11-30-member-drafts.md) | docs/learning/article-drafts-2026-11-25-b.md |
 | R1-12 | cn408-2016-q20 | 解析末句"控制信号即指 PC 中的内容"疑为明显笔误 | docs/learning/article-drafts-2026-11-25.md | R1-17 已处理，PC 与控制信号的区分已核准，见 [review-results/2026-11-30-member-drafts.md](review-results/2026-11-30-member-drafts.md) | docs/learning/article-drafts-2026-11-25.md |
 | R1-13 | 2019/2021/2024/2025 年 OCR 恢复解析 | I/O 误作 VO、帧误作顿、页码碎片、全半角标点等 OCR 噪声逐处核对 | docs/content-quality-backlog.md（P3） | R1-18 已处理本批四卷 23 道命中题，22 条清读已核准，2021 Q44 为虚页号误报，见 [review-results/2026-11-30-member-drafts.md](review-results/2026-11-30-member-drafts.md) | docs/content-quality-backlog.md |
-| R1-14 | 全部题干配图 | 配图为整页扫描原图、未裁切定位，是否影响判读 | docs/content-quality-backlog.md（P3） | 未处理 | docs/content-quality-backlog.md |
+| R1-14 | 2010–2025 题干配图 | 逐图检查裁切后能否判读，按图片次序核对 assetId | docs/content-quality-backlog.md（P3） | 已复核（2026-11-30 21:57，GPT 独立会话；Gemini 标注）：140 块全部处理，本页裁切 89、改指 3、移除 48、整页 0；组长补边距并限制小图放大，已重建 draft.3 本地候选，待随题包发布 | [复核报告](review-results/2026-11-30-question-crops.md)；GPT，2026-11-30 本地候选；[重跑方法](content/question-packs-draft3-2026-11-30.md) |
 | R1-15（批次） | 2024 年 40 条补充解析（Q01–Q40，摩卡编写） | 逐条核对答案、逐题推导、干扰项及页码；Q20 核带宽计算口径，Q36 核来源卷时间单位错印；组长已抽查 Q05、Q12 | 私有输入 `output/supplements-release/input.json` 的 40 条 supplement（各自绑定题页和答案总表第 1 页）；草稿 `content/learning/drafts/supplements-2024-draft-2026-11-25.mjs`；草稿说明 `docs/learning/supplements-2024-draft-2026-11-25.md` | 独立复核完成，见 [review-results/2026-11-30-supplements-2024-2025.md](review-results/2026-11-30-supplements-2024-2025.md)。25 条通过，15 条草稿已修正，0 条存疑。成员包旧版摘要校验阻塞，待组长整合。 | docs/learning/supplements-release-2026-11-25.md、提交 6b497ef |
 | R1-16（批次） | 2025 年 40 条补充解析（Q01–Q40，拿铁编写） | 逐条核对答案、推导和干扰项辨析；6 条 doubts 重点核：Q12、Q13、Q33 的上标在题包被展平，Q20 的 MT/s 口径，Q36 的 DHCPREQUEST yiaddr，Q37 的端口转换与 UDP 校验惯例；组长已抽查 Q07、Q23、Q38 | 草稿 `content/learning/drafts/supplements-2025-draft-2026-11-26.mjs`（每条带 sources 与 doubts）；草稿说明 `docs/learning/supplements-2025-draft-2026-11-26.md`；答案总表 `apps/web/public/content/cn408-2025/source/answers-1.jpg` | 独立复核完成，见 [review-results/2026-11-30-supplements-2024-2025.md](review-results/2026-11-30-supplements-2024-2025.md)。38 条通过，2 条草稿已修正，0 条存疑。成员包旧版摘要校验阻塞，待组长整合。 | docs/learning/supplements-release-2026-11-26.md、提交 ebd3357 |
 
@@ -39,8 +39,8 @@
 
 | 编号 | 对象 | 要核什么 | 证据位置 | 当前状态 | 引入来源 |
 | --- | --- | --- | --- | --- | --- |
-| R2-1 | 46 道未标记 verifiedAgainstRebuild 的选择题（2013–2019、2022–2024 年） | 与答案页扫描图逐题比对（2026-11-25 已独立复核 46/46 一致，但不等于人工审核） | docs/content-answer-verification-2026-11-25.md；名单 docs/content-unverified-answers-2026-11-25.md | 46 题全部一致；标记与 locator 修订待维护者批准后统一处理 | docs/content-quality-backlog.md |
-| R2-2 | 答案来源 locator 精度 | 原质量报告 40/40 表述与实际 46 的修订；13 个包 locator 为"answer table (page 1 assumed)"；2024/2025 答案表实际在 answers-1.jpg（印刷页 84/85） | docs/content-quality-backlog.md；docs/content-answer-verification-2026-11-25.md | 表述与 locator 修订未处理 | docs/content-quality-backlog.md |
+| R2-1 | 46 道未标记 verifiedAgainstRebuild 的选择题（2013–2019、2022–2024 年） | 独立 AI 于 2026-11-25 对照答案页扫描图，46/46 一致，按维护者规则认作已人工复核 | [逐题证据](content-answer-verification-2026-11-25.md)、[名单](content-unverified-answers-2026-11-25.md) | 本地质量记录已补 46 个标记，640/640 已标记；只核答案键 | GPT，2026-11-30 本地候选；[逐年统计](content/question-packs-draft3-2026-11-30.md) |
+| R2-2 | 答案来源 locator 与质量报告 | 在生产摘要对应的 16 套基线中查到 2 套含 assumed，2024/2025 各 40 条；答案扫描图序号 1，印刷页分别为 84、85 | [扫描图定位](content-answer-verification-2026-11-25.md)、[逐年清单](content-unverified-answers-2026-11-25.md) | 本地已修 80 条 locator；16 份质量报告分列原提取对照与独立读图补核（总计 594 + 46） | GPT，2026-11-30 本地候选；[差异报告](content/question-packs-draft3-2026-11-30.md) |
 | R2-3 | cn408-2025-q6 | 图示关键词扫描误报：选项含"带权图中"被命中，实际无需配图；确认生成器按题干判定、未嵌图的处理正确 | docs/content-quality-backlog.md | 已知扫描误报，生成器处理正确 | docs/content-quality-backlog.md |
 
 ## 三、记忆卡

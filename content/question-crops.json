@@ -1,0 +1,891 @@
+{
+  "cn408-2010-q03": [
+    {
+      "assetId": "cn408-2010-source-questions-page-1",
+      "x": 0.11,
+      "y": 0.307,
+      "width": 0.805,
+      "height": 0.189
+    }
+  ],
+  "cn408-2010-q04": [
+    {
+      "assetId": "cn408-2010-source-questions-page-1",
+      "x": 0.68,
+      "y": 0.495,
+      "width": 0.216,
+      "height": 0.125
+    }
+  ],
+  "cn408-2010-q08": [
+    "remove",
+    {
+      "assetId": "cn408-2010-source-questions-page-2",
+      "x": 0.657,
+      "y": 0.03,
+      "width": 0.259,
+      "height": 0.114
+    }
+  ],
+  "cn408-2010-q34": [
+    {
+      "assetId": "cn408-2010-source-questions-page-4",
+      "x": 0.555,
+      "y": 0.392,
+      "width": 0.4,
+      "height": 0.118
+    }
+  ],
+  "cn408-2010-q43": [
+    {
+      "assetId": "cn408-2010-source-questions-page-7",
+      "x": 0.0451,
+      "y": 0.0809,
+      "width": 0.9098,
+      "height": 0.2025
+    },
+    "remove"
+  ],
+  "cn408-2010-q45": [
+    {
+      "assetId": "cn408-2010-source-questions-page-9",
+      "x": 0.2329,
+      "y": 0.2151,
+      "width": 0.6118,
+      "height": 0.207
+    },
+    "remove"
+  ],
+  "cn408-2010-q46": [
+    {
+      "assetId": "cn408-2010-source-questions-page-10",
+      "x": 0.0441,
+      "y": 0.0356,
+      "width": 0.9119,
+      "height": 0.48
+    },
+    "remove"
+  ],
+  "cn408-2011-q08": [
+    "remove"
+  ],
+  "cn408-2011-q10": [
+    "remove"
+  ],
+  "cn408-2011-q37": [
+    {
+      "assetId": "cn408-2011-source-questions-page-4",
+      "x": 0.1081,
+      "y": 0.1053,
+      "width": 0.787,
+      "height": 0.1921
+    }
+  ],
+  "cn408-2011-q44": [
+    {
+      "assetId": "cn408-2011-source-questions-page-7",
+      "x": 0.045,
+      "y": 0.118,
+      "width": 0.91,
+      "height": 0.486
+    },
+    "remove"
+  ],
+  "cn408-2011-q47": [
+    {
+      "assetId": "cn408-2011-source-questions-page-10",
+      "x": 0.1721,
+      "y": 0.1217,
+      "width": 0.6925,
+      "height": 0.3101
+    }
+  ],
+  "cn408-2012-q06": [
+    "remove"
+  ],
+  "cn408-2012-q07": [
+    {
+      "assetId": "cn408-2012-source-questions-page-1",
+      "x": 0.575,
+      "y": 0.5675,
+      "width": 0.3431,
+      "height": 0.1001
+    }
+  ],
+  "cn408-2012-q09": [
+    {
+      "assetId": "cn408-2012-source-questions-page-1",
+      "x": 0.3599,
+      "y": 0.8338,
+      "width": 0.3221,
+      "height": 0.1024
+    },
+    "remove"
+  ],
+  "cn408-2012-q40": [
+    {
+      "assetId": "cn408-2012-source-questions-page-4",
+      "x": 0.24,
+      "y": 0.684,
+      "width": 0.548,
+      "height": 0.094
+    },
+    "remove"
+  ],
+  "cn408-2012-q42": [
+    {
+      "assetId": "cn408-2012-source-questions-page-6",
+      "x": 0.0756,
+      "y": 0.0816,
+      "width": 0.8793,
+      "height": 0.1565
+    },
+    "remove"
+  ],
+  "cn408-2012-q44": [
+    {
+      "assetId": "cn408-2012-source-questions-page-8",
+      "x": 0.0756,
+      "y": 0.0994,
+      "width": 0.8783,
+      "height": 0.5586
+    },
+    "remove"
+  ],
+  "cn408-2012-q47": [
+    {
+      "assetId": "cn408-2012-source-questions-page-11",
+      "x": 0.0756,
+      "y": 0.0801,
+      "width": 0.8793,
+      "height": 0.7745
+    }
+  ],
+  "cn408-2013-q27": [
+    {
+      "assetId": "cn408-2013-source-questions-page-3",
+      "x": 0.3945,
+      "y": 0.4303,
+      "width": 0.2109,
+      "height": 0.1358
+    }
+  ],
+  "cn408-2013-q34": [
+    {
+      "assetId": "cn408-2013-source-questions-page-4",
+      "x": 0.37,
+      "y": 0.148,
+      "width": 0.288,
+      "height": 0.05
+    }
+  ],
+  "cn408-2013-q44": [
+    {
+      "assetId": "cn408-2013-source-questions-page-8",
+      "x": 0.0745,
+      "y": 0.0801,
+      "width": 0.8804,
+      "height": 0.5141
+    },
+    "remove"
+  ],
+  "cn408-2013-q46": [
+    {
+      "assetId": "cn408-2013-source-questions-page-10",
+      "x": 0.0756,
+      "y": 0.0801,
+      "width": 0.8741,
+      "height": 0.3531
+    },
+    "remove"
+  ],
+  "cn408-2013-q47": [
+    {
+      "assetId": "cn408-2013-source-questions-page-11",
+      "x": 0.0756,
+      "y": 0.1016,
+      "width": 0.8793,
+      "height": 0.2923
+    }
+  ],
+  "cn408-2014-q34": [
+    {
+      "assetId": "cn408-2014-source-questions-page-3",
+      "x": 0.1417,
+      "y": 0.7589,
+      "width": 0.7345,
+      "height": 0.1358
+    }
+  ],
+  "cn408-2014-q42": [
+    {
+      "assetId": "cn408-2014-source-questions-page-6",
+      "x": 0.0976,
+      "y": 0.0809,
+      "width": 0.8122,
+      "height": 0.4369
+    },
+    "remove"
+  ],
+  "cn408-2014-q43": [
+    {
+      "assetId": "cn408-2014-source-questions-page-6",
+      "x": 0.0976,
+      "y": 0.0809,
+      "width": 0.8122,
+      "height": 0.4369,
+      "alt": "2014 年第 42 题表和网络拓扑图（第 43 题引用）"
+    },
+    "remove"
+  ],
+  "cn408-2015-q31": [
+    "remove"
+  ],
+  "cn408-2015-q34": [
+    {
+      "assetId": "cn408-2015-source-questions-page-3",
+      "x": 0.2802,
+      "y": 0.701,
+      "width": 0.4701,
+      "height": 0.1343
+    }
+  ],
+  "cn408-2015-q42": [
+    {
+      "assetId": "cn408-2015-source-questions-page-6",
+      "x": 0.3882,
+      "y": 0.0608,
+      "width": 0.2497,
+      "height": 0.0972
+    },
+    "remove"
+  ],
+  "cn408-2015-q43": [
+    {
+      "assetId": "cn408-2015-source-questions-page-7",
+      "x": 0.1532,
+      "y": 0.1588,
+      "width": 0.7314,
+      "height": 0.2915
+    },
+    "remove"
+  ],
+  "cn408-2015-q44": [
+    {
+      "assetId": "cn408-2015-source-questions-page-8",
+      "x": 0.0651,
+      "y": 0.0682,
+      "width": 0.9003,
+      "height": 0.5794
+    },
+    "remove"
+  ],
+  "cn408-2015-q47": [
+    {
+      "assetId": "cn408-2015-source-questions-page-11",
+      "x": 0.2823,
+      "y": 0.0994,
+      "width": 0.5079,
+      "height": 0.2144
+    }
+  ],
+  "cn408-2016-q03": [
+    {
+      "assetId": "cn408-2016-source-questions-page-1",
+      "x": 0.2455,
+      "y": 0.5883,
+      "width": 0.5383,
+      "height": 0.0994
+    }
+  ],
+  "cn408-2016-q06": [
+    {
+      "assetId": "cn408-2016-source-questions-page-1",
+      "x": 0.4481,
+      "y": 0.8212,
+      "width": 0.1343,
+      "height": 0.0979
+    },
+    "remove"
+  ],
+  "cn408-2016-q08": [
+    {
+      "assetId": "cn408-2016-source-questions-page-2",
+      "x": 0.3442,
+      "y": 0.1142,
+      "width": 0.3379,
+      "height": 0.1046
+    }
+  ],
+  "cn408-2016-q41": [
+    {
+      "assetId": "cn408-2016-source-questions-page-5",
+      "x": 0.1605,
+      "y": 0.1053,
+      "width": 0.7167,
+      "height": 0.3071,
+      "alt": "2016 年题 33～41 图（第 41 题引用）"
+    },
+    "remove"
+  ],
+  "cn408-2016-q44": [
+    {
+      "assetId": "cn408-2016-source-questions-page-9",
+      "x": 0.24,
+      "y": 0.158,
+      "width": 0.546,
+      "height": 0.099
+    },
+    "remove"
+  ],
+  "cn408-2016-q45": [
+    {
+      "assetId": "cn408-2016-source-questions-page-10",
+      "x": 0.174,
+      "y": 0.102,
+      "width": 0.73,
+      "height": 0.231
+    },
+    "remove"
+  ],
+  "cn408-2016-q47": [
+    {
+      "assetId": "cn408-2016-source-questions-page-12",
+      "x": 0.244,
+      "y": 0.123,
+      "width": 0.536,
+      "height": 0.169
+    }
+  ],
+  "cn408-2017-q05": [
+    {
+      "assetId": "cn408-2017-source-questions-page-1",
+      "x": 0.825,
+      "y": 0.508,
+      "width": 0.113,
+      "height": 0.092
+    }
+  ],
+  "cn408-2017-q08": [
+    {
+      "assetId": "cn408-2017-source-questions-page-1",
+      "x": 0.0797,
+      "y": 0.7047,
+      "width": 0.68,
+      "height": 0.1758
+    }
+  ],
+  "cn408-2017-q35": [
+    {
+      "assetId": "cn408-2017-source-questions-page-4",
+      "x": 0.14,
+      "y": 0.413,
+      "width": 0.772,
+      "height": 0.132
+    }
+  ],
+  "cn408-2017-q44": [
+    {
+      "assetId": "cn408-2017-source-questions-page-8",
+      "x": 0.0546,
+      "y": 0.0801,
+      "width": 0.8405,
+      "height": 0.2359
+    },
+    "remove"
+  ],
+  "cn408-2017-q47": [
+    {
+      "assetId": "cn408-2017-source-questions-page-11",
+      "x": 0.298,
+      "y": 0.162,
+      "width": 0.433,
+      "height": 0.327
+    }
+  ],
+  "cn408-2018-q06": [
+    {
+      "assetId": "cn408-2018-source-questions-page-1",
+      "x": 0.384,
+      "y": 0.609,
+      "width": 0.257,
+      "height": 0.187
+    }
+  ],
+  "cn408-2018-q37": [
+    {
+      "assetId": "cn408-2018-source-questions-page-4",
+      "x": 0.1595,
+      "y": 0.5875,
+      "width": 0.702,
+      "height": 0.1528
+    }
+  ],
+  "cn408-2018-q42": [
+    {
+      "assetId": "cn408-2018-source-questions-page-6",
+      "x": 0.3421,
+      "y": 0.0838,
+      "width": 0.319,
+      "height": 0.2136
+    },
+    "remove"
+  ],
+  "cn408-2018-q44": [
+    {
+      "assetId": "cn408-2018-source-questions-page-8",
+      "x": 0.0965,
+      "y": 0.0823,
+      "width": 0.8405,
+      "height": 0.408
+    },
+    "remove"
+  ],
+  "cn408-2018-q45": [
+    {
+      "assetId": "cn408-2018-source-questions-page-8",
+      "x": 0.0965,
+      "y": 0.0823,
+      "width": 0.8405,
+      "height": 0.408,
+      "alt": "2018 年第 44 题图（第 45 题引用）"
+    },
+    "remove"
+  ],
+  "cn408-2018-q47": [
+    {
+      "assetId": "cn408-2018-source-questions-page-11",
+      "x": 0.0965,
+      "y": 0.1061,
+      "width": 0.8332,
+      "height": 0.1513
+    }
+  ],
+  "cn408-2019-q05": [
+    {
+      "assetId": "cn408-2019-source-questions-page-1",
+      "x": 0.348,
+      "y": 0.524,
+      "width": 0.332,
+      "height": 0.101
+    }
+  ],
+  "cn408-2019-q24": [
+    "remove"
+  ],
+  "cn408-2019-q38": [
+    {
+      "assetId": "cn408-2019-source-questions-page-4",
+      "x": 0.37,
+      "y": 0.51,
+      "width": 0.288,
+      "height": 0.291
+    }
+  ],
+  "cn408-2019-q47": [
+    {
+      "assetId": "cn408-2019-source-questions-page-11",
+      "x": 0.135,
+      "y": 0.1,
+      "width": 0.76,
+      "height": 0.334
+    }
+  ],
+  "cn408-2020-q33": [
+    {
+      "assetId": "cn408-2020-source-questions-page-4",
+      "x": 0.3547,
+      "y": 0.2181,
+      "width": 0.3242,
+      "height": 0.1743
+    }
+  ],
+  "cn408-2020-q35": [
+    {
+      "assetId": "cn408-2020-source-questions-page-4",
+      "x": 0.1154,
+      "y": 0.5453,
+      "width": 0.7975,
+      "height": 0.2159
+    }
+  ],
+  "cn408-2020-q37": [
+    {
+      "assetId": "cn408-2020-source-questions-page-5",
+      "x": 0.3662,
+      "y": 0.0809,
+      "width": 0.3054,
+      "height": 0.253
+    }
+  ],
+  "cn408-2020-q40": [
+    {
+      "assetId": "cn408-2020-source-questions-page-5",
+      "x": 0.17,
+      "y": 0.5645,
+      "width": 0.6317,
+      "height": 0.178
+    },
+    "remove"
+  ],
+  "cn408-2020-q47": [
+    {
+      "assetId": "cn408-2020-source-questions-page-12",
+      "x": 0.0756,
+      "y": 0.0846,
+      "width": 0.8059,
+      "height": 0.3516
+    }
+  ],
+  "cn408-2021-q06": [
+    {
+      "assetId": "cn408-2021-source-questions-page-1",
+      "x": 0.3893,
+      "y": 0.546,
+      "width": 0.2329,
+      "height": 0.1372
+    }
+  ],
+  "cn408-2021-q07": [
+    {
+      "assetId": "cn408-2021-source-questions-page-1",
+      "x": 0.3977,
+      "y": 0.7211,
+      "width": 0.2392,
+      "height": 0.1543
+    }
+  ],
+  "cn408-2021-q08": [
+    "remove",
+    {
+      "assetId": "cn408-2021-source-questions-page-2",
+      "x": 0.394,
+      "y": 0.04,
+      "width": 0.248,
+      "height": 0.138
+    }
+  ],
+  "cn408-2021-q34": [
+    {
+      "assetId": "cn408-2021-source-questions-page-4",
+      "x": 0.226,
+      "y": 0.128,
+      "width": 0.574,
+      "height": 0.124
+    }
+  ],
+  "cn408-2021-q40": [
+    {
+      "assetId": "cn408-2021-source-questions-page-4",
+      "x": 0.301,
+      "y": 0.776,
+      "width": 0.428,
+      "height": 0.16
+    },
+    "remove"
+  ],
+  "cn408-2021-q41": [
+    {
+      "assetId": "cn408-2021-source-questions-page-5",
+      "x": 0.0745,
+      "y": 0.1187,
+      "width": 0.8825,
+      "height": 0.158
+    },
+    "remove"
+  ],
+  "cn408-2021-q47": [
+    {
+      "assetId": "cn408-2021-source-questions-page-11",
+      "x": 0.2728,
+      "y": 0.138,
+      "width": 0.4785,
+      "height": 0.2559
+    }
+  ],
+  "cn408-2022-q07": [
+    {
+      "assetId": "cn408-2022-source-questions-page-1",
+      "x": 0.576,
+      "y": 0.592,
+      "width": 0.358,
+      "height": 0.114
+    }
+  ],
+  "cn408-2022-q08": [
+    {
+      "assetId": "cn408-2022-source-questions-page-1",
+      "x": 0.2329,
+      "y": 0.7915,
+      "width": 0.5656,
+      "height": 0.0727
+    }
+  ],
+  "cn408-2022-q36": [
+    {
+      "assetId": "cn408-2022-source-questions-page-4",
+      "x": 0.132,
+      "y": 0.36,
+      "width": 0.762,
+      "height": 0.148
+    }
+  ],
+  "cn408-2022-q41": [
+    {
+      "assetId": "cn408-2022-source-questions-page-5",
+      "x": 0.0745,
+      "y": 0.0994,
+      "width": 0.8846,
+      "height": 0.4117
+    },
+    "remove"
+  ],
+  "cn408-2022-q43": [
+    {
+      "assetId": "cn408-2022-source-questions-page-7",
+      "x": 0.212,
+      "y": 0.125,
+      "width": 0.596,
+      "height": 0.208
+    },
+    "remove"
+  ],
+  "cn408-2022-q45": [
+    {
+      "assetId": "cn408-2022-source-questions-page-9",
+      "x": 0.05,
+      "y": 0.036,
+      "width": 0.9,
+      "height": 0.312
+    },
+    "remove"
+  ],
+  "cn408-2022-q46": [
+    {
+      "assetId": "cn408-2022-source-questions-page-10",
+      "x": 0.635,
+      "y": 0.044,
+      "width": 0.322,
+      "height": 0.142
+    },
+    "remove"
+  ],
+  "cn408-2022-q47": [
+    {
+      "assetId": "cn408-2022-source-questions-page-11",
+      "x": 0.184,
+      "y": 0.138,
+      "width": 0.636,
+      "height": 0.237
+    }
+  ],
+  "cn408-2023-q05": [
+    {
+      "assetId": "cn408-2023-source-questions-page-1",
+      "x": 0.768,
+      "y": 0.507,
+      "width": 0.157,
+      "height": 0.139
+    }
+  ],
+  "cn408-2023-q33": [
+    "remove",
+    {
+      "assetId": "cn408-2023-source-questions-page-4",
+      "x": 0.32,
+      "y": 0.04,
+      "width": 0.386,
+      "height": 0.099
+    }
+  ],
+  "cn408-2023-q38": [
+    {
+      "assetId": "cn408-2023-source-questions-page-4",
+      "x": 0.09,
+      "y": 0.472,
+      "width": 0.835,
+      "height": 0.142
+    }
+  ],
+  "cn408-2023-q41": [
+    {
+      "assetId": "cn408-2023-source-questions-page-5",
+      "x": 0.0724,
+      "y": 0.0801,
+      "width": 0.8867,
+      "height": 0.3123
+    },
+    "remove"
+  ],
+  "cn408-2023-q45": [
+    {
+      "assetId": "cn408-2023-source-questions-page-9",
+      "x": 0.12,
+      "y": 0.098,
+      "width": 0.76,
+      "height": 0.186
+    },
+    "remove"
+  ],
+  "cn408-2023-q47": [
+    {
+      "assetId": "cn408-2023-source-questions-page-11",
+      "x": 0.1763,
+      "y": 0.1217,
+      "width": 0.6894,
+      "height": 0.1165
+    }
+  ],
+  "cn408-2024-q04": [
+    {
+      "assetId": "cn408-2024-source-questions-page-1",
+      "x": 0.2298,
+      "y": 0.3984,
+      "width": 0.5446,
+      "height": 0.2478
+    }
+  ],
+  "cn408-2024-q07": [
+    {
+      "assetId": "cn408-2024-source-questions-page-1",
+      "x": 0.4344,
+      "y": 0.8123,
+      "width": 0.1731,
+      "height": 0.1469
+    },
+    "remove"
+  ],
+  "cn408-2024-q33": [
+    {
+      "assetId": "cn408-2024-source-questions-page-4",
+      "x": 0.1679,
+      "y": 0.1862,
+      "width": 0.6925,
+      "height": 0.1877
+    }
+  ],
+  "cn408-2024-q35": [
+    {
+      "assetId": "cn408-2024-source-questions-page-4",
+      "x": 0.162,
+      "y": 0.506,
+      "width": 0.706,
+      "height": 0.226
+    }
+  ],
+  "cn408-2024-q37": [
+    "remove",
+    {
+      "assetId": "cn408-2024-source-questions-page-5",
+      "x": 0.24,
+      "y": 0.04,
+      "width": 0.554,
+      "height": 0.391
+    }
+  ],
+  "cn408-2024-q43": [
+    {
+      "assetId": "cn408-2024-source-questions-page-8",
+      "x": 0.0745,
+      "y": 0.0801,
+      "width": 0.8751,
+      "height": 0.4117
+    },
+    "remove"
+  ],
+  "cn408-2024-q44": [
+    {
+      "assetId": "cn408-2024-source-questions-page-9",
+      "x": 0.0724,
+      "y": 0.0801,
+      "width": 0.8867,
+      "height": 0.3739
+    },
+    "remove"
+  ],
+  "cn408-2024-q47": [
+    {
+      "assetId": "cn408-2024-source-questions-page-12",
+      "x": 0.0745,
+      "y": 0.1409,
+      "width": 0.8814,
+      "height": 0.6031
+    }
+  ],
+  "cn408-2025-q33": [
+    {
+      "assetId": "cn408-2025-source-questions-page-4",
+      "x": 0.162,
+      "y": 0.148,
+      "width": 0.672,
+      "height": 0.124
+    }
+  ],
+  "cn408-2025-q36": [
+    {
+      "assetId": "cn408-2025-source-questions-page-4",
+      "x": 0.2361,
+      "y": 0.5163,
+      "width": 0.5614,
+      "height": 0.2789
+    }
+  ],
+  "cn408-2025-q38": [
+    {
+      "assetId": "cn408-2025-source-questions-page-5",
+      "x": 0.2225,
+      "y": 0.1239,
+      "width": 0.5519,
+      "height": 0.3479
+    }
+  ],
+  "cn408-2025-q42": [
+    {
+      "assetId": "cn408-2025-source-questions-page-7",
+      "x": 0.1417,
+      "y": 0.0853,
+      "width": 0.7471,
+      "height": 0.1921
+    },
+    "remove"
+  ],
+  "cn408-2025-q43": [
+    {
+      "assetId": "cn408-2025-source-questions-page-8",
+      "x": 0.075,
+      "y": 0.119,
+      "width": 0.881,
+      "height": 0.119
+    },
+    "remove"
+  ],
+  "cn408-2025-q44": [
+    {
+      "assetId": "cn408-2025-source-questions-page-9",
+      "x": 0.075,
+      "y": 0.099,
+      "width": 0.881,
+      "height": 0.391
+    },
+    "remove"
+  ],
+  "cn408-2025-q46": [
+    {
+      "assetId": "cn408-2025-source-questions-page-11",
+      "x": 0.0724,
+      "y": 0.0994,
+      "width": 0.8867,
+      "height": 0.4095
+    },
+    "remove"
+  ],
+  "cn408-2025-q47": [
+    {
+      "assetId": "cn408-2025-source-questions-page-12",
+      "x": 0.1721,
+      "y": 0.1647,
+      "width": 0.6779,
+      "height": 0.1706
+    }
+  ]
+}

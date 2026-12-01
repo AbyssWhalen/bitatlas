@@ -64,9 +64,17 @@ describe('ContentRenderer assets', () => {
     const crop = container.querySelector('.source-inline-crop');
     const image = screen.getByRole('img', { name: '裁切图示' });
     expect(crop).toHaveStyle({ overflow: 'hidden' });
-    expect(crop).toHaveStyle({ width: 'min(100%, 240px)', margin: '8px auto' });
+    expect(crop).toHaveStyle({ width: 'min(100%, 240px, 640px)', margin: '8px auto' });
     expect(image).toHaveAttribute('loading', 'eager');
     expect(image).toHaveAttribute('src', asset.path);
     expect(image).toHaveStyle({ left: '-25%', top: '-80%', width: '250%' });
+  });
+
+  it('caps a small crop at 1.6 times its scanned width instead of filling the column', () => {
+    study.assets.set(asset.id, asset);
+    const blocks: ContentBlock[] = [{ type: 'image', assetId: asset.id, alt: '小图', crop: { x: 0.4, y: 0.5, width: 0.1, height: 0.05 } }];
+    const { container } = render(<ContentRenderer blocks={blocks} />);
+
+    expect(container.querySelector('.source-inline-crop')).toHaveStyle({ width: 'min(100%, 760px, 160px)', margin: '18px auto' });
   });
 });

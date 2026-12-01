@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { questionAvailability, questionLabPaths, type LearningPack, type Question } from '@408os/domain';
+import { questionAvailability, questionLabPaths, type ConceptArticle, type FlashcardDefinition, type LearningPack, type Question } from '@408os/domain';
 import { canonicalSerialize, sha256 } from './hash';
 import { contentBlockSchema } from './schema';
 import { validateCanonicalTaxonomyMappings } from './taxonomy';
@@ -111,6 +111,10 @@ export function computeLearningPackHash(pack: LearningPack): string {
   const { sha256: _digest, ...body } = pack;
   void _digest;
   return sha256(canonicalSerialize(body));
+}
+// 仅跨题版重新绑定不影响卡片进度。题号、页码、文档摘要和引用次序仍参与比较。
+export function learningItemFingerprint(item: ConceptArticle | FlashcardDefinition): string {
+  return canonicalSerialize({ ...item, sources: item.sources.map((source) => ({ ...source, questionContentVersion: '' })) });
 }
 export function parseLearningPack(input: unknown): LearningPack {
   const pack = learningPackSchema.parse(input) as LearningPack;

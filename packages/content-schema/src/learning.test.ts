@@ -3,7 +3,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import type { ContentPack, LearningPack } from '@408os/domain';
 import { canonicalSerialize, sha256 } from './hash';
-import { computeLearningPackHash, legacyLearningPack, parseLearningPack, supplementBlockers } from './learning';
+import { computeLearningPackHash, learningItemFingerprint, legacyLearningPack, parseLearningPack, supplementBlockers } from './learning';
 
 const pack = JSON.parse(readFileSync(path.resolve('apps/web/public/content/learning.json'), 'utf8')) as LearningPack;
 const questions = Array.from({ length: 17 }, (_, i) => JSON.parse(readFileSync(path.resolve(`apps/web/public/content/${i + 2009}.json`), 'utf8')) as ContentPack).flatMap((entry) => entry.questions);
@@ -78,9 +78,18 @@ describe('independent cross-year learning content', () => {
     const released = JSON.parse(readFileSync(path.resolve('tests/fixtures/learning-2026-11-25-3.json'), 'utf8')) as LearningPack;
     const before = new Map(released.cards.map((card) => [card.id, card]));
     expect(pack.cards.map((card) => card.id).sort()).toEqual([...before.keys()].sort());
-    const changed = pack.cards.filter((card) => canonicalSerialize(card) !== canonicalSerialize(before.get(card.id)));
+    const changed = pack.cards.filter((card) => learningItemFingerprint(card) !== learningItemFingerprint(before.get(card.id)!));
     expect(changed.length).toBeGreaterThan(0);
     for (const card of changed) expect(card.version.localeCompare(before.get(card.id)!.version, 'en', { numeric: true })).toBeGreaterThan(0);
+  });
+  it('allows a source version rebind but tracks all other source fields for cards and articles', () => {
+    for (const item of [pack.cards[0]!, pack.articles![0]!]) {
+      const next = structuredClone(item);
+      next.sources[0]!.questionContentVersion = 'next';
+      expect(learningItemFingerprint(next)).toBe(learningItemFingerprint(item));
+      next.sources[0]!.locator += ' changed';
+      expect(learningItemFingerprint(next)).not.toBe(learningItemFingerprint(item));
+    }
   });
   it('contains the released articles per subject with exact source and card links', () => {
     expect(pack.articles).toHaveLength(32);

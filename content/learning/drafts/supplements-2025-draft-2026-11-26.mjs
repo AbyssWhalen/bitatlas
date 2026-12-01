@@ -2,9 +2,9 @@
 export const questionSupplementDrafts2025 = [
   {
     "id": "supplement:cn408-2025-q01",
-    "version": "2026.11.26.1",
+    "version": "2026.11.30.7",
     "questionId": "cn408-2025-q01",
-    "questionContentVersion": "2025.0-draft.2",
+    "questionContentVersion": "2025.0-draft.3",
     "kind": "supplement",
     "body": [
       {
@@ -16,17 +16,17 @@ export const questionSupplementDrafts2025 = [
       {
         "role": "answer",
         "questionId": "cn408-2025-q01",
-        "questionContentVersion": "2025.0-draft.2",
+        "questionContentVersion": "2025.0-draft.3",
         "documentSha256": "06bb902c4f7a5421ed4dd616acd4ca6cc52570ff54f75b9d01bf8f2e6fe6e8a4",
         "pages": [
           1
         ],
-        "locator": "answer table (page 1 assumed); answer 1"
+        "locator": "answers-1.jpg (printed page 85); answer 1"
       },
       {
         "role": "question",
         "questionId": "cn408-2025-q01",
-        "questionContentVersion": "2025.0-draft.2",
+        "questionContentVersion": "2025.0-draft.3",
         "documentSha256": "28f4fd31bb5ee1a72a839c939b713ef1729271e676d99291df0df26f8ef90b37",
         "pages": [
           1
@@ -40,9 +40,9 @@ export const questionSupplementDrafts2025 = [
   },
   {
     "id": "supplement:cn408-2025-q02",
-    "version": "2026.11.26.1",
+    "version": "2026.11.30.7",
     "questionId": "cn408-2025-q02",
-    "questionContentVersion": "2025.0-draft.2",
+    "questionContentVersion": "2025.0-draft.3",
     "kind": "supplement",
     "body": [
       {
@@ -54,17 +54,17 @@ export const questionSupplementDrafts2025 = [
       {
         "role": "answer",
         "questionId": "cn408-2025-q02",
-        "questionContentVersion": "2025.0-draft.2",
+        "questionContentVersion": "2025.0-draft.3",
         "documentSha256": "06bb902c4f7a5421ed4dd616acd4ca6cc52570ff54f75b9d01bf8f2e6fe6e8a4",
         "pages": [
           1
         ],
-        "locator": "answer table (page 1 assumed); answer 2"
+        "locator": "answers-1.jpg (printed page 85); answer 2"
       },
       {
         "role": "question",
         "questionId": "cn408-2025-q02",
-        "questionContentVersion": "2025.0-draft.2",
+        "questionContentVersion": "2025.0-draft.3",
         "documentSha256": "28f4fd31bb5ee1a72a839c939b713ef1729271e676d99291df0df26f8ef90b37",
         "pages": [
           1
@@ -78,9 +78,9 @@ export const questionSupplementDrafts2025 = [
   },
   {
     "id": "supplement:cn408-2025-q03",
-    "version": "2026.11.26.1",
+    "version": "2026.11.30.7",
     "questionId": "cn408-2025-q03",
-    "questionContentVersion": "2025.0-draft.2",
+    "questionContentVersion": "2025.0-draft.3",
     "kind": "supplement",
     "body": [
       {
@@ -92,17 +92,17 @@ export const questionSupplementDrafts2025 = [
       {
         "role": "answer",
         "questionId": "cn408-2025-q03",
-        "questionContentVersion": "2025.0-draft.2",
+        "questionContentVersion": "2025.0-draft.3",
         "documentSha256": "06bb902c4f7a5421ed4dd616acd4ca6cc52570ff54f75b9d01bf8f2e6fe6e8a4",
         "pages": [
           1
         ],
-        "locator": "answer table (page 1 assumed); answer 3"
+        "locator": "answers-1.jpg (printed page 85); answer 3"
       },
       {
         "role": "question",
         "questionId": "cn408-2025-q03",
-        "questionContentVersion": "2025.0-draft.2",
+        "questionContentVersion": "2025.0-draft.3",
         "documentSha256": "28f4fd31bb5ee1a72a839c939b713ef1729271e676d99291df0df26f8ef90b37",
         "pages": [
           1
@@ -116,9 +116,9 @@ export const questionSupplementDrafts2025 = [
   },
   {
     "id": "supplement:cn408-2025-q04",
-    "version": "2026.11.26.1",
+    "version": "2026.11.30.7",
     "questionId": "cn408-2025-q04",
-    "questionContentVersion": "2025.0-draft.2",
+    "questionContentVersion": "2025.0-draft.3",
     "kind": "supplement",
     "body": [
       {
@@ -130,17 +130,17 @@ export const questionSupplementDrafts2025 = [
       {
         "role": "answer",
         "questionId": "cn408-2025-q04",
-        "questionContentVersion": "2025.0-draft.2",
+        "questionContentVersion": "2025.0-draft.3",
         "documentSha256": "06bb902c4f7a5421ed4dd616acd4ca6cc52570ff54f75b9d01bf8f2e6fe6e8a4",
         "pages": [
           1
         ],
-        "locator": "answer table (page 1 assumed); answer 4"
+        "locator": "answers-1.jpg (printed page 85); answer 4"
       },
       {
         "role": "question",
         "questionId": "cn408-2025-q04",
-        "questionContentVersion": "2025.0-draft.2",
+        "questionContentVersion": "2025.0-draft.3",
         "documentSha256": "28f4fd31bb5ee1a72a839c939b713ef1729271e676d99291df0df26f8ef90b37",
         "pages": [
           1
@@ -154,9 +154,9 @@ export const questionSupplementDrafts2025 = [
   },
   {
     "id": "supplement:cn408-2025-q05",
-    "version": "2026.11.26.1",
+    "version": "2026.11.30.7",
     "questionId": "cn408-2025-q05",
-    "questionContentVersion": "2025.0-draft.2",
+    "questionContentVersion": "2025.0-draft.3",
     "kind": "supplement",
     "body": [
       {
@@ -168,17 +168,17 @@ export const questionSupplementDrafts2025 = [
       {
         "role": "answer",
         "questionId": "cn408-2025-q05",
-        "questionContentVersion": "2025.0-draft.2",
+        "questionContentVersion": "2025.0-draft.3",
         "documentSha256": "06bb902c4f7a5421ed4dd616acd4ca6cc52570ff54f75b9d01bf8f2e6fe6e8a4",
         "pages": [
           1
         ],
-        "locator": "answer table (page 1 assumed); answer 5"
+        "locator": "answers-1.jpg (printed page 85); answer 5"
       },
       {
         "role": "question",
         "questionId": "cn408-2025-q05",
-        "questionContentVersion": "2025.0-draft.2",
+        "questionContentVersion": "2025.0-draft.3",
         "documentSha256": "28f4fd31bb5ee1a72a839c939b713ef1729271e676d99291df0df26f8ef90b37",
         "pages": [
           1
@@ -192,9 +192,9 @@ export const questionSupplementDrafts2025 = [
   },
   {
     "id": "supplement:cn408-2025-q06",
-    "version": "2026.11.26.1",
+    "version": "2026.11.30.7",
     "questionId": "cn408-2025-q06",
-    "questionContentVersion": "2025.0-draft.2",
+    "questionContentVersion": "2025.0-draft.3",
     "kind": "supplement",
     "body": [
       {
@@ -206,17 +206,17 @@ export const questionSupplementDrafts2025 = [
       {
         "role": "answer",
         "questionId": "cn408-2025-q06",
-        "questionContentVersion": "2025.0-draft.2",
+        "questionContentVersion": "2025.0-draft.3",
         "documentSha256": "06bb902c4f7a5421ed4dd616acd4ca6cc52570ff54f75b9d01bf8f2e6fe6e8a4",
         "pages": [
           1
         ],
-        "locator": "answer table (page 1 assumed); answer 6"
+        "locator": "answers-1.jpg (printed page 85); answer 6"
       },
       {
         "role": "question",
         "questionId": "cn408-2025-q06",
-        "questionContentVersion": "2025.0-draft.2",
+        "questionContentVersion": "2025.0-draft.3",
         "documentSha256": "28f4fd31bb5ee1a72a839c939b713ef1729271e676d99291df0df26f8ef90b37",
         "pages": [
           1
@@ -230,9 +230,9 @@ export const questionSupplementDrafts2025 = [
   },
   {
     "id": "supplement:cn408-2025-q07",
-    "version": "2026.11.26.1",
+    "version": "2026.11.30.7",
     "questionId": "cn408-2025-q07",
-    "questionContentVersion": "2025.0-draft.2",
+    "questionContentVersion": "2025.0-draft.3",
     "kind": "supplement",
     "body": [
       {
@@ -244,17 +244,17 @@ export const questionSupplementDrafts2025 = [
       {
         "role": "answer",
         "questionId": "cn408-2025-q07",
-        "questionContentVersion": "2025.0-draft.2",
+        "questionContentVersion": "2025.0-draft.3",
         "documentSha256": "06bb902c4f7a5421ed4dd616acd4ca6cc52570ff54f75b9d01bf8f2e6fe6e8a4",
         "pages": [
           1
         ],
-        "locator": "answer table (page 1 assumed); answer 7"
+        "locator": "answers-1.jpg (printed page 85); answer 7"
       },
       {
         "role": "question",
         "questionId": "cn408-2025-q07",
-        "questionContentVersion": "2025.0-draft.2",
+        "questionContentVersion": "2025.0-draft.3",
         "documentSha256": "28f4fd31bb5ee1a72a839c939b713ef1729271e676d99291df0df26f8ef90b37",
         "pages": [
           1
@@ -268,9 +268,9 @@ export const questionSupplementDrafts2025 = [
   },
   {
     "id": "supplement:cn408-2025-q08",
-    "version": "2026.11.26.1",
+    "version": "2026.11.30.7",
     "questionId": "cn408-2025-q08",
-    "questionContentVersion": "2025.0-draft.2",
+    "questionContentVersion": "2025.0-draft.3",
     "kind": "supplement",
     "body": [
       {
@@ -282,17 +282,17 @@ export const questionSupplementDrafts2025 = [
       {
         "role": "answer",
         "questionId": "cn408-2025-q08",
-        "questionContentVersion": "2025.0-draft.2",
+        "questionContentVersion": "2025.0-draft.3",
         "documentSha256": "06bb902c4f7a5421ed4dd616acd4ca6cc52570ff54f75b9d01bf8f2e6fe6e8a4",
         "pages": [
           1
         ],
-        "locator": "answer table (page 1 assumed); answer 8"
+        "locator": "answers-1.jpg (printed page 85); answer 8"
       },
       {
         "role": "question",
         "questionId": "cn408-2025-q08",
-        "questionContentVersion": "2025.0-draft.2",
+        "questionContentVersion": "2025.0-draft.3",
         "documentSha256": "28f4fd31bb5ee1a72a839c939b713ef1729271e676d99291df0df26f8ef90b37",
         "pages": [
           1
@@ -306,9 +306,9 @@ export const questionSupplementDrafts2025 = [
   },
   {
     "id": "supplement:cn408-2025-q09",
-    "version": "2026.11.26.1",
+    "version": "2026.11.30.7",
     "questionId": "cn408-2025-q09",
-    "questionContentVersion": "2025.0-draft.2",
+    "questionContentVersion": "2025.0-draft.3",
     "kind": "supplement",
     "body": [
       {
@@ -320,17 +320,17 @@ export const questionSupplementDrafts2025 = [
       {
         "role": "answer",
         "questionId": "cn408-2025-q09",
-        "questionContentVersion": "2025.0-draft.2",
+        "questionContentVersion": "2025.0-draft.3",
         "documentSha256": "06bb902c4f7a5421ed4dd616acd4ca6cc52570ff54f75b9d01bf8f2e6fe6e8a4",
         "pages": [
           1
         ],
-        "locator": "answer table (page 1 assumed); answer 9"
+        "locator": "answers-1.jpg (printed page 85); answer 9"
       },
       {
         "role": "question",
         "questionId": "cn408-2025-q09",
-        "questionContentVersion": "2025.0-draft.2",
+        "questionContentVersion": "2025.0-draft.3",
         "documentSha256": "28f4fd31bb5ee1a72a839c939b713ef1729271e676d99291df0df26f8ef90b37",
         "pages": [
           1
@@ -344,9 +344,9 @@ export const questionSupplementDrafts2025 = [
   },
   {
     "id": "supplement:cn408-2025-q10",
-    "version": "2026.11.26.1",
+    "version": "2026.11.30.7",
     "questionId": "cn408-2025-q10",
-    "questionContentVersion": "2025.0-draft.2",
+    "questionContentVersion": "2025.0-draft.3",
     "kind": "supplement",
     "body": [
       {
@@ -358,17 +358,17 @@ export const questionSupplementDrafts2025 = [
       {
         "role": "answer",
         "questionId": "cn408-2025-q10",
-        "questionContentVersion": "2025.0-draft.2",
+        "questionContentVersion": "2025.0-draft.3",
         "documentSha256": "06bb902c4f7a5421ed4dd616acd4ca6cc52570ff54f75b9d01bf8f2e6fe6e8a4",
         "pages": [
           1
         ],
-        "locator": "answer table (page 1 assumed); answer 10"
+        "locator": "answers-1.jpg (printed page 85); answer 10"
       },
       {
         "role": "question",
         "questionId": "cn408-2025-q10",
-        "questionContentVersion": "2025.0-draft.2",
+        "questionContentVersion": "2025.0-draft.3",
         "documentSha256": "28f4fd31bb5ee1a72a839c939b713ef1729271e676d99291df0df26f8ef90b37",
         "pages": [
           1,
@@ -383,9 +383,9 @@ export const questionSupplementDrafts2025 = [
   },
   {
     "id": "supplement:cn408-2025-q11",
-    "version": "2026.11.26.1",
+    "version": "2026.11.30.7",
     "questionId": "cn408-2025-q11",
-    "questionContentVersion": "2025.0-draft.2",
+    "questionContentVersion": "2025.0-draft.3",
     "kind": "supplement",
     "body": [
       {
@@ -397,17 +397,17 @@ export const questionSupplementDrafts2025 = [
       {
         "role": "answer",
         "questionId": "cn408-2025-q11",
-        "questionContentVersion": "2025.0-draft.2",
+        "questionContentVersion": "2025.0-draft.3",
         "documentSha256": "06bb902c4f7a5421ed4dd616acd4ca6cc52570ff54f75b9d01bf8f2e6fe6e8a4",
         "pages": [
           1
         ],
-        "locator": "answer table (page 1 assumed); answer 11"
+        "locator": "answers-1.jpg (printed page 85); answer 11"
       },
       {
         "role": "question",
         "questionId": "cn408-2025-q11",
-        "questionContentVersion": "2025.0-draft.2",
+        "questionContentVersion": "2025.0-draft.3",
         "documentSha256": "28f4fd31bb5ee1a72a839c939b713ef1729271e676d99291df0df26f8ef90b37",
         "pages": [
           2
@@ -421,9 +421,9 @@ export const questionSupplementDrafts2025 = [
   },
   {
     "id": "supplement:cn408-2025-q12",
-    "version": "2026.11.26.1",
+    "version": "2026.11.30.7",
     "questionId": "cn408-2025-q12",
-    "questionContentVersion": "2025.0-draft.2",
+    "questionContentVersion": "2025.0-draft.3",
     "kind": "supplement",
     "body": [
       {
@@ -435,17 +435,17 @@ export const questionSupplementDrafts2025 = [
       {
         "role": "answer",
         "questionId": "cn408-2025-q12",
-        "questionContentVersion": "2025.0-draft.2",
+        "questionContentVersion": "2025.0-draft.3",
         "documentSha256": "06bb902c4f7a5421ed4dd616acd4ca6cc52570ff54f75b9d01bf8f2e6fe6e8a4",
         "pages": [
           1
         ],
-        "locator": "answer table (page 1 assumed); answer 12"
+        "locator": "answers-1.jpg (printed page 85); answer 12"
       },
       {
         "role": "question",
         "questionId": "cn408-2025-q12",
-        "questionContentVersion": "2025.0-draft.2",
+        "questionContentVersion": "2025.0-draft.3",
         "documentSha256": "28f4fd31bb5ee1a72a839c939b713ef1729271e676d99291df0df26f8ef90b37",
         "pages": [
           2
@@ -461,9 +461,9 @@ export const questionSupplementDrafts2025 = [
   },
   {
     "id": "supplement:cn408-2025-q13",
-    "version": "2026.11.26.1",
+    "version": "2026.11.30.7",
     "questionId": "cn408-2025-q13",
-    "questionContentVersion": "2025.0-draft.2",
+    "questionContentVersion": "2025.0-draft.3",
     "kind": "supplement",
     "body": [
       {
@@ -475,17 +475,17 @@ export const questionSupplementDrafts2025 = [
       {
         "role": "answer",
         "questionId": "cn408-2025-q13",
-        "questionContentVersion": "2025.0-draft.2",
+        "questionContentVersion": "2025.0-draft.3",
         "documentSha256": "06bb902c4f7a5421ed4dd616acd4ca6cc52570ff54f75b9d01bf8f2e6fe6e8a4",
         "pages": [
           1
         ],
-        "locator": "answer table (page 1 assumed); answer 13"
+        "locator": "answers-1.jpg (printed page 85); answer 13"
       },
       {
         "role": "question",
         "questionId": "cn408-2025-q13",
-        "questionContentVersion": "2025.0-draft.2",
+        "questionContentVersion": "2025.0-draft.3",
         "documentSha256": "28f4fd31bb5ee1a72a839c939b713ef1729271e676d99291df0df26f8ef90b37",
         "pages": [
           2
@@ -501,9 +501,9 @@ export const questionSupplementDrafts2025 = [
   },
   {
     "id": "supplement:cn408-2025-q14",
-    "version": "2026.11.26.1",
+    "version": "2026.11.30.7",
     "questionId": "cn408-2025-q14",
-    "questionContentVersion": "2025.0-draft.2",
+    "questionContentVersion": "2025.0-draft.3",
     "kind": "supplement",
     "body": [
       {
@@ -515,17 +515,17 @@ export const questionSupplementDrafts2025 = [
       {
         "role": "answer",
         "questionId": "cn408-2025-q14",
-        "questionContentVersion": "2025.0-draft.2",
+        "questionContentVersion": "2025.0-draft.3",
         "documentSha256": "06bb902c4f7a5421ed4dd616acd4ca6cc52570ff54f75b9d01bf8f2e6fe6e8a4",
         "pages": [
           1
         ],
-        "locator": "answer table (page 1 assumed); answer 14"
+        "locator": "answers-1.jpg (printed page 85); answer 14"
       },
       {
         "role": "question",
         "questionId": "cn408-2025-q14",
-        "questionContentVersion": "2025.0-draft.2",
+        "questionContentVersion": "2025.0-draft.3",
         "documentSha256": "28f4fd31bb5ee1a72a839c939b713ef1729271e676d99291df0df26f8ef90b37",
         "pages": [
           2
@@ -539,9 +539,9 @@ export const questionSupplementDrafts2025 = [
   },
   {
     "id": "supplement:cn408-2025-q15",
-    "version": "2026.11.26.1",
+    "version": "2026.11.30.7",
     "questionId": "cn408-2025-q15",
-    "questionContentVersion": "2025.0-draft.2",
+    "questionContentVersion": "2025.0-draft.3",
     "kind": "supplement",
     "body": [
       {
@@ -553,17 +553,17 @@ export const questionSupplementDrafts2025 = [
       {
         "role": "answer",
         "questionId": "cn408-2025-q15",
-        "questionContentVersion": "2025.0-draft.2",
+        "questionContentVersion": "2025.0-draft.3",
         "documentSha256": "06bb902c4f7a5421ed4dd616acd4ca6cc52570ff54f75b9d01bf8f2e6fe6e8a4",
         "pages": [
           1
         ],
-        "locator": "answer table (page 1 assumed); answer 15"
+        "locator": "answers-1.jpg (printed page 85); answer 15"
       },
       {
         "role": "question",
         "questionId": "cn408-2025-q15",
-        "questionContentVersion": "2025.0-draft.2",
+        "questionContentVersion": "2025.0-draft.3",
         "documentSha256": "28f4fd31bb5ee1a72a839c939b713ef1729271e676d99291df0df26f8ef90b37",
         "pages": [
           2
@@ -577,9 +577,9 @@ export const questionSupplementDrafts2025 = [
   },
   {
     "id": "supplement:cn408-2025-q16",
-    "version": "2026.11.26.1",
+    "version": "2026.11.30.7",
     "questionId": "cn408-2025-q16",
-    "questionContentVersion": "2025.0-draft.2",
+    "questionContentVersion": "2025.0-draft.3",
     "kind": "supplement",
     "body": [
       {
@@ -591,17 +591,17 @@ export const questionSupplementDrafts2025 = [
       {
         "role": "answer",
         "questionId": "cn408-2025-q16",
-        "questionContentVersion": "2025.0-draft.2",
+        "questionContentVersion": "2025.0-draft.3",
         "documentSha256": "06bb902c4f7a5421ed4dd616acd4ca6cc52570ff54f75b9d01bf8f2e6fe6e8a4",
         "pages": [
           1
         ],
-        "locator": "answer table (page 1 assumed); answer 16"
+        "locator": "answers-1.jpg (printed page 85); answer 16"
       },
       {
         "role": "question",
         "questionId": "cn408-2025-q16",
-        "questionContentVersion": "2025.0-draft.2",
+        "questionContentVersion": "2025.0-draft.3",
         "documentSha256": "28f4fd31bb5ee1a72a839c939b713ef1729271e676d99291df0df26f8ef90b37",
         "pages": [
           2
@@ -615,9 +615,9 @@ export const questionSupplementDrafts2025 = [
   },
   {
     "id": "supplement:cn408-2025-q17",
-    "version": "2026.11.26.1",
+    "version": "2026.11.30.7",
     "questionId": "cn408-2025-q17",
-    "questionContentVersion": "2025.0-draft.2",
+    "questionContentVersion": "2025.0-draft.3",
     "kind": "supplement",
     "body": [
       {
@@ -629,17 +629,17 @@ export const questionSupplementDrafts2025 = [
       {
         "role": "answer",
         "questionId": "cn408-2025-q17",
-        "questionContentVersion": "2025.0-draft.2",
+        "questionContentVersion": "2025.0-draft.3",
         "documentSha256": "06bb902c4f7a5421ed4dd616acd4ca6cc52570ff54f75b9d01bf8f2e6fe6e8a4",
         "pages": [
           1
         ],
-        "locator": "answer table (page 1 assumed); answer 17"
+        "locator": "answers-1.jpg (printed page 85); answer 17"
       },
       {
         "role": "question",
         "questionId": "cn408-2025-q17",
-        "questionContentVersion": "2025.0-draft.2",
+        "questionContentVersion": "2025.0-draft.3",
         "documentSha256": "28f4fd31bb5ee1a72a839c939b713ef1729271e676d99291df0df26f8ef90b37",
         "pages": [
           2
@@ -653,9 +653,9 @@ export const questionSupplementDrafts2025 = [
   },
   {
     "id": "supplement:cn408-2025-q18",
-    "version": "2026.11.26.1",
+    "version": "2026.11.30.7",
     "questionId": "cn408-2025-q18",
-    "questionContentVersion": "2025.0-draft.2",
+    "questionContentVersion": "2025.0-draft.3",
     "kind": "supplement",
     "body": [
       {
@@ -667,17 +667,17 @@ export const questionSupplementDrafts2025 = [
       {
         "role": "answer",
         "questionId": "cn408-2025-q18",
-        "questionContentVersion": "2025.0-draft.2",
+        "questionContentVersion": "2025.0-draft.3",
         "documentSha256": "06bb902c4f7a5421ed4dd616acd4ca6cc52570ff54f75b9d01bf8f2e6fe6e8a4",
         "pages": [
           1
         ],
-        "locator": "answer table (page 1 assumed); answer 18"
+        "locator": "answers-1.jpg (printed page 85); answer 18"
       },
       {
         "role": "question",
         "questionId": "cn408-2025-q18",
-        "questionContentVersion": "2025.0-draft.2",
+        "questionContentVersion": "2025.0-draft.3",
         "documentSha256": "28f4fd31bb5ee1a72a839c939b713ef1729271e676d99291df0df26f8ef90b37",
         "pages": [
           2
@@ -691,9 +691,9 @@ export const questionSupplementDrafts2025 = [
   },
   {
     "id": "supplement:cn408-2025-q19",
-    "version": "2026.11.26.1",
+    "version": "2026.11.30.7",
     "questionId": "cn408-2025-q19",
-    "questionContentVersion": "2025.0-draft.2",
+    "questionContentVersion": "2025.0-draft.3",
     "kind": "supplement",
     "body": [
       {
@@ -705,17 +705,17 @@ export const questionSupplementDrafts2025 = [
       {
         "role": "answer",
         "questionId": "cn408-2025-q19",
-        "questionContentVersion": "2025.0-draft.2",
+        "questionContentVersion": "2025.0-draft.3",
         "documentSha256": "06bb902c4f7a5421ed4dd616acd4ca6cc52570ff54f75b9d01bf8f2e6fe6e8a4",
         "pages": [
           1
         ],
-        "locator": "answer table (page 1 assumed); answer 19"
+        "locator": "answers-1.jpg (printed page 85); answer 19"
       },
       {
         "role": "question",
         "questionId": "cn408-2025-q19",
-        "questionContentVersion": "2025.0-draft.2",
+        "questionContentVersion": "2025.0-draft.3",
         "documentSha256": "28f4fd31bb5ee1a72a839c939b713ef1729271e676d99291df0df26f8ef90b37",
         "pages": [
           2
@@ -729,9 +729,9 @@ export const questionSupplementDrafts2025 = [
   },
   {
     "id": "supplement:cn408-2025-q20",
-    "version": "2026.11.26.1",
+    "version": "2026.11.30.7",
     "questionId": "cn408-2025-q20",
-    "questionContentVersion": "2025.0-draft.2",
+    "questionContentVersion": "2025.0-draft.3",
     "kind": "supplement",
     "body": [
       {
@@ -743,17 +743,17 @@ export const questionSupplementDrafts2025 = [
       {
         "role": "answer",
         "questionId": "cn408-2025-q20",
-        "questionContentVersion": "2025.0-draft.2",
+        "questionContentVersion": "2025.0-draft.3",
         "documentSha256": "06bb902c4f7a5421ed4dd616acd4ca6cc52570ff54f75b9d01bf8f2e6fe6e8a4",
         "pages": [
           1
         ],
-        "locator": "answer table (page 1 assumed); answer 20"
+        "locator": "answers-1.jpg (printed page 85); answer 20"
       },
       {
         "role": "question",
         "questionId": "cn408-2025-q20",
-        "questionContentVersion": "2025.0-draft.2",
+        "questionContentVersion": "2025.0-draft.3",
         "documentSha256": "28f4fd31bb5ee1a72a839c939b713ef1729271e676d99291df0df26f8ef90b37",
         "pages": [
           2,
@@ -770,9 +770,9 @@ export const questionSupplementDrafts2025 = [
   },
   {
     "id": "supplement:cn408-2025-q21",
-    "version": "2026.11.26.1",
+    "version": "2026.11.30.7",
     "questionId": "cn408-2025-q21",
-    "questionContentVersion": "2025.0-draft.2",
+    "questionContentVersion": "2025.0-draft.3",
     "kind": "supplement",
     "body": [
       {
@@ -784,17 +784,17 @@ export const questionSupplementDrafts2025 = [
       {
         "role": "answer",
         "questionId": "cn408-2025-q21",
-        "questionContentVersion": "2025.0-draft.2",
+        "questionContentVersion": "2025.0-draft.3",
         "documentSha256": "06bb902c4f7a5421ed4dd616acd4ca6cc52570ff54f75b9d01bf8f2e6fe6e8a4",
         "pages": [
           1
         ],
-        "locator": "answer table (page 1 assumed); answer 21"
+        "locator": "answers-1.jpg (printed page 85); answer 21"
       },
       {
         "role": "question",
         "questionId": "cn408-2025-q21",
-        "questionContentVersion": "2025.0-draft.2",
+        "questionContentVersion": "2025.0-draft.3",
         "documentSha256": "28f4fd31bb5ee1a72a839c939b713ef1729271e676d99291df0df26f8ef90b37",
         "pages": [
           3
@@ -808,9 +808,9 @@ export const questionSupplementDrafts2025 = [
   },
   {
     "id": "supplement:cn408-2025-q22",
-    "version": "2026.11.26.1",
+    "version": "2026.11.30.7",
     "questionId": "cn408-2025-q22",
-    "questionContentVersion": "2025.0-draft.2",
+    "questionContentVersion": "2025.0-draft.3",
     "kind": "supplement",
     "body": [
       {
@@ -822,17 +822,17 @@ export const questionSupplementDrafts2025 = [
       {
         "role": "answer",
         "questionId": "cn408-2025-q22",
-        "questionContentVersion": "2025.0-draft.2",
+        "questionContentVersion": "2025.0-draft.3",
         "documentSha256": "06bb902c4f7a5421ed4dd616acd4ca6cc52570ff54f75b9d01bf8f2e6fe6e8a4",
         "pages": [
           1
         ],
-        "locator": "answer table (page 1 assumed); answer 22"
+        "locator": "answers-1.jpg (printed page 85); answer 22"
       },
       {
         "role": "question",
         "questionId": "cn408-2025-q22",
-        "questionContentVersion": "2025.0-draft.2",
+        "questionContentVersion": "2025.0-draft.3",
         "documentSha256": "28f4fd31bb5ee1a72a839c939b713ef1729271e676d99291df0df26f8ef90b37",
         "pages": [
           3
@@ -846,9 +846,9 @@ export const questionSupplementDrafts2025 = [
   },
   {
     "id": "supplement:cn408-2025-q23",
-    "version": "2026.11.26.1",
+    "version": "2026.11.30.7",
     "questionId": "cn408-2025-q23",
-    "questionContentVersion": "2025.0-draft.2",
+    "questionContentVersion": "2025.0-draft.3",
     "kind": "supplement",
     "body": [
       {
@@ -860,17 +860,17 @@ export const questionSupplementDrafts2025 = [
       {
         "role": "answer",
         "questionId": "cn408-2025-q23",
-        "questionContentVersion": "2025.0-draft.2",
+        "questionContentVersion": "2025.0-draft.3",
         "documentSha256": "06bb902c4f7a5421ed4dd616acd4ca6cc52570ff54f75b9d01bf8f2e6fe6e8a4",
         "pages": [
           1
         ],
-        "locator": "answer table (page 1 assumed); answer 23"
+        "locator": "answers-1.jpg (printed page 85); answer 23"
       },
       {
         "role": "question",
         "questionId": "cn408-2025-q23",
-        "questionContentVersion": "2025.0-draft.2",
+        "questionContentVersion": "2025.0-draft.3",
         "documentSha256": "28f4fd31bb5ee1a72a839c939b713ef1729271e676d99291df0df26f8ef90b37",
         "pages": [
           3
@@ -884,9 +884,9 @@ export const questionSupplementDrafts2025 = [
   },
   {
     "id": "supplement:cn408-2025-q24",
-    "version": "2026.11.26.1",
+    "version": "2026.11.30.7",
     "questionId": "cn408-2025-q24",
-    "questionContentVersion": "2025.0-draft.2",
+    "questionContentVersion": "2025.0-draft.3",
     "kind": "supplement",
     "body": [
       {
@@ -898,17 +898,17 @@ export const questionSupplementDrafts2025 = [
       {
         "role": "answer",
         "questionId": "cn408-2025-q24",
-        "questionContentVersion": "2025.0-draft.2",
+        "questionContentVersion": "2025.0-draft.3",
         "documentSha256": "06bb902c4f7a5421ed4dd616acd4ca6cc52570ff54f75b9d01bf8f2e6fe6e8a4",
         "pages": [
           1
         ],
-        "locator": "answer table (page 1 assumed); answer 24"
+        "locator": "answers-1.jpg (printed page 85); answer 24"
       },
       {
         "role": "question",
         "questionId": "cn408-2025-q24",
-        "questionContentVersion": "2025.0-draft.2",
+        "questionContentVersion": "2025.0-draft.3",
         "documentSha256": "28f4fd31bb5ee1a72a839c939b713ef1729271e676d99291df0df26f8ef90b37",
         "pages": [
           3
@@ -922,9 +922,9 @@ export const questionSupplementDrafts2025 = [
   },
   {
     "id": "supplement:cn408-2025-q25",
-    "version": "2026.11.26.1",
+    "version": "2026.11.30.7",
     "questionId": "cn408-2025-q25",
-    "questionContentVersion": "2025.0-draft.2",
+    "questionContentVersion": "2025.0-draft.3",
     "kind": "supplement",
     "body": [
       {
@@ -936,17 +936,17 @@ export const questionSupplementDrafts2025 = [
       {
         "role": "answer",
         "questionId": "cn408-2025-q25",
-        "questionContentVersion": "2025.0-draft.2",
+        "questionContentVersion": "2025.0-draft.3",
         "documentSha256": "06bb902c4f7a5421ed4dd616acd4ca6cc52570ff54f75b9d01bf8f2e6fe6e8a4",
         "pages": [
           1
         ],
-        "locator": "answer table (page 1 assumed); answer 25"
+        "locator": "answers-1.jpg (printed page 85); answer 25"
       },
       {
         "role": "question",
         "questionId": "cn408-2025-q25",
-        "questionContentVersion": "2025.0-draft.2",
+        "questionContentVersion": "2025.0-draft.3",
         "documentSha256": "28f4fd31bb5ee1a72a839c939b713ef1729271e676d99291df0df26f8ef90b37",
         "pages": [
           3
@@ -960,9 +960,9 @@ export const questionSupplementDrafts2025 = [
   },
   {
     "id": "supplement:cn408-2025-q26",
-    "version": "2026.11.26.1",
+    "version": "2026.11.30.7",
     "questionId": "cn408-2025-q26",
-    "questionContentVersion": "2025.0-draft.2",
+    "questionContentVersion": "2025.0-draft.3",
     "kind": "supplement",
     "body": [
       {
@@ -974,17 +974,17 @@ export const questionSupplementDrafts2025 = [
       {
         "role": "answer",
         "questionId": "cn408-2025-q26",
-        "questionContentVersion": "2025.0-draft.2",
+        "questionContentVersion": "2025.0-draft.3",
         "documentSha256": "06bb902c4f7a5421ed4dd616acd4ca6cc52570ff54f75b9d01bf8f2e6fe6e8a4",
         "pages": [
           1
         ],
-        "locator": "answer table (page 1 assumed); answer 26"
+        "locator": "answers-1.jpg (printed page 85); answer 26"
       },
       {
         "role": "question",
         "questionId": "cn408-2025-q26",
-        "questionContentVersion": "2025.0-draft.2",
+        "questionContentVersion": "2025.0-draft.3",
         "documentSha256": "28f4fd31bb5ee1a72a839c939b713ef1729271e676d99291df0df26f8ef90b37",
         "pages": [
           3
@@ -998,9 +998,9 @@ export const questionSupplementDrafts2025 = [
   },
   {
     "id": "supplement:cn408-2025-q27",
-    "version": "2026.11.26.1",
+    "version": "2026.11.30.7",
     "questionId": "cn408-2025-q27",
-    "questionContentVersion": "2025.0-draft.2",
+    "questionContentVersion": "2025.0-draft.3",
     "kind": "supplement",
     "body": [
       {
@@ -1012,17 +1012,17 @@ export const questionSupplementDrafts2025 = [
       {
         "role": "answer",
         "questionId": "cn408-2025-q27",
-        "questionContentVersion": "2025.0-draft.2",
+        "questionContentVersion": "2025.0-draft.3",
         "documentSha256": "06bb902c4f7a5421ed4dd616acd4ca6cc52570ff54f75b9d01bf8f2e6fe6e8a4",
         "pages": [
           1
         ],
-        "locator": "answer table (page 1 assumed); answer 27"
+        "locator": "answers-1.jpg (printed page 85); answer 27"
       },
       {
         "role": "question",
         "questionId": "cn408-2025-q27",
-        "questionContentVersion": "2025.0-draft.2",
+        "questionContentVersion": "2025.0-draft.3",
         "documentSha256": "28f4fd31bb5ee1a72a839c939b713ef1729271e676d99291df0df26f8ef90b37",
         "pages": [
           3
@@ -1036,9 +1036,9 @@ export const questionSupplementDrafts2025 = [
   },
   {
     "id": "supplement:cn408-2025-q28",
-    "version": "2026.11.26.1",
+    "version": "2026.11.30.7",
     "questionId": "cn408-2025-q28",
-    "questionContentVersion": "2025.0-draft.2",
+    "questionContentVersion": "2025.0-draft.3",
     "kind": "supplement",
     "body": [
       {
@@ -1050,17 +1050,17 @@ export const questionSupplementDrafts2025 = [
       {
         "role": "answer",
         "questionId": "cn408-2025-q28",
-        "questionContentVersion": "2025.0-draft.2",
+        "questionContentVersion": "2025.0-draft.3",
         "documentSha256": "06bb902c4f7a5421ed4dd616acd4ca6cc52570ff54f75b9d01bf8f2e6fe6e8a4",
         "pages": [
           1
         ],
-        "locator": "answer table (page 1 assumed); answer 28"
+        "locator": "answers-1.jpg (printed page 85); answer 28"
       },
       {
         "role": "question",
         "questionId": "cn408-2025-q28",
-        "questionContentVersion": "2025.0-draft.2",
+        "questionContentVersion": "2025.0-draft.3",
         "documentSha256": "28f4fd31bb5ee1a72a839c939b713ef1729271e676d99291df0df26f8ef90b37",
         "pages": [
           3
@@ -1074,9 +1074,9 @@ export const questionSupplementDrafts2025 = [
   },
   {
     "id": "supplement:cn408-2025-q29",
-    "version": "2026.11.26.1",
+    "version": "2026.11.30.7",
     "questionId": "cn408-2025-q29",
-    "questionContentVersion": "2025.0-draft.2",
+    "questionContentVersion": "2025.0-draft.3",
     "kind": "supplement",
     "body": [
       {
@@ -1088,17 +1088,17 @@ export const questionSupplementDrafts2025 = [
       {
         "role": "answer",
         "questionId": "cn408-2025-q29",
-        "questionContentVersion": "2025.0-draft.2",
+        "questionContentVersion": "2025.0-draft.3",
         "documentSha256": "06bb902c4f7a5421ed4dd616acd4ca6cc52570ff54f75b9d01bf8f2e6fe6e8a4",
         "pages": [
           1
         ],
-        "locator": "answer table (page 1 assumed); answer 29"
+        "locator": "answers-1.jpg (printed page 85); answer 29"
       },
       {
         "role": "question",
         "questionId": "cn408-2025-q29",
-        "questionContentVersion": "2025.0-draft.2",
+        "questionContentVersion": "2025.0-draft.3",
         "documentSha256": "28f4fd31bb5ee1a72a839c939b713ef1729271e676d99291df0df26f8ef90b37",
         "pages": [
           3
@@ -1112,9 +1112,9 @@ export const questionSupplementDrafts2025 = [
   },
   {
     "id": "supplement:cn408-2025-q30",
-    "version": "2026.11.26.1",
+    "version": "2026.11.30.7",
     "questionId": "cn408-2025-q30",
-    "questionContentVersion": "2025.0-draft.2",
+    "questionContentVersion": "2025.0-draft.3",
     "kind": "supplement",
     "body": [
       {
@@ -1126,17 +1126,17 @@ export const questionSupplementDrafts2025 = [
       {
         "role": "answer",
         "questionId": "cn408-2025-q30",
-        "questionContentVersion": "2025.0-draft.2",
+        "questionContentVersion": "2025.0-draft.3",
         "documentSha256": "06bb902c4f7a5421ed4dd616acd4ca6cc52570ff54f75b9d01bf8f2e6fe6e8a4",
         "pages": [
           1
         ],
-        "locator": "answer table (page 1 assumed); answer 30"
+        "locator": "answers-1.jpg (printed page 85); answer 30"
       },
       {
         "role": "question",
         "questionId": "cn408-2025-q30",
-        "questionContentVersion": "2025.0-draft.2",
+        "questionContentVersion": "2025.0-draft.3",
         "documentSha256": "28f4fd31bb5ee1a72a839c939b713ef1729271e676d99291df0df26f8ef90b37",
         "pages": [
           3
@@ -1150,9 +1150,9 @@ export const questionSupplementDrafts2025 = [
   },
   {
     "id": "supplement:cn408-2025-q31",
-    "version": "2026.11.26.1",
+    "version": "2026.11.30.7",
     "questionId": "cn408-2025-q31",
-    "questionContentVersion": "2025.0-draft.2",
+    "questionContentVersion": "2025.0-draft.3",
     "kind": "supplement",
     "body": [
       {
@@ -1164,17 +1164,17 @@ export const questionSupplementDrafts2025 = [
       {
         "role": "answer",
         "questionId": "cn408-2025-q31",
-        "questionContentVersion": "2025.0-draft.2",
+        "questionContentVersion": "2025.0-draft.3",
         "documentSha256": "06bb902c4f7a5421ed4dd616acd4ca6cc52570ff54f75b9d01bf8f2e6fe6e8a4",
         "pages": [
           1
         ],
-        "locator": "answer table (page 1 assumed); answer 31"
+        "locator": "answers-1.jpg (printed page 85); answer 31"
       },
       {
         "role": "question",
         "questionId": "cn408-2025-q31",
-        "questionContentVersion": "2025.0-draft.2",
+        "questionContentVersion": "2025.0-draft.3",
         "documentSha256": "28f4fd31bb5ee1a72a839c939b713ef1729271e676d99291df0df26f8ef90b37",
         "pages": [
           3
@@ -1188,9 +1188,9 @@ export const questionSupplementDrafts2025 = [
   },
   {
     "id": "supplement:cn408-2025-q32",
-    "version": "2026.11.26.1",
+    "version": "2026.11.30.7",
     "questionId": "cn408-2025-q32",
-    "questionContentVersion": "2025.0-draft.2",
+    "questionContentVersion": "2025.0-draft.3",
     "kind": "supplement",
     "body": [
       {
@@ -1202,17 +1202,17 @@ export const questionSupplementDrafts2025 = [
       {
         "role": "answer",
         "questionId": "cn408-2025-q32",
-        "questionContentVersion": "2025.0-draft.2",
+        "questionContentVersion": "2025.0-draft.3",
         "documentSha256": "06bb902c4f7a5421ed4dd616acd4ca6cc52570ff54f75b9d01bf8f2e6fe6e8a4",
         "pages": [
           1
         ],
-        "locator": "answer table (page 1 assumed); answer 32"
+        "locator": "answers-1.jpg (printed page 85); answer 32"
       },
       {
         "role": "question",
         "questionId": "cn408-2025-q32",
-        "questionContentVersion": "2025.0-draft.2",
+        "questionContentVersion": "2025.0-draft.3",
         "documentSha256": "28f4fd31bb5ee1a72a839c939b713ef1729271e676d99291df0df26f8ef90b37",
         "pages": [
           3,
@@ -1227,9 +1227,9 @@ export const questionSupplementDrafts2025 = [
   },
   {
     "id": "supplement:cn408-2025-q33",
-    "version": "2026.11.26.1",
+    "version": "2026.11.30.7",
     "questionId": "cn408-2025-q33",
-    "questionContentVersion": "2025.0-draft.2",
+    "questionContentVersion": "2025.0-draft.3",
     "kind": "supplement",
     "body": [
       {
@@ -1241,17 +1241,17 @@ export const questionSupplementDrafts2025 = [
       {
         "role": "answer",
         "questionId": "cn408-2025-q33",
-        "questionContentVersion": "2025.0-draft.2",
+        "questionContentVersion": "2025.0-draft.3",
         "documentSha256": "06bb902c4f7a5421ed4dd616acd4ca6cc52570ff54f75b9d01bf8f2e6fe6e8a4",
         "pages": [
           1
         ],
-        "locator": "answer table (page 1 assumed); answer 33"
+        "locator": "answers-1.jpg (printed page 85); answer 33"
       },
       {
         "role": "question",
         "questionId": "cn408-2025-q33",
-        "questionContentVersion": "2025.0-draft.2",
+        "questionContentVersion": "2025.0-draft.3",
         "documentSha256": "28f4fd31bb5ee1a72a839c939b713ef1729271e676d99291df0df26f8ef90b37",
         "pages": [
           4
@@ -1267,9 +1267,9 @@ export const questionSupplementDrafts2025 = [
   },
   {
     "id": "supplement:cn408-2025-q34",
-    "version": "2026.11.26.1",
+    "version": "2026.11.30.7",
     "questionId": "cn408-2025-q34",
-    "questionContentVersion": "2025.0-draft.2",
+    "questionContentVersion": "2025.0-draft.3",
     "kind": "supplement",
     "body": [
       {
@@ -1281,17 +1281,17 @@ export const questionSupplementDrafts2025 = [
       {
         "role": "answer",
         "questionId": "cn408-2025-q34",
-        "questionContentVersion": "2025.0-draft.2",
+        "questionContentVersion": "2025.0-draft.3",
         "documentSha256": "06bb902c4f7a5421ed4dd616acd4ca6cc52570ff54f75b9d01bf8f2e6fe6e8a4",
         "pages": [
           1
         ],
-        "locator": "answer table (page 1 assumed); answer 34"
+        "locator": "answers-1.jpg (printed page 85); answer 34"
       },
       {
         "role": "question",
         "questionId": "cn408-2025-q34",
-        "questionContentVersion": "2025.0-draft.2",
+        "questionContentVersion": "2025.0-draft.3",
         "documentSha256": "28f4fd31bb5ee1a72a839c939b713ef1729271e676d99291df0df26f8ef90b37",
         "pages": [
           4
@@ -1305,9 +1305,9 @@ export const questionSupplementDrafts2025 = [
   },
   {
     "id": "supplement:cn408-2025-q35",
-    "version": "2026.11.26.1",
+    "version": "2026.11.30.7",
     "questionId": "cn408-2025-q35",
-    "questionContentVersion": "2025.0-draft.2",
+    "questionContentVersion": "2025.0-draft.3",
     "kind": "supplement",
     "body": [
       {
@@ -1319,17 +1319,17 @@ export const questionSupplementDrafts2025 = [
       {
         "role": "answer",
         "questionId": "cn408-2025-q35",
-        "questionContentVersion": "2025.0-draft.2",
+        "questionContentVersion": "2025.0-draft.3",
         "documentSha256": "06bb902c4f7a5421ed4dd616acd4ca6cc52570ff54f75b9d01bf8f2e6fe6e8a4",
         "pages": [
           1
         ],
-        "locator": "answer table (page 1 assumed); answer 35"
+        "locator": "answers-1.jpg (printed page 85); answer 35"
       },
       {
         "role": "question",
         "questionId": "cn408-2025-q35",
-        "questionContentVersion": "2025.0-draft.2",
+        "questionContentVersion": "2025.0-draft.3",
         "documentSha256": "28f4fd31bb5ee1a72a839c939b713ef1729271e676d99291df0df26f8ef90b37",
         "pages": [
           4
@@ -1343,9 +1343,9 @@ export const questionSupplementDrafts2025 = [
   },
   {
     "id": "supplement:cn408-2025-q36",
-    "version": "2026.11.30.1",
+    "version": "2026.11.30.7",
     "questionId": "cn408-2025-q36",
-    "questionContentVersion": "2025.0-draft.2",
+    "questionContentVersion": "2025.0-draft.3",
     "kind": "supplement",
     "body": [
       {
@@ -1357,17 +1357,17 @@ export const questionSupplementDrafts2025 = [
       {
         "role": "answer",
         "questionId": "cn408-2025-q36",
-        "questionContentVersion": "2025.0-draft.2",
+        "questionContentVersion": "2025.0-draft.3",
         "documentSha256": "06bb902c4f7a5421ed4dd616acd4ca6cc52570ff54f75b9d01bf8f2e6fe6e8a4",
         "pages": [
           1
         ],
-        "locator": "answer table (page 1 assumed); answer 36"
+        "locator": "answers-1.jpg (printed page 85); answer 36"
       },
       {
         "role": "question",
         "questionId": "cn408-2025-q36",
-        "questionContentVersion": "2025.0-draft.2",
+        "questionContentVersion": "2025.0-draft.3",
         "documentSha256": "28f4fd31bb5ee1a72a839c939b713ef1729271e676d99291df0df26f8ef90b37",
         "pages": [
           4
@@ -1383,9 +1383,9 @@ export const questionSupplementDrafts2025 = [
   },
   {
     "id": "supplement:cn408-2025-q37",
-    "version": "2026.11.30.1",
+    "version": "2026.11.30.7",
     "questionId": "cn408-2025-q37",
-    "questionContentVersion": "2025.0-draft.2",
+    "questionContentVersion": "2025.0-draft.3",
     "kind": "supplement",
     "body": [
       {
@@ -1397,17 +1397,17 @@ export const questionSupplementDrafts2025 = [
       {
         "role": "answer",
         "questionId": "cn408-2025-q37",
-        "questionContentVersion": "2025.0-draft.2",
+        "questionContentVersion": "2025.0-draft.3",
         "documentSha256": "06bb902c4f7a5421ed4dd616acd4ca6cc52570ff54f75b9d01bf8f2e6fe6e8a4",
         "pages": [
           1
         ],
-        "locator": "answer table (page 1 assumed); answer 37"
+        "locator": "answers-1.jpg (printed page 85); answer 37"
       },
       {
         "role": "question",
         "questionId": "cn408-2025-q37",
-        "questionContentVersion": "2025.0-draft.2",
+        "questionContentVersion": "2025.0-draft.3",
         "documentSha256": "28f4fd31bb5ee1a72a839c939b713ef1729271e676d99291df0df26f8ef90b37",
         "pages": [
           4,
@@ -1424,9 +1424,9 @@ export const questionSupplementDrafts2025 = [
   },
   {
     "id": "supplement:cn408-2025-q38",
-    "version": "2026.11.26.1",
+    "version": "2026.11.30.7",
     "questionId": "cn408-2025-q38",
-    "questionContentVersion": "2025.0-draft.2",
+    "questionContentVersion": "2025.0-draft.3",
     "kind": "supplement",
     "body": [
       {
@@ -1438,17 +1438,17 @@ export const questionSupplementDrafts2025 = [
       {
         "role": "answer",
         "questionId": "cn408-2025-q38",
-        "questionContentVersion": "2025.0-draft.2",
+        "questionContentVersion": "2025.0-draft.3",
         "documentSha256": "06bb902c4f7a5421ed4dd616acd4ca6cc52570ff54f75b9d01bf8f2e6fe6e8a4",
         "pages": [
           1
         ],
-        "locator": "answer table (page 1 assumed); answer 38"
+        "locator": "answers-1.jpg (printed page 85); answer 38"
       },
       {
         "role": "question",
         "questionId": "cn408-2025-q38",
-        "questionContentVersion": "2025.0-draft.2",
+        "questionContentVersion": "2025.0-draft.3",
         "documentSha256": "28f4fd31bb5ee1a72a839c939b713ef1729271e676d99291df0df26f8ef90b37",
         "pages": [
           5
@@ -1462,9 +1462,9 @@ export const questionSupplementDrafts2025 = [
   },
   {
     "id": "supplement:cn408-2025-q39",
-    "version": "2026.11.26.1",
+    "version": "2026.11.30.7",
     "questionId": "cn408-2025-q39",
-    "questionContentVersion": "2025.0-draft.2",
+    "questionContentVersion": "2025.0-draft.3",
     "kind": "supplement",
     "body": [
       {
@@ -1476,17 +1476,17 @@ export const questionSupplementDrafts2025 = [
       {
         "role": "answer",
         "questionId": "cn408-2025-q39",
-        "questionContentVersion": "2025.0-draft.2",
+        "questionContentVersion": "2025.0-draft.3",
         "documentSha256": "06bb902c4f7a5421ed4dd616acd4ca6cc52570ff54f75b9d01bf8f2e6fe6e8a4",
         "pages": [
           1
         ],
-        "locator": "answer table (page 1 assumed); answer 39"
+        "locator": "answers-1.jpg (printed page 85); answer 39"
       },
       {
         "role": "question",
         "questionId": "cn408-2025-q39",
-        "questionContentVersion": "2025.0-draft.2",
+        "questionContentVersion": "2025.0-draft.3",
         "documentSha256": "28f4fd31bb5ee1a72a839c939b713ef1729271e676d99291df0df26f8ef90b37",
         "pages": [
           5
@@ -1500,9 +1500,9 @@ export const questionSupplementDrafts2025 = [
   },
   {
     "id": "supplement:cn408-2025-q40",
-    "version": "2026.11.26.1",
+    "version": "2026.11.30.7",
     "questionId": "cn408-2025-q40",
-    "questionContentVersion": "2025.0-draft.2",
+    "questionContentVersion": "2025.0-draft.3",
     "kind": "supplement",
     "body": [
       {
@@ -1514,17 +1514,17 @@ export const questionSupplementDrafts2025 = [
       {
         "role": "answer",
         "questionId": "cn408-2025-q40",
-        "questionContentVersion": "2025.0-draft.2",
+        "questionContentVersion": "2025.0-draft.3",
         "documentSha256": "06bb902c4f7a5421ed4dd616acd4ca6cc52570ff54f75b9d01bf8f2e6fe6e8a4",
         "pages": [
           1
         ],
-        "locator": "answer table (page 1 assumed); answer 40"
+        "locator": "answers-1.jpg (printed page 85); answer 40"
       },
       {
         "role": "question",
         "questionId": "cn408-2025-q40",
-        "questionContentVersion": "2025.0-draft.2",
+        "questionContentVersion": "2025.0-draft.3",
         "documentSha256": "28f4fd31bb5ee1a72a839c939b713ef1729271e676d99291df0df26f8ef90b37",
         "pages": [
           5,

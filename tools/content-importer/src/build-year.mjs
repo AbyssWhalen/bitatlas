@@ -20,7 +20,16 @@ import { computeContentPackHash, validateContentPack } from '@408os/content-sche
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
 
-export const subjectOf = (number) => {
+// 这三年的综合题不按常规 41–47 科目顺序排列，据原卷题面和已复核的学习包映射。
+const COMPREHENSIVE_SUBJECTS = {
+  2014: ['data-structures', 'data-structures', 'computer-networks', 'computer-organization', 'computer-organization', 'operating-systems', 'operating-systems'],
+  2016: ['computer-networks', 'data-structures', 'data-structures', 'computer-organization', 'computer-organization', 'operating-systems', 'operating-systems'],
+  2019: ['data-structures', 'data-structures', 'operating-systems', 'operating-systems', 'computer-organization', 'computer-organization', 'computer-networks'],
+};
+
+export const subjectOf = (number, year) => {
+  const special = COMPREHENSIVE_SUBJECTS[year];
+  if (special && number >= 41 && number <= 47) return special[number - 41];
   if (number <= 11 || number === 41 || number === 42) return 'data-structures';
   if (number <= 22 || number === 43 || number === 44) return 'computer-organization';
   if (number <= 32 || number === 45 || number === 46) return 'operating-systems';
@@ -432,7 +441,7 @@ export function buildYear(year, inputs, options = {}) {
   const quality = [];
   for (const block of paperBlocks) {
     const number = block.number;
-    const subject = subjectOf(number);
+    const subject = subjectOf(number, year);
     const explanation = explanations.get(number);
     const explanationText = explanation?.text == null
       ? undefined

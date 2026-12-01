@@ -1,6 +1,6 @@
 # HANDOFF
 
-## 当前续接（2026-11-30 20:40）
+## 当前续接（2026-11-30 23:05）
 
 - **线上**（11-30 12:01 更新）：`20261130-6cf30fe3`（`ba51ccb`）于北京时间 12:00:00 上线，新增「翻页时刻台」`splitflap`、「子夜天文台」`observatory` 两套主题（各有昼夜版）和全站可选交互微音（默认关）。学习包现为 `2026.11.30.3`（见下）。门禁 Vitest 1542/1542、E2E 246/246、服务器 E2E 14/14；回环、公网各 12/12，Chrome 1440、390 通过。回退目标 `20261129-a966b413`，见[发布记录与回退命令](docs/server/release-2026-11-30.md)。发布后空间收尾已做：GCP 只留当前版、回退版和本次切换前快照。
 - **主题第 2 块已上线**：今日页的朱墨三栏首屏（竖排卷目、超大剩余数、四科书脊加概念珠）。所有皮肤共用的有：七日习印及就地展开的当日习录、签单直达、Space 推进、返回时的完成动效。截图在 `output/ui-block2-2026-11-29/`。按皮肤分支渲染只在 `DashboardPage` 一处。可选增强：`reviewRepository.focusCardInSession`，用于已开启的卡片轮次内跳到指定卡，交给 GPT，不阻塞。
@@ -11,12 +11,57 @@
 - **学习包 `2026.11.30.3` 已发布（13:28）**：两份 GPT 独立复核修正了 14 张记忆卡（R3-1，142 张通过）和 17 条 2024/2025 补充解析（R1-15、R1-16，63 条通过），改过的条目版本都升为 `2026.11.30.1`，其余条目和用户复习进度不受影响。回退包 `2026.11.30.4`，切换前快照 `manual-before-learning-20261130-3`。成员包生成器改为以冻结的已发布包 `content/learning/published/member-2026-11-30-1.json` 为基线，以后修改已发布正文只需升条目版本和 `memberDraftVersion`。静态 v1 包升为 `2026.11.30.1`，已随 `55ecc39` 的推送发布到 Pages（服务器构建不带 `public/`，不受影响）。门禁：Vitest 1543/1543、E2E 246/246（2 workers）。见[整合与发布记录](docs/learning/member-release-2026-11-30-b.md)。
 - **子线程全部结束（13:50）**：卡片复核、补充解析复核、README 数字（R7-2）都已整合提交；各自的会话文件已删，线程已归档。Gemini 主题线程已按维护者要求删除。
 - **学习包 `2026.11.30.5` 已发布（20:32）**：收录讲解复核（R4-1/2/3、R1-3：47 篇中 29 篇修正，2023 Q40 勘误通过）和映射复核（R5-1：复核改 60 条，组长裁决 24 条存疑后再改 20 条）。8 张卡因来源题变化升版、进度重置。回退包 `.6`。静态包升为 `2026.11.30.2`，随 `06c0265` 推送，Pages 于 20:38 部署成功。见[发布记录](docs/learning/member-release-2026-11-30-c.md)。`published/member.json` 已换成 `.5`，下次改成员包用 `.7`。讲解复核子线程的会话文件已删，线程已归档。
-- **进行中（两条，文件范围不重叠）**：
-  - **GPT 题包升 draft.3（20:40 起）**：2010–2025 写入 R2-1 核对标记、R2-2 locator，加裁切框应用机制（`--crops`，先不带数据跑通），学习包重新绑定到新题版（成员 `.7`/回退 `.8`，静态 `.3`），生成器改为只有引用题版变化的卡片不升版、不重置进度。发布驱动写在 `output/question-release-2026-11-30/`，不连生产，由组长发布。方案文档 `docs/content/question-packs-draft3-2026-11-30.md`。
-  - **两套新主题次级页面精修已完成（20:33，Gemini）**：翻页时刻台、子夜天文台覆盖全部次级页面和实验页外框（实验画布不动），白昼配色调到 WCAG AA，新增今日页互动：翻页牌点击试翻、黄铜星盘点击旋转并带双流星，四科进度条。样式都限定在各自的 `data-skin` 下。Gemini 浏览器巡检 18 路由 × 2 主题 × 昼夜 × 两种视口共 144 次，0 报错、0 横向滚动。总览图在 `output/ui-skin-polish-2026-11-30/`。已提交，**未部署到 GCP**：等题包 draft.3 的代码改动一起跑完整门禁后再部署，省一轮。会话文件已删，线程已归档。
-  - Gemini（第二个会话）为 2010–2025 年 140 个题干图片块标裁切框，写 `content/question-crops.json`，各年总览图在 `output/question-crops-2026-11-30/`。只产出数据，不改题包。
-  - **output 盘点已完成（20:12）**：DeepSeek 清点出 `output/` 共 394 MB、58 项，文档失效链接 16 条。组长已删掉 7 个无引用的旧目录，16 条失效链接改成纯文本路径并注明“已不在本机”。测试残留（`server-implementation-2026-11-20/api-tests`、`browser-server`，`gcp-domain-2026-11-22/static-route-tests`，约 92 MB）等子线程不再跑测试后再删。映射复核和盘点两个子线程的会话文件已删，线程已归档。
-- **题包统一升版（计划，R1-14 + R2-1 + R2-2）**：维护者 11-30 表示目前几乎没有作答记录，同意按组长计划推进，因此题包可以升版。做法是 2010–2025 年一次升到 `draft.3`，同时写入题干裁切框、46 题答案核对标记，并修正 locator。2009 不动，以保留按版本开放的正式模考。之后学习包要重新绑定题版（映射、补充解析、勘误、卡片和讲解的来源），再发布 16 套题包和学习包。复核完成、学习包整合以后再开始，避免和内容复核同时改题版。
+- **检查点（23:35，接续组长）**：第 1 步浏览器验收做完，发现并修了一个问题。
+  - 问题：2014、2016、2019 的综合题科目标错 11 题（如 2014 Q43 OSPF 标成组成原理）。导入器假定 41–47 固定科目顺序，这三年不是。学习包映射一直对，题包 `subject` 错，影响题库筛选、错题本、统计和每日四科轮换。
+  - 修正并入 draft.3（`subjectRepairs`，见[题包说明](docs/content/question-packs-draft3-2026-11-30.md#综合题科目)）；`subjectOf` 按年份修正。重建后 17 套 799 题科目与映射全部一致，test:year 45/45，`content:validate`、`learning:check`、`prepare.mjs`、`rehearse.mjs` 通过。
+  - **新发布清单 `4e15c3980c2fd1aa8ec29852dfe099da31f6b7a825e8d2e0b894786946318713`**（取代下面的 `0a1ba31d…`），三个学习包摘要不变。
+  - 浏览器（Chrome，1440 与 390，本地 dev）7 题：改指图、文字选项、`M=10⁶`、2024 Q07 小图 264 px、2012 Q44 大框都正常；页脚、占位选项 0 处，横向溢出 0，页面错误和 4xx 0。截图在 `output/browser-check-draft3-2026-11-30/`。
+  - 下一步：第 2 步完整门禁。
+- **停点（12-01 00:15，维护者要求暂停，明天续）**：第 2 步门禁已跑完，还没提交，没有动 GCP，线上仍是 `20261130-6cf30fe3`。没有后台任务在跑。
+  - 门禁：lint、typecheck 通过；Vitest 139 文件 1545/1545（`--maxWorkers=3`）；`build:server` 通过；服务器 E2E 14/14（2 workers）。
+  - 默认 E2E：246 个用例，1 worker，**243 通过、3 失败**。3 个失败是同一条用例 `mock-exam.spec.ts:144` 在三个视口各失败一次：断言还在找旧 locator `page 1 assumed`，而 draft.3 已把它改成 `answers-1.jpg (printed page 84); answer 1`。已改断言，定向重跑 3/3。没有重跑全量。日志在 `output/release-execution-2026-12-01/`。
+  - 部署脚本已备好，但没运行：`output/release-execution-2026-12-01/` 下的 `remote.mjs`、`operations.py`、`check-candidate.mjs`、`public.mjs` 由 11-30 版复制。旧版本改为 `20261130-6cf30fe3`，release ID 用 `20261201-` 前缀。
+  - 推送前扫描做到一半：工作树 diff 里的 IP 命中都是网络题题面（如 `192.168.2.0`），没看到凭据。提交后对 `origin/main..HEAD` 再完整扫一次。
+  - 续接从第 3 步开始：
+    1. 提交（含 `tests/e2e/mock-exam.spec.ts`）。
+    2. 运行 `node tools/verification/package-server.mjs`，结果存为 `candidate.json`，再运行 `check-candidate.mjs`。
+    3. `remote.mjs` 依次跑 baseline → upload → install → snapshot → activate → confirm，再跑 `public.mjs`。
+    4. 把 `snapshot.py` 的 `old` 改成新版本路径，再做第 4 步，发布清单摘要用 `4e15c398…`。
+    5. 如果 12-01 03:30 的自动备份核验成功，第 6 步可顺带删掉 `manual-before-learning-20261130-{1,3,5}`。
+- **新对话从这里开始（23:05 写，主对话到此换新，没有在跑的子线程）**：
+  - **工作树**：draft.3 全部改动还没提交（`git status` 约 37 项）。其中有：
+    - 16 套题包，`local-data/generated` 下的镜像不进 git；
+    - 学习包生成器和 `packages/content-schema/src/learning.ts`；
+    - `tools/content-importer/src/question-packs-draft3*.mjs`；
+    - `content/question-crops.json`；
+    - `apps/web/src/components/ContentRenderer.tsx`（小图显示宽度上限）；
+    - `docs/content/`、`docs/review-results/2026-11-30-question-crops.md`、`docs/review-queue.md`。
+  - **本地候选已就绪（22:58）**：裁切复核完成，结果为本页裁切 89、改指 3、删除 48、整页 0，见[复核报告](docs/review-results/2026-11-30-question-crops.md)。组长另外做了三件事：
+    - 给 51 个框补了 1–5 像素边距；
+    - 把小图显示宽度限制为扫描宽度的 1.6 倍；
+    - 用最终清单（SHA-256 `9f0e6444…323630`）重建题包。工具输出为裁切 92（含改指 3）、删除 48、改 alt 3、页脚 163 行、选项覆盖 2 题、文字修正 1 处（2023 Q33 `M=10⁶`）。
+  - **候选与校验结果**：
+    - 发布清单 `0a1ba31d2013fec9d882314f9da9fc3be2b68f5e17d066256212a7e2a6da5388`；
+    - 成员学习包 `.7` 为 `0183ec86…e405b9`，静态包 `.3` 为 `02fb0831…7233`，成员回退包 `.8` 为 `fe21febd…300a`；
+    - `content:validate` 17 套通过，`learning:check` 一致，`prepare.mjs` 严格差异和 `rehearse.mjs` 发布、回退演练通过；
+    - content-importer 44/44，ContentRenderer 和练习、模考页定向 Vitest 43/43。
+  - **接下来按顺序做**：
+    1. 用真实浏览器在桌面和手机视口各看几道题：2014 Q43（改指到题 42 图）、2011 Q10 和 2019 Q24（选项改成真实文字）、2023 Q33（`M=10⁶`，第 3 页已删）、2024 Q07（小图不再放大到整栏）、2012 Q44（大框）。
+    2. 跑完整门禁：lint、typecheck、全量 Vitest、`build:server`、`npm run test:e2e`（按 AGENTS.md 的并发规则报告 workers 和用例数）、服务器 E2E。
+    3. 提交，提交信息不加 AI 署名。部署应用到 GCP，按 `docs/server/deployment.md`；这次应用包含已推送的主题精修 `156e608`、draft.3 的代码改动和 ContentRenderer 改动。部署后应用路径会变，要更新 `output/question-release-2026-11-30/snapshot.py` 里预期的应用路径。
+    4. 发布 16 套题包和成员学习包 `.7`，按 `docs/content/question-packs-draft3-2026-11-30.md`“发布与回退”一节。在主机上以服务账号运行驱动，记录回执。回退时题包退到 `draft.4`，学习包退到成员 `.8`。
+    5. 推送前扫描密钥。推送后 Pages 自动发布静态 `.3`。把 `content/learning/published/member.json` 换成 `.7`，同步 `tools/content-importer/src/member-learning-draft.mjs` 里的基线版本和摘要，下一次成员包改用 `.9`。写发布记录、notes 和 HANDOFF。
+    6. 收尾：
+       - 删测试残留约 92 MB：`output/server-implementation-2026-11-20/api-tests` 和 `browser-server`、`output/gcp-domain-2026-11-22/static-route-tests`。
+       - 题包发布后，可删 `output/question-crops-review-2026-11-30/` 里的总览图；留下复核稿 `reviewer-output.json`、`gemini-report.md` 和脚本。
+       - GCP 上的清理见下一条。
+- **今天已完成，留作背景**：
+  - draft.3 首轮（21:03）：46 个答案核对标记、80 条 locator，学习包重新绑定，公共卡不升版。
+  - 工具扩展（21:40）：支持删除、改指和改 alt，删掉 163 行原卷页脚，两题占位选项改成真实文字。
+  - 裁切复核（21:57，GPT 独立会话；22:55 组长补充）。
+  - 两套新主题的次级页面精修（20:33，Gemini）：已提交推送，未部署。
+  - output 盘点（20:12）。
+  - 这些子线程的会话文件都已删，线程都已归档。
 - **GCP 待清理**：12-01 03:30 自动备份核验成功后，删除学习包发布前的三份手工快照 `/var/lib/bitatlas-backups/manual-before-learning-20261130-{1,3,5}`（各约 148 MB）。届时它们已有独立副本，属于可删范围。
 - **GCP 清理已完成（11-30 10:45）**：根盘 55% → 32%，删 6.93 GB：8 个旧版本、全部上传暂存、13 份旧手工快照、6 个旧验收现场。只留当前版、回退版 `20261129-fc2c2669` 和当前版切换前快照。应用健康。以后每次发布后按 `docs/server/deployment.md` 的“发布成功后的空间收尾”做。记录见 `docs/server/cleanup-2026-11-30.md` 顶部。
 - **随时清理**（见 AGENTS.md“随时清理授权”）：每完成一步就删掉 `output/` 里没用的中间产物，任务结束后删掉对应子线程的会话文件，并在 T3 里归档线程。各处会话文件的位置：
@@ -29,9 +74,16 @@
 - **之后**：更多可切换主题（维护者计划加入不同风格）；复核队列其余项按 AGENTS.md 新规矩，一个模型复核一次即可。
 - **原则**：按 AGENTS.md 顶部“项目定位与投入原则”，重心是开发，测试、备份、检查与改动相称。
 - **协作工具**（2026-11-26 起）：用 T3 Code，在主目录工作，不给本项目开 worktree（worktree 缺被忽略的 `local-data/`、`node_modules`、`output/`，发布会失败）。不用 T3 一键提交；提交不带 AI 署名，推送前扫描。
-- T3 接续（2026-11-29，维护者确定）：
-  - **组长**：本线程的 Claude。成员按需用 `delegate_task` 起子线程，**起之前先问维护者用哪个模型**（各线路时好时坏，只有维护者知道当前哪条能用）。2026-11-30 起，需要 Gemini 做的任务可直接新开子线程派发，不用先问；维护者自己在跟 Gemini 推进的主题线程，组长不插手。GPT 线路可用但慢，常见 120 秒代理超时后自动恢复。
-  - **起子线程的规矩**：`isolation` 一律 `shared`；并行子任务的文件范围不能重叠；提交只由组长做。成员直接用模型名称呼，不再用咖啡名。
+- T3 接续（2026-11-29 维护者确定，11-30 更新；以下规矩不分组长用哪个模型都适用）：
+  - **组长**：主对话里的模型，提供商由维护者在新对话中选择。组长负责统筹、简单检查、提交和部署。
+  - **派子线程**：11-30 起，常规待办可以直接派 GPT、Gemini、DeepSeek 子线程，不用先问；并行能更快就并行。新的提供商或特殊设置仍要先问。线路出错时报告维护者，不要自己换模型；只有 Gemini 按下面预先批准的备用顺序切换。维护者自己在跟 Gemini 推进的主题线程，组长不插手。
+  - **起子线程的规矩**：
+    - `isolation` 一律 `shared`。并行子任务的文件范围不能重叠，提交只由组长做。成员直接用模型名称呼。
+    - 一个子线程只做一件事。任务说明要自成一体：写清要读的文件、磁盘上已有的进度，并要求用脚本摘要大文件（题包 JSON、HANDOFF 历史），不要整份读入。后续工作另起新的子线程，不在已结束的子线程上继续加轮次；上下文太长会让提供商卡住。
+    - 涉及 dev 或 preview 服务器时，让子线程用 Playwright 的 `webServer` 配置，或用 `taskkill /PID <pid> /T /F` 结束整棵进程树。Windows 上只停 npm 时 vite 会残留，命令一直不返回。
+    - GPT 线路（Chatflowsai）拒收超过 1 MB 的图片，超了整轮会失败，而且同一会话无法恢复。凡是要看图的任务，说明里要求每张图片先压到 1 MB 以下（JPEG、缩小或分块）。这条线路也慢，常见 120 秒代理超时，之后会自动恢复。
+  - **复核**：独立 AI 复核一次就够，GPT 另开会话即可；复核者必须和作者不同。已复核且没有问题的就算完成，有问题才修订。登记在 `docs/review-queue.md`。
+  - **换主对话**：到了阶段节点（一次发布、一块功能做完）先写 HANDOFF，再主动向维护者提出换新对话，并给出新对话的提示词。有子线程在跑时不换，因为完成通知只回到原对话；到了节点就停止派新子线程，留出空档。组长看到的压缩次数会比实际少，不要等维护者来问。
   - **分工与线路**：
     - 主要代码任务：GPT，`magpie-codex` 的 `chatflowsai/gpt-6.2-astra` 或 `gpt-6-astra`，思考 xhigh 或 max。
     - 前端与 UI：主要由 Gemini 做，组长负责统筹和简单检查。Gemini 优先用维护者 Google 账号登录的 `antigravity` / `gemini-4-neon`，思考 xhigh；额度用完再换 `antigravity-magpie` 的 dudu 或 anyrouter。
