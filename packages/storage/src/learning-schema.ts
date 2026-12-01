@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { canonicalSerialize, flashcardDefinitionSchema } from '@408os/content-schema';
-import { advanceReviewSession, MISTAKE_REASONS, REVIEW_ALGORITHM_VERSION, REVIEW_TIME_ZONE, type CardReviewEvent, type ReviewSession } from '@408os/domain';
+import { advanceReviewSession, focusReviewCard, MISTAKE_REASONS, REVIEW_ALGORITHM_VERSION, REVIEW_TIME_ZONE, type CardReviewEvent, type ReviewSession } from '@408os/domain';
 
 /** Shared by backup preflight and sync. A structurally valid round is not sufficient evidence. */
 export function validateReviewEvidence(round: ReviewSession, input: readonly CardReviewEvent[]) {
@@ -8,15 +8,21 @@ export function validateReviewEvidence(round: ReviewSession, input: readonly Car
   let replay: ReviewSession = { id: round.id, cards: round.cards, queue: round.cards.map((card) => card.id), cursor: 0,
     completedCardIds: [], revision: 0, startedAt: round.startedAt, updatedAt: round.startedAt };
   for (const event of events) {
+    replay = focusReviewCard(replay, event.cardId);
     const card = replay.cards.find((candidate) => candidate.id === replay.queue[replay.cursor]);
     if (event.sessionId !== round.id || event.id !== JSON.stringify([event.sessionId, event.queueIndex])
-      || event.queueIndex !== replay.cursor || card?.id !== event.cardId || card.version !== event.cardVersion
+      || event.queueIndex !== replay.cursor || round.queue[replay.cursor] !== event.cardId
+      || card?.id !== event.cardId || card.version !== event.cardVersion
       || event.reviewedAt < replay.updatedAt) throw new Error('Review event order, version or time mismatch.');
     const result = advanceReviewSession(replay, event.rating, event.reviewedAt);
     if (result.ordinal !== event.ordinal) throw new Error('Review event ordinal mismatch.');
     replay = result.session;
   }
-  for (const field of ['queue', 'cursor', 'completedCardIds', 'revision', 'updatedAt'] as const) {
+  // Every consumed position matched its event above. Pending cards can move, but none can be added or lost.
+  if (canonicalSerialize(round.queue.slice(round.cursor).sort()) !== canonicalSerialize(replay.queue.slice(replay.cursor).sort())) {
+    throw new Error('Pending review cards do not match events.');
+  }
+  for (const field of ['cursor', 'completedCardIds', 'revision', 'updatedAt'] as const) {
     if (canonicalSerialize(round[field]) !== canonicalSerialize(replay[field])) throw new Error(`Review session ${field} does not match events.`);
   }
   if (round.completedAt !== replay.completedAt) throw new Error('Review completion time mismatch.');

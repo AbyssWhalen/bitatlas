@@ -1,6 +1,6 @@
 import {
   advanceReviewSession, beijingDate, buildPersistentDailyPlan, DEFAULT_REVIEW_LIMITS,
-  effectiveCards, nextCalendarDate, practiceEvidenceId,
+  effectiveCards, focusReviewCard, nextCalendarDate, practiceEvidenceId,
   type Attempt, type CardRating, type CardReviewEvent, type DailyPlan, type FlashcardDefinition,
   type LearningPack, type PersonalCard, type PracticeContext, type PracticeEvidence,
   type Question, type ReviewLimits, type ReviewSession,
@@ -187,7 +187,21 @@ export class DexieReviewRepository {
     });
     return session;
   }
-  async rateCard(sessionId: string, expectedRevision: number, rating: CardRating, activeDurationMs: number, now: string): Promise<ReviewSession> {
+  async focusCardInSession(expected: Pick<ReviewSession, 'id' | 'revision' | 'queue'>, cardId: string): Promise<ReviewSession> {
+    return this.database.transaction('rw', this.database.reviewSessions, async () => {
+      const session = await this.database.reviewSessions.get(expected.id);
+      if (!session) throw new Error('复习轮次不存在');
+      const focused = focusReviewCard(session, cardId);
+      if (focused === session) return session;
+      // Ratings advance revision. Two focus changes can share the same revision and timestamp.
+      if (session.revision !== expected.revision || canonicalSerialize(session.queue) !== canonicalSerialize(expected.queue)) {
+        throw new LearningConflictError();
+      }
+      await this.database.reviewSessions.put(focused);
+      return focused;
+    });
+  }
+  async rateCard(sessionId: string, expectedRevision: number, rating: CardRating, activeDurationMs: number, now: string, expectedCardId?: string): Promise<ReviewSession> {
     if (!Number.isFinite(activeDurationMs) || activeDurationMs < 0) throw new Error('无效的有效用时');
     return this.database.transaction('rw', this.database.reviewSessions, this.database.cardReviewEvents, async () => {
       const session = await this.database.reviewSessions.get(sessionId);
@@ -195,10 +209,11 @@ export class DexieReviewRepository {
       const id = JSON.stringify([sessionId, expectedRevision]);
       const previous = await this.database.cardReviewEvents.get(id);
       if (previous) {
-        if (previous.rating !== rating) throw new LearningConflictError();
+        if (previous.rating !== rating || (expectedCardId !== undefined && previous.cardId !== expectedCardId)) throw new LearningConflictError();
         return session;
       }
-      if (session.revision !== expectedRevision || now < session.updatedAt) throw new LearningConflictError();
+      if (session.revision !== expectedRevision || now < session.updatedAt
+        || (expectedCardId !== undefined && session.queue[session.cursor] !== expectedCardId)) throw new LearningConflictError();
       const card = session.cards.find((entry) => entry.id === session.queue[session.cursor]);
       if (!card) throw new Error('卡片内容缺失，已阻止评分');
       const advanced = advanceReviewSession(session, rating, now);

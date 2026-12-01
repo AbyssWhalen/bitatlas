@@ -80,15 +80,15 @@ const activeRound: ReviewSession = {
 };
 
 function renderCardReview(roundId = 'round-1') {
-  return render(
+  return render(<CardReviewPage />, { wrapper: ({ children }) => (
     <MemoryRouter initialEntries={[`/review/cards/${roundId}`]}>
       <Routes>
-        <Route path="/review/cards/:roundId" element={<CardReviewPage />} />
+        <Route path="/review/cards/:roundId" element={children} />
         <Route path="/review" element={<h1>复习中心</h1>} />
         <Route path="/" element={<h1>今日学习</h1>} />
       </Routes>
-    </MemoryRouter>,
-  );
+    </MemoryRouter>
+  ) });
 }
 
 describe('CardReviewPage reading layer and keyboard flow', () => {
@@ -158,7 +158,7 @@ describe('CardReviewPage reading layer and keyboard flow', () => {
 
     // Valid '3' submits rating 1 and advances to next card unrevealed
     fireEvent.keyDown(window, { key: '3' });
-    await waitFor(() => expect(rateCard).toHaveBeenCalledWith('round-1', 1, 1, expect.any(Number), expect.any(String)));
+    await waitFor(() => expect(rateCard).toHaveBeenCalledWith('round-1', 1, 1, expect.any(Number), expect.any(String), 'card-queue'));
     expect(await screen.findByText('组相联映射的地址划分由哪三部分组成？')).toBeVisible();
     expect(screen.queryByRole('button', { name: /^记得$/u })).not.toBeInTheDocument();
   });
@@ -170,7 +170,19 @@ describe('CardReviewPage reading layer and keyboard flow', () => {
     await user.click(screen.getByRole('button', { name: '查看解释' }));
     await user.click(screen.getByRole('button', { name: /^模糊$/u }));
 
-    await waitFor(() => expect(rateCard).toHaveBeenCalledWith('round-1', 1, 0.5, expect.any(Number), expect.any(String)));
+    await waitFor(() => expect(rateCard).toHaveBeenCalledWith('round-1', 1, 0.5, expect.any(Number), expect.any(String), 'card-queue'));
+  });
+
+  it('presents the front when another page focuses a different card at the same cursor', async () => {
+    const view = renderCardReview();
+    await userEvent.click(screen.getByRole('button', { name: '查看解释' }));
+    expect(screen.getByRole('button', { name: '记得' })).toBeVisible();
+    learningState.rounds = [{ ...activeRound, queue: [...activeRound.queue].reverse() }];
+    view.rerender(<CardReviewPage />);
+    expect(screen.getByText('组相联映射的地址划分由哪三部分组成？')).toBeVisible();
+    expect(screen.getByRole('button', { name: '查看解释' })).toBeVisible();
+    fireEvent.keyDown(window, { key: '3' });
+    expect(rateCard).not.toHaveBeenCalled();
   });
 
   it('renders completed summary when the round is finished', () => {

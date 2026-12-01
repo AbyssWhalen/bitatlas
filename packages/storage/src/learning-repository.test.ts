@@ -2,7 +2,7 @@ import 'fake-indexeddb/auto';
 import Dexie from 'dexie';
 import { afterEach, describe, expect, it } from 'vitest';
 import { createStudySession, effectiveCards, practiceEvidenceId, replayCardSchedule, type FlashcardDefinition, type Note, type Attempt } from '@408os/domain';
-import { createStorage, inspectLegacyDatabase } from './index';
+import { createStorage, inspectLegacyDatabase, LearningConflictError } from './index';
 
 const now = '2026-11-20T02:00:00.000Z';
 const card: FlashcardDefinition = {
@@ -13,8 +13,8 @@ const card: FlashcardDefinition = {
 };
 const opened: ReturnType<typeof createStorage>[] = [];
 const legacy: Dexie[] = [];
-function setup(user = `learning-user-${crypto.randomUUID()}`) {
-  const store = createStorage({ user, content: `learning-content-${crypto.randomUUID()}` });
+function setup(user = `learning-user-${crypto.randomUUID()}`, accountId?: string) {
+  const store = createStorage({ user, ...(accountId ? { accountId } : {}), content: `learning-content-${crypto.randomUUID()}` });
   opened.push(store); return store;
 }
 afterEach(async () => {
@@ -169,6 +169,45 @@ describe('learning storage and migration contracts', () => {
     broken.data.reviewSessions[0].cursor = 2;
     await expect(store.backupService.importJson(JSON.stringify(broken), 'replace')).rejects.toThrow();
     expect(await store.reviewRepository.listEvents()).toHaveLength(3);
+  });
+  it('moves a pending retry to the cursor and restores its order and ratings from backup', async () => {
+    const store = setup();
+    const repo = store.reviewRepository;
+    const initial = await repo.createSession([card, { ...card, id: 'b' }, { ...card, id: 'c' }], now);
+    const rated = await repo.rateCard(initial.id, 0, 0, 10, now, card.id);
+    const focused = await repo.focusCardInSession(rated, card.id);
+    expect(focused).toEqual({ ...rated, queue: [card.id, card.id, 'b', 'c'] });
+    expect(await repo.getSession(initial.id)).toEqual(focused);
+    await expect(repo.rateCard(initial.id, 1, 1, 10, now, 'b')).rejects.toBeInstanceOf(LearningConflictError);
+    const next = await repo.rateCard(initial.id, 1, 1, 10, now, card.id);
+    await expect(repo.rateCard(initial.id, 1, 1, 10, now, 'b')).rejects.toBeInstanceOf(LearningConflictError);
+    expect(await repo.rateCard(initial.id, 1, 1, 10, now, card.id)).toEqual(next);
+    const pending = await repo.focusCardInSession(next, 'c');
+    const exported = await store.backupService.exportJson('test');
+    await store.backupService.importJson(exported, 'replace');
+    expect(await repo.getSession(initial.id)).toEqual(pending);
+    expect(await repo.listEvents()).toMatchObject([{ cardId: card.id, ordinal: 1 }, { cardId: card.id, ordinal: 2 }]);
+  });
+  it('queues a focus atomically, skips no-ops and refuses stale focus writes', async () => {
+    const store = setup(undefined, crypto.randomUUID());
+    const repo = store.reviewRepository;
+    const round = await repo.createSession([card, { ...card, id: 'b' }, { ...card, id: 'c' }, { ...card, id: 'd' }], now);
+    const rated = await repo.rateCard(round.id, 0, 1, 10, now);
+    await expect(repo.focusCardInSession(round, 'c')).rejects.toBeInstanceOf(LearningConflictError);
+    const focused = await repo.focusCardInSession(rated, 'd');
+    expect(focused.queue).toEqual([card.id, 'd', 'b', 'c']);
+    expect((await store.syncRepository.pending()).map((op) => op.mutation.changes)).toContainEqual([
+      { kind: 'reviewSessions', entityId: round.id, baseRevision: 2, value: focused },
+    ]);
+    await expect(repo.focusCardInSession(rated, 'b')).rejects.toBeInstanceOf(LearningConflictError);
+    const rejectUpdate = () => { throw new Error('unexpected write'); };
+    store.userDatabase.reviewSessions.hook('updating', rejectUpdate);
+    for (const target of [card.id, 'missing', 'd']) expect(await repo.focusCardInSession(focused, target)).toEqual(focused);
+    store.userDatabase.reviewSessions.hook('updating').unsubscribe(rejectUpdate);
+    store.userDatabase.outbox.hook('creating', () => { throw new Error('outbox full'); });
+    await expect(repo.focusCardInSession(focused, 'c')).rejects.toThrow('outbox full');
+    expect(await repo.getSession(round.id)).toEqual(focused);
+    expect(await store.syncRepository.pending()).toHaveLength(3);
   });
   it('exports a consistent snapshot while writes commit on another connection', async () => {
     const store = setup();

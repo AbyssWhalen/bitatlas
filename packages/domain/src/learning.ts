@@ -257,6 +257,14 @@ export function buildPersistentDailyPlan(
     ],
   };
 }
+export function focusReviewCard(session: ReviewSession, cardId: string): ReviewSession {
+  const index = session.queue.indexOf(cardId, session.cursor);
+  if (index <= session.cursor) return session;
+  const queue = [...session.queue];
+  queue.splice(index, 1);
+  queue.splice(session.cursor, 0, cardId);
+  return { ...session, queue };
+}
 export function advanceReviewSession(session: ReviewSession, rating: CardRating, now: string): { session: ReviewSession; ordinal: number } {
   if (![0, 0.5, 1].includes(rating) || session.completedAt) throw new Error('此轮不能再评分');
   const cardId = session.queue[session.cursor];

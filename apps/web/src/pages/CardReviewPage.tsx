@@ -28,14 +28,16 @@ function CardRound({ id }: { id: string }) {
   const persisted = rounds.find((round) => round.id === id);
   const [latest, setLatest] = useState<ReviewSession | null>(null);
   const round = latest && latest.id === id && latest.revision > (persisted?.revision ?? -1) ? latest : persisted;
-  const [revealedIndex, setRevealedIndex] = useState(-1);
+  const card = round?.cards.find((item) => item.id === round.queue[round.cursor]);
+  const presentation = JSON.stringify([id, round?.cursor, card?.id]);
+  const [revealedPresentation, setRevealedPresentation] = useState<string | null>(null);
   const [pressingRating, setPressingRating] = useState<CardRating | null>(null);
   const [ratingFlash, setRatingFlash] = useState<{ tone: CardRatingTone; seq: number } | null>(null);
   const flashTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [lightboxImage, setLightboxImage] = useState<LightboxImage | null>(null);
   const lightboxTriggerRef = useRef<HTMLElement | null>(null);
   const action = useAction();
-  const activeTime = useActiveTime(`${id}:${round?.cursor ?? 0}`, !round?.completedAt);
+  const activeTime = useActiveTime(presentation, !round?.completedAt);
 
   useEffect(() => () => {
     if (flashTimerRef.current !== null) clearTimeout(flashTimerRef.current);
@@ -56,8 +58,7 @@ function CardRound({ id }: { id: string }) {
 
   const getLightboxRestoreTarget = useCallback(() => lightboxTriggerRef.current, []);
 
-  const card = round ? round.cards.find((item) => item.id === round.queue[round.cursor]) : undefined;
-  const isRevealed = Boolean(round && !round.completedAt && card && revealedIndex === round.cursor);
+  const isRevealed = Boolean(round && !round.completedAt && card && revealedPresentation === presentation);
 
   const ratingPreviews = useMemo(() => {
     if (!card || !round || round.completedAt) return null;
@@ -65,7 +66,7 @@ function CardRound({ id }: { id: string }) {
   }, [card, events, round, today]);
 
   const rate = async (rating: CardRating) => {
-    if (!round) return;
+    if (!round || !card) return;
     playSkinSound(rating === 1 ? 'complete' : rating === 0.5 ? 'tap' : 'wrong');
     const option = CARD_RATING_OPTIONS.find((item) => item.rating === rating);
     setPressingRating(rating);
@@ -78,9 +79,9 @@ function CardRound({ id }: { id: string }) {
       }, 460);
     }
     try {
-      const updated = await storage.reviewRepository.rateCard(id, round.revision, rating, activeTime(), new Date().toISOString());
+      const updated = await storage.reviewRepository.rateCard(id, round.revision, rating, activeTime(), new Date().toISOString(), card.id);
       setLatest(updated);
-      setRevealedIndex(-1);
+      setRevealedPresentation(null);
     } finally {
       setPressingRating(null);
     }
@@ -106,7 +107,7 @@ function CardRound({ id }: { id: string }) {
       onReveal: () => {
         if (round) {
           playSkinSound('flip');
-          setRevealedIndex(round.cursor);
+          setRevealedPresentation(presentation);
         }
       },
       onRate: (rating) => {
@@ -234,7 +235,7 @@ function CardRound({ id }: { id: string }) {
               className={ratingFlash ? `rl-card-feedback-ribbon is-${ratingFlash.tone}` : 'rl-card-feedback-ribbon'}
               aria-hidden="true"
             />
-            <div key={`${round.cursor}:${card.id}`} className="rl-card-stage">
+            <div key={presentation} className="rl-card-stage">
               <div className="rl-card-meta">
                 <span className="eyebrow rl-eyebrow">回忆练习 · {round.cursor + 1} 次呈现</span>
                 <span className={isRevealed ? 'rl-card-phase is-revealed' : 'rl-card-phase'}>
@@ -313,7 +314,7 @@ function CardRound({ id }: { id: string }) {
                     aria-keyshortcuts="Space Enter"
                     onClick={() => {
                       playSkinSound('flip');
-                      setRevealedIndex(round.cursor);
+                      setRevealedPresentation(presentation);
                     }}
                   >
                     <span>查看解释</span>

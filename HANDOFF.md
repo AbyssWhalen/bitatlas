@@ -8,7 +8,12 @@
   - GCP 清理已做：删了旧版 `a966b413`、上传暂存、四份旧手工快照（共 1.87 GB），余量 20.18 GB。保留当前版、回退版、`manual-before-20261201-aee1225e`、`manual-before-questions-20261130-7`，以及内容回退要用的 `/srv/bitatlas/incoming/content-draft3-20261201`。本机删了测试残留约 206 MB、旧候选包和裁切总览图。
   - 小问题：线上检查点进练习页时，在管理员账号里留下 12 条只开题、没作答的练习轮次（作答 0，成员账号不受影响），没有清理。以后线上看题用只读方式。
 - **在跑的子线程（12-01 12:30 派出，同一主对话继续，不换对话）**：文件范围互不重叠，都不提交，组长审核后提交。
-  - GPT「卡片轮次内跳到指定卡」：`reviewRepository.focusCardInSession`。范围 `packages/domain`、`packages/storage`、`apps/server/src/sync.ts`/`sync.test.ts`、`useDailyCardRound.ts`、`DailyTasks.tsx`、`CardReviewPage.tsx`。难点：`validateReviewEvidence` 要求队列与评分重放完全一致，同步和备份都用它，只重排队列会被拒；不许改 schema 或版本，必须改就停下报告。
+  - ~~GPT「卡片轮次内跳到指定卡」~~ 已完成并提交（13:30），未部署：
+    - `focusReviewCard` 只把目标卡移到游标处，已评分部分不动；目标已在游标、已完成或不在本轮时不写库。`revision` 仍只随评分增加，并发重排用 revision 加队列比对，冲突抛 `LearningConflictError`。账号模式走与 `rateCard` 相同的 outbox 事务包装。
+    - `validateReviewEvidence` 放宽为：每条评分事件所在位置必须记着这张卡，待复习部分作为多重集合必须一致。错卡、错序数、错版本、时间倒退仍然拒绝。schema、IndexedDB 版本、备份格式都没变。
+    - `CardReviewPage` 评分时带上当前显示的卡 ID，另一个标签页换卡后旧评分不会记到新卡上。
+    - 验证：定向 Vitest 7 文件 57/57（含 backup-v3、account-sync），typecheck、lint 通过。组长浏览器实测（本地 dev，1440 与 390）：先开轮次再回今日页点第 3 张卡，进入同一轮次且显示的就是这张卡，评分无报错，横向溢出 0。
+    - **部署注意**：旧服务器仍按严格顺序校验，会拒收重排过的轮次。服务器和前端在同一个包里，一起切换即可；不要只推 Pages 而让新前端连旧服务器（Pages 是本地模式，不同步，不受影响）。
   - ~~GPT「服务器测试自清残留」~~ 已完成并提交（12:55）：`app.test.ts` 用 `onTestFinished` 在关库后删本用例目录；服务器 E2E 改用 Playwright `globalSetup` 在主进程里起夹具、teardown 里关闭并删目录（Windows 强杀 `webServer` 子进程时不跑信号处理，这是以前残留的原因）。Vitest 12/12、服务器 E2E 14/14，三个目录跑完都是空的。只有 Playwright 主进程被强杀时才会留一个目录。会话文件已删，线程已归档。
   - Gemini「琥珀示波台主题第 1 块」（维护者 12-01 选定，`antigravity` / `gemini-4-neon` xhigh）：新主题 `oscilloscope`，照 `ba51ccb` 的结构做令牌 CSS、今日页签名组件 `OscilloscopeBoard.tsx`、图谱配色和微音。不碰 `DailyTasks.tsx`、`useDailyCardRound.ts`、`CardReviewPage.tsx` 和其他三套主题 CSS。截图存 `output/ui-oscilloscope-2026-12-01/`。
   - 复核队列：12-01 核对过，没有待复核项（R1-4 的状态已改正，它的 80 条由 R1-15、R1-16 复核完）。

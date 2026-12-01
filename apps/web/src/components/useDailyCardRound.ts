@@ -72,6 +72,7 @@ export function useDailyCardRound(cardsInput?: FlashcardDefinition[]): DailyCard
     const safeRounds = rounds ?? [];
     const open = safeRounds.find((round) => round.dailyPlanId === plan.id && !round.completedAt);
     if (open) {
+      if (targetCardId) await storage.reviewRepository.focusCardInSession(open, targetCardId);
       navigate(`/review/cards/${open.id}`);
       return;
     }

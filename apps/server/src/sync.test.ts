@@ -19,6 +19,8 @@ async function fixture() {
   return { ...server, admin, other, sync: new SyncService(server.auth, server.content) };
 }
 const time = '2026-11-20T00:00:00.000Z';
+const card: FlashcardDefinition = { id: 'card', version: '1', subject: 'data-structures', conceptIds: ['ds-list'],
+  front: [{ type: 'text', text: '单链表如何插入？' }], back: [{ type: 'text', text: '先连接新结点，再修改前驱。' }], sources: [], reviewStatus: 'needs-review' };
 const note = (body: string, baseRevision = 0): SyncChange => ({ kind: 'notes', entityId: 'note', baseRevision,
   value: { id: 'note', questionId: 'cn408-2009-q01', body, createdAt: time, updatedAt: time } });
 const operation = (changes: SyncChange[]): SyncMutation => ({ operationId: randomUUID(), deviceId: randomUUID(), createdAt: time, changes });
@@ -81,8 +83,6 @@ describe('account sync contract', () => {
   });
   it('replays every card event and rejects invented completion, wrong ordinal and rollback', async () => {
     const { sync, admin } = await fixture();
-    const card: FlashcardDefinition = { id: 'card', version: '1', subject: 'data-structures', conceptIds: ['ds-list'],
-      front: [{ type: 'text', text: '单链表如何插入？' }], back: [{ type: 'text', text: '先连接新结点，再修改前驱。' }], sources: [], reviewStatus: 'needs-review' };
     const initial: ReviewSession = { id: 'round', cards: [card], queue: ['card'], cursor: 0, completedCardIds: [], revision: 0, startedAt: time, updatedAt: time };
     const finished = advanceReviewSession(initial, 1, time).session;
     const event = { id: JSON.stringify(['round', 0]), sessionId: 'round', cardId: 'card', cardVersion: '1', rating: 1, ordinal: 1, queueIndex: 0, reviewedAt: time, activeDurationMs: 5 };
@@ -92,5 +92,20 @@ describe('account sync contract', () => {
     expect(() => sync.push(admin, operation([roundChange, { ...eventChange, value: { ...event, ordinal: 2 } }]))).toThrow('重试过程不一致');
     expect(sync.push(admin, operation([roundChange, eventChange])).status).toBe('accepted');
     expect(() => sync.push(admin, operation([{ ...roundChange, baseRevision: 1, value: initial }]))).toThrow('不能回退');
+  });
+  it('accepts a focus without an event and subsequently scores the focused card', async () => {
+    const { sync, admin } = await fixture();
+    const initial: ReviewSession = { id: 'round', cards: [card, { ...card, id: 'b' }], queue: [card.id, 'b'], cursor: 0,
+      completedCardIds: [], revision: 0, startedAt: time, updatedAt: time };
+    const change = (value: ReviewSession, baseRevision: number): SyncChange => ({ kind: 'reviewSessions', entityId: value.id, value, baseRevision });
+    expect(sync.push(admin, operation([change(initial, 0)])).status).toBe('accepted');
+    const focused = { ...initial, queue: ['b', card.id] };
+    expect(sync.push(admin, operation([change(focused, 1)]))).toMatchObject({ status: 'accepted', entities: [{ revision: 2, value: focused }] });
+    const rated = advanceReviewSession(focused, 0, time).session;
+    const event = { id: JSON.stringify([initial.id, 0]), sessionId: initial.id, cardId: 'b', cardVersion: '1', rating: 0, ordinal: 1,
+      queueIndex: 0, reviewedAt: time, activeDurationMs: 10 };
+    expect(sync.push(admin, operation([change(rated, 2), { kind: 'cardReviewEvents', entityId: event.id, baseRevision: 0, value: event }])).status).toBe('accepted');
+    expect(sync.push(admin, operation([change({ ...rated, queue: ['b', 'b', card.id] }, 3)])).status).toBe('accepted');
+    expect(() => sync.push(admin, operation([change({ ...rated, queue: [card.id, 'b', 'b'] }, 4)]))).toThrow('重试过程不一致');
   });
 });

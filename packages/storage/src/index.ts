@@ -38,6 +38,6 @@ export function createStorage(names: { content?: string; user?: string; accountI
     backupService: names.accountId ? new AccountBackupService(userDatabase, contentDatabase, syncRepository) : new BackupService(userDatabase, contentDatabase),
     learningContentRepository: new DexieLearningContentRepository(contentDatabase),
     reviewRepository: wrap(new DexieReviewRepository(userDatabase), ['saveSetting', 'checkpointPracticeTime', 'savePracticeEvidence',
-      'initializePracticeEvidence', 'savePracticeContext', 'savePersonalCard', 'saveReviewLimits', 'createSession', 'rateCard', 'resolveNoteConflict']),
+      'initializePracticeEvidence', 'savePracticeContext', 'savePersonalCard', 'saveReviewLimits', 'createSession', 'focusCardInSession', 'rateCard', 'resolveNoteConflict']),
   };
 }
