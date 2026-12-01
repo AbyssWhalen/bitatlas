@@ -1847,6 +1847,9 @@
    ========================================================================== */
 
 .sec-auth-shell {
+  /* The shell owns the full-viewport backdrop; .sec-auth-box caps the form at 440px. */
+  width: 100%;
+  max-width: none;
   min-height: 100vh;
   display: grid;
   place-items: center;
