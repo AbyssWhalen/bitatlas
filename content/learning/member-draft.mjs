@@ -16,6 +16,7 @@ export const previousErratum = { questionId: 'cn408-2023-q40', questionContentVe
   version: '2026.11.30.7', originalExcerpt: '二者相差了 64 位', roles: ['answer'],
   text: 'IPv6 地址长 128 位，IPv4 地址长 32 位，相差 96 位。完整理论地址空间的大小之比为 2¹²⁸ / 2³² = 2⁹⁶。答案 D。' };
 
+// 2026.11.30.7 is live (2026-12-01); .8 is its rollback pack. The next change must use .9.
 export const memberDraftVersion = '2026.11.30.7';
 export const memberCreatedAt = '2026-11-30T13:00:00.000Z';
 export const memberArticles = [dataStructures, systems, networks].flatMap((batch, index) => batch.map(

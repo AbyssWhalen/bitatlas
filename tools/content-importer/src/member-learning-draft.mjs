@@ -5,8 +5,8 @@ import { memberArticles, memberCreatedAt, memberDraftVersion, memberErrata, prev
 // published/member.json is a copy of the member pack currently in production. Reviewed edits are checked against it,
 // 来源题版重新绑定可沿用卡片和讲解版本；补充条目有任何改动均须升版。
 const publishedFile = new URL('../../../content/learning/published/member.json', import.meta.url);
-const publishedVersion = '2026.11.30.5';
-const publishedSha256 = '520c5e572be1a52f4fbedfd8d1d58f10cfbe65f9dd6099bd8e7449af7f1b72cf';
+const publishedVersion = '2026.11.30.7';
+const publishedSha256 = '0183ec867c8efccfeda83594854eeeb72c364d8f564c85985adb359c99e405b9';
 const versionAbove = (next, old) => next.localeCompare(old, 'en', { numeric: true }) > 0;
 
 const digest = (pack) => parseLearningPack({ ...pack, sha256: computeLearningPackHash(pack) });
