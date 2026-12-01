@@ -6,6 +6,7 @@ export const SKINS = [
   { id: 'splitflap', label: '翻页时刻台', colors: { day: '#E5E3DC', night: '#131312' } },
   { id: 'observatory', label: '子夜天文台', colors: { day: '#F1EFE8', night: '#080E1A' } },
   { id: 'oscilloscope', label: '琥珀示波台', colors: { day: '#DDD7CC', night: '#090806' } },
+  { id: 'lithograph', label: '深紫外晶圆', colors: { day: '#EBE8E1', night: '#08060E' } },
 ] as const;
 
 export type Skin = (typeof SKINS)[number]['id'];

@@ -172,6 +172,29 @@ export function playSkinSound(kind: UiSoundKind, skin: Skin = currentSkin()): vo
       return;
     }
 
+    if (skin === 'lithograph') {
+      // Quartz crystal oscillator pure sine overtones for EUV silicon lithography.
+      if (kind === 'complete') {
+        scheduleTone(ctx, now, 0.09, 'sine', 1046, 1052, 0.044);
+        scheduleTone(ctx, now + 0.046, 0.1, 'sine', 1318, 1324, 0.04);
+        scheduleTone(ctx, now + 0.095, 0.14, 'sine', 1568, 1574, 0.036);
+      } else if (kind === 'ignite') {
+        scheduleTone(ctx, now, 0.075, 'sine', 1046, 1174, 0.046);
+        scheduleTone(ctx, now + 0.04, 0.105, 'sine', 1568, 1580, 0.028);
+      } else if (kind === 'flip') {
+        scheduleTone(ctx, now, 0.055, 'sine', 880, 886, 0.04);
+        scheduleTone(ctx, now + 0.028, 0.08, 'sine', 1318, 1324, 0.032);
+      } else if (kind === 'stamp') {
+        scheduleTone(ctx, now, 0.078, 'sine', 1174, 988, 0.044);
+      } else if (kind === 'wrong') {
+        scheduleTone(ctx, now, 0.085, 'triangle', 330, 260, 0.042);
+      } else {
+        scheduleTone(ctx, now, 0.085, 'sine', 1046, 1052, 0.044);
+        scheduleTone(ctx, now + 0.008, 0.055, 'sine', 2093, 2088, 0.016);
+      }
+      return;
+    }
+
     if (skin === 'almanac') {
       // Warm muffled woodblock / cinnabar seal press.
       if (kind === 'complete' || kind === 'stamp') {

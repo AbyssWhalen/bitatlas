@@ -130,8 +130,11 @@ describe('theme toggle', () => {
     expect(await screen.findByRole('button', { name: '切换界面主题：琥珀示波台' })).toBeVisible();
     expect(window.localStorage.getItem(SKIN_STORAGE_KEY)).toBe('observatory');
     fireEvent.click(await screen.findByRole('button', { name: '切换界面主题：琥珀示波台' }));
-    expect(await screen.findByRole('button', { name: '切换界面主题：经典' })).toBeVisible();
+    expect(await screen.findByRole('button', { name: '切换界面主题：深紫外晶圆' })).toBeVisible();
     expect(window.localStorage.getItem(SKIN_STORAGE_KEY)).toBe('oscilloscope');
+    fireEvent.click(await screen.findByRole('button', { name: '切换界面主题：深紫外晶圆' }));
+    expect(await screen.findByRole('button', { name: '切换界面主题：经典' })).toBeVisible();
+    expect(window.localStorage.getItem(SKIN_STORAGE_KEY)).toBe('lithograph');
     fireEvent.click(await screen.findByRole('button', { name: '切换界面主题：经典' }));
     expect(await screen.findByRole('button', { name: '切换界面主题：朱墨算经' })).toBeVisible();
     expect(window.localStorage.getItem(SKIN_STORAGE_KEY)).toBe('classic');

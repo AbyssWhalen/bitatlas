@@ -626,4 +626,81 @@ describe('dashboard block 2 interactions and almanac layout', () => {
     await waitFor(() => expect(screen.getByTestId('route-location')).toHaveTextContent('/practice/sess-osc-trig'));
     expect(createSession).toHaveBeenCalledTimes(1);
   });
+
+  it('renders lithograph silicon wafer, PC//NN coordinate, and pipeline advance under lithograph skin', async () => {
+    vi.useRealTimers();
+    const createSession = vi.fn().mockResolvedValue('sess-litho-step');
+    study({ createSession });
+
+    syncConceptStates([
+      { conceptId: 'ds.foundations.queue', name: '队列与循环队列', state: 'unstarted' },
+    ]);
+    registerMock.concepts = [
+      {
+        conceptId: 'ds.foundations.queue',
+        name: '队列与循环队列',
+        subject: 'data-structures',
+        state: 'practicing',
+        questionCount: 7,
+        attemptedQuestions: 1,
+        cardCount: 1,
+        dueCards: 0,
+        labIds: [],
+        lastActivityAt: '2026-10-04T10:00:00+08:00',
+      },
+      {
+        conceptId: 'os.files.disk',
+        name: '磁盘调度与访问时间',
+        subject: 'operating-systems',
+        state: 'stable',
+        questionCount: 9,
+        attemptedQuestions: 6,
+        cardCount: 1,
+        dueCards: 0,
+        labIds: [],
+        lastActivityAt: '2026-10-04T10:00:00+08:00',
+      },
+    ];
+    registerMock.subjects = [
+      { subject: 'data-structures', unstarted: 0, practicing: 1, consolidating: 0, stable: 0 },
+      { subject: 'computer-organization', unstarted: 0, practicing: 0, consolidating: 0, stable: 0 },
+      { subject: 'operating-systems', unstarted: 0, practicing: 0, consolidating: 0, stable: 1 },
+      { subject: 'computer-networks', unstarted: 0, practicing: 0, consolidating: 0, stable: 0 },
+    ];
+    registerMock.todayPlan = { items: [], conceptIds: ['ds.foundations.queue'] };
+    document.documentElement.dataset.skin = 'lithograph';
+
+    render(
+      <MemoryRouter initialEntries={['/']}>
+        <Routes>
+          <Route path="/" element={<DashboardPage />} />
+          <Route path="/practice/:sessionId" element={<LocationEcho />} />
+        </Routes>
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByRole('heading', { name: '深紫外晶圆' })).toBeVisible();
+    expect(document.querySelector('.litho-sheet')).toBeInTheDocument();
+    expect(screen.getByLabelText('今日剩余 2 项')).toHaveTextContent('PC//02');
+
+    // Wafer renders clickable dies with concept lighting and updates reticle HUD on click.
+    const wafer = screen.getByRole('complementary', { name: /硅晶圆概念版图/ });
+    const dsDie = wafer.querySelector<HTMLButtonElement>('[data-concept="ds.foundations.queue"]');
+    expect(dsDie).toHaveClass('litho-die', 'is-practicing', 'is-today', 'is-concept-lit', 'is-concept-promoted');
+    expect(wafer).toHaveTextContent('队列与循环队列');
+    expect(wafer.querySelector('.litho-reticle-overlay')).toBeInTheDocument();
+
+    const osDie = within(wafer).getByRole('button', { name: /磁盘调度与访问时间/ });
+    fireEvent.click(osDie);
+    expect(within(wafer).getByRole('link', { name: '查看晶粒详情 ↗' })).toHaveAttribute(
+      'href',
+      '/knowledge?subject=operating-systems&node=os.files.disk',
+    );
+
+    // Clicking the active pipeline stage advances into the first pending task via Space flow.
+    const activeStage = screen.getByRole('button', { name: /IF 取指阶段/ });
+    fireEvent.click(activeStage);
+    await waitFor(() => expect(screen.getByTestId('route-location')).toHaveTextContent('/practice/sess-litho-step'));
+    expect(createSession).toHaveBeenCalledTimes(1);
+  });
 });

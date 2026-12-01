@@ -111,6 +111,28 @@ const OSCILLOSCOPE_CRT = {
   line: '#584729',
 } as const;
 
+/*
+ * EUV Silicon Lithograph darkroom reticle wafer palette:
+ * deep EUV darkroom substrate, 45-degree chamfered silicon dies, EUV laser violet consolidation
+ * and ancestor traces, sputtered copper practicing/descendant interconnects, and silicon nitride
+ * yield-green stable dies.
+ */
+const LITHOGRAPH_WAFER = {
+  ink: '#E6DDF5',
+  inkStrong: '#F3EEFA',
+  muted: '#B6A8CC',
+  paper: '#110D1B',
+  paper2: '#1A1429',
+  off: '#211933',
+  euv: '#C985FF',
+  euvBright: '#DCAAFF',
+  euvMuted: '#8E6AC4',
+  copper: '#FF9B4A',
+  copperWash: '#2E1910',
+  nitride: '#3FE39B',
+  line: '#3B2E57',
+} as const;
+
 const GRAPH_FONT = '"PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", system-ui, sans-serif';
 const ALMANAC_GRAPH_SERIF = '"Noto Serif SC", "Source Han Serif SC", "Songti SC", "STZhongsong", Georgia, serif';
 const OSCILLOSCOPE_GRAPH_MONO = '"Cascadia Mono", "JetBrains Mono", "Bahnschrift", Consolas, "Microsoft YaHei UI", monospace';
@@ -616,6 +638,131 @@ function buildGraphStyles(skin: Skin, getZoom: () => number): StylesheetStyle[] 
           width: 2.3,
           'line-color': OSCILLOSCOPE_CRT.coral,
           'target-arrow-color': OSCILLOSCOPE_CRT.coral,
+          'z-index': 7,
+        },
+      },
+    ];
+  }
+
+  if (skin === 'lithograph') {
+    return [
+      {
+        selector: 'node',
+        style: {
+          width: 28,
+          height: 28,
+          shape: 'cut-rectangle',
+          'background-color': LITHOGRAPH_WAFER.off,
+          'border-color': LITHOGRAPH_WAFER.muted,
+          'border-width': 1.5,
+          color: LITHOGRAPH_WAFER.ink,
+          label: 'data(label)',
+          'font-family': OSCILLOSCOPE_GRAPH_MONO,
+          'font-size': () => LABEL_PX / Math.min(1, getZoom()),
+          'font-weight': 650,
+          'text-valign': 'bottom',
+          'text-margin-y': 5,
+          'text-wrap': 'wrap',
+          'text-max-width': '96px',
+        },
+      },
+      {
+        selector: 'node[state = "practicing"]',
+        style: {
+          'background-color': LITHOGRAPH_WAFER.copperWash,
+          'border-color': LITHOGRAPH_WAFER.copper,
+          'border-width': 2,
+          'border-style': 'dashed',
+        },
+      },
+      {
+        selector: 'node[state = "consolidating"]',
+        style: {
+          'border-color': LITHOGRAPH_WAFER.euv,
+          'border-width': 2,
+          'background-fill': 'linear-gradient',
+          'background-gradient-direction': 'to-top',
+          'background-gradient-stop-colors': [LITHOGRAPH_WAFER.euv, LITHOGRAPH_WAFER.euv, LITHOGRAPH_WAFER.paper, LITHOGRAPH_WAFER.paper],
+          'background-gradient-stop-positions': ['0%', '50%', '50%', '100%'],
+        },
+      },
+      {
+        selector: 'node[state = "stable"]',
+        style: {
+          'background-color': LITHOGRAPH_WAFER.nitride,
+          'border-color': LITHOGRAPH_WAFER.inkStrong,
+          'border-width': 1.75,
+        },
+      },
+      {
+        selector: 'node[kind = "group"]',
+        style: {
+          width: 44,
+          height: 28,
+          shape: 'octagon',
+          'background-color': LITHOGRAPH_WAFER.paper2,
+          'border-color': LITHOGRAPH_WAFER.euvMuted,
+          'border-width': 1.6,
+          color: LITHOGRAPH_WAFER.euvBright,
+        },
+      },
+      {
+        selector: 'node[kind = "root"]',
+        style: {
+          width: 'label',
+          height: 40,
+          shape: 'cut-rectangle',
+          'padding-left': '18px',
+          'padding-right': '18px',
+          'background-color': LITHOGRAPH_WAFER.paper2,
+          'border-color': LITHOGRAPH_WAFER.euv,
+          'border-width': 2.4,
+          color: LITHOGRAPH_WAFER.inkStrong,
+          'font-family': OSCILLOSCOPE_GRAPH_MONO,
+          'font-size': () => ROOT_LABEL_PX / Math.min(1, getZoom()),
+          'font-weight': 750,
+          'text-valign': 'center',
+          'text-margin-y': 0,
+          'text-max-width': '200px',
+        },
+      },
+      {
+        selector: 'node:selected',
+        style: {
+          'border-color': LITHOGRAPH_WAFER.copper,
+          'border-width': 3,
+          'border-style': 'solid',
+          'underlay-color': LITHOGRAPH_WAFER.copper,
+          'underlay-opacity': 0.28,
+          'underlay-padding': 8,
+        },
+      },
+      {
+        selector: 'edge',
+        style: {
+          width: 1.25,
+          'line-color': LITHOGRAPH_WAFER.line,
+          'target-arrow-color': LITHOGRAPH_WAFER.euvMuted,
+          'target-arrow-shape': 'triangle',
+          'arrow-scale': 0.76,
+          'curve-style': 'bezier',
+        },
+      },
+      {
+        selector: 'edge.is-ancestor-edge',
+        style: {
+          width: 2.3,
+          'line-color': LITHOGRAPH_WAFER.euv,
+          'target-arrow-color': LITHOGRAPH_WAFER.euv,
+          'z-index': 6,
+        },
+      },
+      {
+        selector: 'edge.is-descendant-edge',
+        style: {
+          width: 2.3,
+          'line-color': LITHOGRAPH_WAFER.copper,
+          'target-arrow-color': LITHOGRAPH_WAFER.copper,
           'z-index': 7,
         },
       },

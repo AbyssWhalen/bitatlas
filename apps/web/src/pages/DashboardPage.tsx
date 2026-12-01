@@ -10,6 +10,7 @@ import { AlmanacBookSpines } from '../components/AlmanacBookSpines';
 import { DailyTasks } from '../components/DailyTasks';
 import { STATE_LABELS, STATE_ORDER, SUBJECT_MARKS } from '../components/concept-labels';
 import { useSkin } from '../components/skin';
+import { LithographBoard } from '../components/LithographBoard';
 import { ObservatorySkyBar, ObservatoryStarAtlas } from '../components/ObservatoryBoard';
 import { OscilloscopeBandAnalyzer, OscilloscopeHud } from '../components/OscilloscopeBoard';
 import { SplitFlapConceptRack, SplitFlapConsoleBar, SplitFlapCounter } from '../components/SplitFlapBoard';
@@ -23,6 +24,7 @@ export function DashboardPage() {
   const isSplitFlap = skin === 'splitflap';
   const isObservatory = skin === 'observatory';
   const isOscilloscope = skin === 'oscilloscope';
+  const isLithograph = skin === 'lithograph';
   const today = useBeijingDate();
   const { questions, attempts, currentProgress, assets } = useStudy();
   const availableQuestions = questions.filter((question) => questionAvailability(question, assets).practice);
@@ -89,7 +91,7 @@ export function DashboardPage() {
   const stableConceptsCount = register.subjects.reduce((sum, entry) => sum + entry.stable, 0);
 
   return (
-    <div className={`page dashboard-page today-page${isAlmanac ? ' is-almanac' : ''}${isSplitFlap ? ' is-splitflap' : ''}${isObservatory ? ' is-observatory' : ''}${isOscilloscope ? ' is-oscilloscope' : ''}`}>
+    <div className={`page dashboard-page today-page${isAlmanac ? ' is-almanac' : ''}${isSplitFlap ? ' is-splitflap' : ''}${isObservatory ? ' is-observatory' : ''}${isOscilloscope ? ' is-oscilloscope' : ''}${isLithograph ? ' is-lithograph' : ''}`}>
       {isAlmanac ? (
         <div className={`almanac-broadsheet${hasConcepts ? '' : ' almanac-broadsheet--no-shelf'}`}>
           <aside className="almanac-masthead" aria-label="今日卷目">
@@ -333,6 +335,36 @@ export function DashboardPage() {
 
           {action.error && <p className="sec-inline-alert" role="alert">{action.error}</p>}
           <div className="osc-lower-console">
+            <WeeklyStudyStrip />
+            <DailyTasks variant="broadsheet" enableSpaceShortcut />
+          </div>
+        </div>
+      ) : isLithograph ? (
+        <div className="litho-blueprint">
+          <LithographBoard
+            dateLabel={almanacDate.dottedDate}
+            weekdayZh={almanacDate.weekdayZh}
+            weekdayEn={almanacDate.weekdayEn}
+            giantNumber={giantNumber}
+            doneCount={planSummary.doneCount}
+            totalCount={planSummary.total}
+            remainingTotal={planSummary.remainingTotal}
+            questionTotal={planSummary.questionTotal}
+            cardTotal={planSummary.cardTotal}
+            todayConceptCount={register.todayPlan.conceptIds.length}
+            allCompleted={planSummary.allCompleted}
+            loading={loading}
+            hasConcepts={hasConcepts}
+            weeklyStudyDays={register.weeklyStudyDays}
+            concepts={register.concepts}
+            subjects={register.subjects}
+            todayConceptIds={register.todayPlan.conceptIds}
+            newbieGuide={newbieGuide}
+            continuationControl={continuationControl}
+          />
+
+          {action.error && <p className="sec-inline-alert" role="alert">{action.error}</p>}
+          <div className="litho-lower-deck">
             <WeeklyStudyStrip />
             <DailyTasks variant="broadsheet" enableSpaceShortcut />
           </div>

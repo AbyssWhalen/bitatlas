@@ -31,6 +31,9 @@ describe('skin preference', () => {
     applySkin('oscilloscope');
     expect(currentSkin()).toBe('oscilloscope');
     expect(storedSkin()).toBe('oscilloscope');
+    applySkin('lithograph');
+    expect(currentSkin()).toBe('lithograph');
+    expect(storedSkin()).toBe('lithograph');
   });
 
   it('still applies a page-local choice when storage is unavailable', () => {
@@ -73,6 +76,11 @@ describe('skin preference', () => {
     tab.dispatchEvent(new StorageEvent('storage', { key: SKIN_STORAGE_KEY }));
     await Promise.resolve();
     expect([dataset.skin, dataset.theme, meta.content]).toEqual(['oscilloscope', 'day', SKINS[4].colors.day]);
+
+    window.localStorage.setItem(SKIN_STORAGE_KEY, 'lithograph');
+    tab.dispatchEvent(new StorageEvent('storage', { key: SKIN_STORAGE_KEY }));
+    await Promise.resolve();
+    expect([dataset.skin, dataset.theme, meta.content]).toEqual(['lithograph', 'day', SKINS[5].colors.day]);
 
     window.localStorage.setItem(SKIN_STORAGE_KEY, 'constructor');
     tab.dispatchEvent(new StorageEvent('storage', { key: SKIN_STORAGE_KEY }));
