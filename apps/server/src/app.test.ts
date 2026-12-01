@@ -2,16 +2,22 @@
 import { createHash, randomUUID } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, onTestFinished } from 'vitest';
+import { createFixtureDirectory } from '../../../tools/verification/server-fixture';
 import { createApp } from './app';
 import { CHUNK_BYTES, MAX_FILE_BYTES, parseByteRange, privatePath } from './files';
 
 const origin = 'http://127.0.0.1:4310';
 const servers: Array<ReturnType<typeof createApp>> = [];
 const password = 'test-only-password-408';
+async function testFolder(group: string, suite: string) {
+  const directory = await createFixtureDirectory(group, suite);
+  // Vitest runs onTestFinished after afterEach has closed SQLite.
+  onTestFinished(directory.remove);
+  return directory.folder;
+}
 async function fixture() {
-  const folder = path.resolve('output/server-implementation-2026-11-20/api-tests', randomUUID());
-  await mkdir(folder, { recursive: true });
+  const folder = await testFolder('server-implementation-2026-11-20', 'api-tests');
   const server = createApp({ database: path.join(folder, 'test.sqlite'), files: path.join(folder, 'files'), origin });
   servers.push(server);
   await server.auth.bootstrap('admin', password);
@@ -27,7 +33,7 @@ afterEach(async () => { for (const server of servers.splice(0)) await server.app
 describe('static application routing', () => {
   const shell = '<!doctype html><html><body><div id="root">BitAtlas test shell</div></body></html>';
   async function staticFixture() {
-    const folder = path.resolve('output/gcp-domain-2026-11-22/static-route-tests', randomUUID());
+    const folder = await testFolder('gcp-domain-2026-11-22', 'static-route-tests');
     const webRoot = path.join(folder, 'web');
     await mkdir(path.join(webRoot, 'content'), { recursive: true });
     await writeFile(path.join(webRoot, 'index.html'), shell);

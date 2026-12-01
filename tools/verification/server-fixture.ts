@@ -1,4 +1,4 @@
-import { readFile, mkdir, writeFile, copyFile } from 'node:fs/promises';
+import { readFile, mkdir, writeFile, copyFile, realpath, rm } from 'node:fs/promises';
 import { createHash, randomUUID } from 'node:crypto';
 import path from 'node:path';
 import { createApp } from '../../apps/server/src/app';
@@ -6,12 +6,43 @@ import type { ContentPack, LearningPack } from '@408os/domain';
 import { createTwoPagePdf } from '../../tests/e2e/pdf-fixture';
 
 export const TEST_PASSWORD = 'disposable-test-only-408';
+
+async function checkFixturePath(folder: string) {
+  if (path.relative(folder, await realpath(folder)) !== '') throw new Error(`Linked fixture path: ${folder}`);
+}
+
+export async function createFixtureDirectory(group: string, suite: string) {
+  let parent = await realpath('.');
+  for (const name of ['output', group, suite]) {
+    parent = path.join(parent, name);
+    await mkdir(parent, { recursive: true });
+    await checkFixturePath(parent);
+  }
+  const folder = path.join(parent, randomUUID());
+  await mkdir(folder);
+  return { folder, async remove() {
+    await checkFixturePath(folder);
+    await rm(folder, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
+  } };
+}
+
 export async function seedServer(folder: string, port: number, web: boolean | string = false) {
   await mkdir(folder, { recursive: true });
   const root = path.resolve('.');
   const files = path.join(folder, 'files');
   const result = createApp({ database: path.join(folder, 'server.sqlite'), files, origin: `http://127.0.0.1:${port}`,
     ...(web ? { webRoot: typeof web === 'string' ? web : path.join(root, 'apps', 'web', 'dist-server') } : {}) });
+  try {
+    const fileId = await seedData(result, root, files, web);
+    await result.app.listen({ port, host: '127.0.0.1' });
+    return { ...result, fileId };
+  } catch (error) {
+    await result.app.close();
+    throw error;
+  }
+}
+
+async function seedData(result: ReturnType<typeof createApp>, root: string, files: string, web: boolean | string) {
   const admin = await result.auth.bootstrap('testadmin', TEST_PASSWORD);
   const encoded = await result.auth.hashPassword(TEST_PASSWORD);
   for (let i = 0; i < 20; i++) result.db.prepare('INSERT INTO accounts(id,username,password_hash,role,created_at) VALUES (?,?,?,?,?)')
@@ -42,6 +73,5 @@ export async function seedServer(folder: string, port: number, web: boolean | st
   const fileId = randomUUID();
   result.db.prepare('INSERT INTO files(id,title,sha256,bytes,mime,created_by,created_at,published,relative_path) VALUES (?,?,?,?,?,?,?,1,?)')
     .run(fileId, '服务器测试资料.pdf', hash, pdf.byteLength, 'application/pdf', admin.id, new Date().toISOString(), relative);
-  await result.app.listen({ port, host: '127.0.0.1' });
-  return { ...result, fileId };
+  return fileId;
 }

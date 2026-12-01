@@ -1,8 +1,20 @@
-import path from 'node:path';
-import { randomUUID } from 'node:crypto';
-import { seedServer } from './server-fixture';
+import type { FullConfig } from '@playwright/test';
+import { createFixtureDirectory, seedServer } from './server-fixture';
 
-const folder = path.resolve('output/server-implementation-2026-11-20/browser-server', randomUUID());
-const result = await seedServer(folder, 4323, true);
-console.log('Disposable browser fixture ready on 127.0.0.1:4323');
-for (const signal of ['SIGTERM', 'SIGINT'] as const) process.once(signal, () => { void result.app.close(); });
+export default async function setup(config: FullConfig) {
+  // The integrated UI config supplies its own server on a different port.
+  if (!config.projects.some(({ use }) => use.baseURL === 'http://127.0.0.1:4323')) return;
+
+  // Playwright force-kills webServer children on Windows. The runner owns this server and its teardown.
+  const directory = await createFixtureDirectory('server-implementation-2026-11-20', 'browser-server');
+  try {
+    const { app } = await seedServer(directory.folder, 4323, true);
+    return async () => {
+      await app.close();
+      await directory.remove();
+    };
+  } catch (error) {
+    await directory.remove();
+    throw error;
+  }
+}

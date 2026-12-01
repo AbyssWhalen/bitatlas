@@ -7,10 +7,10 @@
   - `828fcbe` 已推送，Pages 于 11:47 部署成功（静态学习包 `.3` 和公开题包）。`published/member.json` 已换成 `.7`，**下一次成员包用 `.9`**。
   - GCP 清理已做：删了旧版 `a966b413`、上传暂存、四份旧手工快照（共 1.87 GB），余量 20.18 GB。保留当前版、回退版、`manual-before-20261201-aee1225e`、`manual-before-questions-20261130-7`，以及内容回退要用的 `/srv/bitatlas/incoming/content-draft3-20261201`。本机删了测试残留约 206 MB、旧候选包和裁切总览图。
   - 小问题：线上检查点进练习页时，在管理员账号里留下 12 条只开题、没作答的练习轮次（作答 0，成员账号不受影响），没有清理。以后线上看题用只读方式。
-- **下一个主对话开场就并行派子线程**（维护者 12-01 指出本轮组长一个人干完了，没用团队）。文件范围互不重叠，可同时派：
-  - GPT：让 `apps/server` 的 API 测试和浏览器测试自己清掉 `output/server-implementation-2026-11-20/api-tests`、`browser-server` 和 `output/gcp-domain-2026-11-22/static-route-tests` 的残留（这次又手工删了一次）。
-  - GPT（另一个子线程）：`reviewRepository.focusCardInSession`，在已开启的卡片轮次内跳到指定卡。
-  - Gemini：新主题或现有主题的下一块 UI，按维护者计划。
+- **在跑的子线程（12-01 12:30 派出，同一主对话继续，不换对话）**：文件范围互不重叠，都不提交，组长审核后提交。
+  - GPT「卡片轮次内跳到指定卡」：`reviewRepository.focusCardInSession`。范围 `packages/domain`、`packages/storage`、`apps/server/src/sync.ts`/`sync.test.ts`、`useDailyCardRound.ts`、`DailyTasks.tsx`、`CardReviewPage.tsx`。难点：`validateReviewEvidence` 要求队列与评分重放完全一致，同步和备份都用它，只重排队列会被拒；不许改 schema 或版本，必须改就停下报告。
+  - ~~GPT「服务器测试自清残留」~~ 已完成并提交（12:55）：`app.test.ts` 用 `onTestFinished` 在关库后删本用例目录；服务器 E2E 改用 Playwright `globalSetup` 在主进程里起夹具、teardown 里关闭并删目录（Windows 强杀 `webServer` 子进程时不跑信号处理，这是以前残留的原因）。Vitest 12/12、服务器 E2E 14/14，三个目录跑完都是空的。只有 Playwright 主进程被强杀时才会留一个目录。会话文件已删，线程已归档。
+  - Gemini「琥珀示波台主题第 1 块」（维护者 12-01 选定，`antigravity` / `gemini-4-neon` xhigh）：新主题 `oscilloscope`，照 `ba51ccb` 的结构做令牌 CSS、今日页签名组件 `OscilloscopeBoard.tsx`、图谱配色和微音。不碰 `DailyTasks.tsx`、`useDailyCardRound.ts`、`CardReviewPage.tsx` 和其他三套主题 CSS。截图存 `output/ui-oscilloscope-2026-12-01/`。
   - 复核队列：12-01 核对过，没有待复核项（R1-4 的状态已改正，它的 80 条由 R1-15、R1-16 复核完）。
 - 以下是 11-30 的记录，保留作背景。
 
@@ -97,7 +97,7 @@
     - 涉及 dev 或 preview 服务器时，让子线程用 Playwright 的 `webServer` 配置，或用 `taskkill /PID <pid> /T /F` 结束整棵进程树。Windows 上只停 npm 时 vite 会残留，命令一直不返回。
     - GPT 线路（Chatflowsai）拒收超过 1 MB 的图片，超了整轮会失败，而且同一会话无法恢复。凡是要看图的任务，说明里要求每张图片先压到 1 MB 以下（JPEG、缩小或分块）。这条线路也慢，常见 120 秒代理超时，之后会自动恢复。
   - **复核**：独立 AI 复核一次就够，GPT 另开会话即可；复核者必须和作者不同。已复核且没有问题的就算完成，有问题才修订。登记在 `docs/review-queue.md`。
-  - **换主对话**：到了阶段节点（一次发布、一块功能做完）先写 HANDOFF，再主动向维护者提出换新对话，并给出新对话的提示词。有子线程在跑时不换，因为完成通知只回到原对话；到了节点就停止派新子线程，留出空档。组长看到的压缩次数会比实际少，不要等维护者来问。
+  - **换主对话**（12-01 维护者修订）：阶段节点本身不是换对话的理由，同一个主对话继续做。只有压缩过好几次、上下文明显变重，或维护者提出时才换；组长判断不了就等维护者说。每到阶段节点照样写 HANDOFF。要换时先写 HANDOFF 再给提示词；有子线程在跑时不换，因为完成通知只回到原对话，要换就先停派新子线程留出空档。
   - **分工与线路**：
     - 主要代码任务：GPT，`magpie-codex` 的 `chatflowsai/gpt-6.2-astra` 或 `gpt-6-astra`，思考 xhigh 或 max。
     - 前端与 UI：主要由 Gemini 做，组长负责统筹和简单检查。Gemini 优先用维护者 Google 账号登录的 `antigravity` / `gemini-4-neon`，思考 xhigh；额度用完再换 `antigravity-magpie` 的 dudu 或 anyrouter。
