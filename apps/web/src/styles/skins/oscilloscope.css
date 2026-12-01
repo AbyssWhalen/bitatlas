@@ -1,0 +1,2618 @@
+/*
+ * BitAtlas Skin: 琥珀示波台 (Amber Oscilloscope / Tektronix P3 Logic Bench)
+ * Scope: strictly under :root[data-skin="oscilloscope"] so classic, almanac, splitflap,
+ * and observatory skins remain completely untouched.
+ * Design language: Braun / Teenage Engineering warm anodized putty aluminum chassis paired with
+ * always-dark recessed Tektronix P3 amber & P31 mint phosphor CRT screens, machined rotary band
+ * selector knob, thick-bottom 4px tactile push-keys, and glare-free matte reading panels.
+ * Lab exhibit canvases (.lab-exhibit-canvas) keep their dark instrument tokens untouched.
+ */
+
+/* ==========================================================================
+   1. Semantic Tokens — Day Edition (暖灰阳极铝壳 + 常暗琥珀 CRT 屏)
+   ========================================================================== */
+
+:root[data-skin="oscilloscope"] {
+  --bone: #DDD7CC;
+  --paper: #EAE5DC;
+  --paper-2: #CCC4B6;
+  --ink: #1A1714;
+  --ink-strong: #141210;
+  --muted: #4A4239;
+  --line: #9D9486;
+  --signal: #B8330A;
+  --signal-ink: #FFFFFF;
+  --signal-text: #A52C07;
+  --ok-text: #125E3B;
+  --warn-text: #7A4E00;
+  --lit: #125E3B;
+  --lit-ink: #FFFFFF;
+  --off: #C5BDB0;
+  --theme-color-scheme: light;
+
+  --radius-sm: 2px;
+  --radius-md: 3px;
+  --radius-lg: 4px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --shadow: 0 8px 22px rgba(20, 18, 16, 0.14);
+  --shadow-xs: inset 0 1px 0 rgba(255, 255, 255, 0.52), 0 1px 0 rgba(20, 18, 16, 0.1);
+  --shadow-sm: inset 0 1px 0 rgba(255, 255, 255, 0.56), 0 2px 0 rgba(20, 18, 16, 0.14);
+  --shadow-md: 0 10px 26px rgba(20, 18, 16, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.44);
+
+  /* Hardware casing & seam tokens */
+  --osc-seam: #8A8175;
+  --osc-seam-deep: #625B50;
+  --osc-hairline: #B8B0A3;
+  --osc-bezel-hi: rgba(255, 255, 255, 0.55);
+  --osc-well-inset: rgba(20, 18, 16, 0.14);
+  --osc-cadmium-wash: #F8E2DA;
+  --osc-olive-wash: #DCF0E6;
+  --osc-amber-wash: #F6E9CB;
+
+  /* Recessed Always-Dark CRT Glass (Day) */
+  --osc-crt-bg: #11100C;
+  --osc-crt-panel: #191711;
+  --osc-crt-grid: rgba(255, 184, 46, 0.12);
+  --osc-crt-grid-major: rgba(255, 184, 46, 0.22);
+  --osc-crt-amber: #FFB82E;
+  --osc-crt-mint: #3DF094;
+  --osc-crt-coral: #FF7F5C;
+  --osc-crt-text: #FFF3D6;
+  --osc-crt-dim: #C7B693;
+  --osc-crt-border: #3E3524;
+
+  /* 4-step phosphor heatmap scale on dark CRT tray */
+  --osc-heat-0: #221E16;
+  --osc-heat-1: #7C5A16;
+  --osc-heat-2: #D4931E;
+  --osc-heat-3: #FFB82E;
+  --osc-heat-4: #3DF094;
+
+  --osc-font-cond: "Bahnschrift", "DIN Alternate", "Arial Narrow", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei UI", sans-serif;
+  --osc-font-body: "Source Han Sans SC", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, sans-serif;
+  --osc-font-mono: "Cascadia Mono", "JetBrains Mono", Consolas, "Courier New", monospace;
+  --osc-snap: cubic-bezier(0.18, 0.92, 0.28, 1.08);
+
+  font-family: var(--osc-font-body);
+}
+
+/* ==========================================================================
+   2. Semantic Tokens — Night Edition (全暗室琥珀荧光屏)
+   ========================================================================== */
+
+:root[data-skin="oscilloscope"][data-theme="night"] {
+  --bone: #090806;
+  --paper: #13110D;
+  --paper-2: #1B1812;
+  --ink: #EDE0C6;
+  --ink-strong: #F7EBD2;
+  --muted: #C2B08E;
+  --line: #4A3B22;
+  --signal: #FF8552;
+  --signal-ink: #1E0802;
+  --signal-text: #FF8E5E;
+  --ok-text: #3DF094;
+  --warn-text: #FFC23D;
+  --lit: #3DF094;
+  --lit-ink: #051A0E;
+  --off: #241F16;
+  --theme-color-scheme: dark;
+
+  --shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+  --shadow-xs: inset 0 1px 0 rgba(255, 224, 158, 0.06), 0 1px 0 rgba(0, 0, 0, 0.65);
+  --shadow-sm: inset 0 1px 0 rgba(255, 224, 158, 0.08), 0 2px 0 rgba(0, 0, 0, 0.72);
+  --shadow-md: 0 14px 34px rgba(0, 0, 0, 0.76), inset 0 1px 0 rgba(255, 224, 158, 0.08);
+
+  --osc-seam: #5C492A;
+  --osc-seam-deep: #020201;
+  --osc-hairline: #332918;
+  --osc-bezel-hi: rgba(255, 194, 61, 0.07);
+  --osc-well-inset: rgba(0, 0, 0, 0.56);
+  --osc-cadmium-wash: #2B1710;
+  --osc-olive-wash: #10291D;
+  --osc-amber-wash: #28200D;
+
+  --osc-crt-bg: #070604;
+  --osc-crt-panel: #100E09;
+  --osc-crt-grid: rgba(255, 194, 61, 0.14);
+  --osc-crt-grid-major: rgba(255, 194, 61, 0.24);
+  --osc-crt-amber: #FFC23D;
+  --osc-crt-mint: #3DF094;
+  --osc-crt-coral: #FF8552;
+  --osc-crt-text: #FFF5DE;
+  --osc-crt-dim: #C9B792;
+  --osc-crt-border: #4A3B22;
+
+  --osc-heat-0: #1B1811;
+  --osc-heat-1: #6B4D12;
+  --osc-heat-2: #C48718;
+  --osc-heat-3: #FFC23D;
+  --osc-heat-4: #3DF094;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-skin="oscilloscope"]:not([data-theme]) {
+    --bone: #090806;
+    --paper: #13110D;
+    --paper-2: #1B1812;
+    --ink: #EDE0C6;
+    --ink-strong: #F7EBD2;
+    --muted: #C2B08E;
+    --line: #4A3B22;
+    --signal: #FF8552;
+    --signal-ink: #1E0802;
+    --signal-text: #FF8E5E;
+    --ok-text: #3DF094;
+    --warn-text: #FFC23D;
+    --lit: #3DF094;
+    --lit-ink: #051A0E;
+    --off: #241F16;
+    --theme-color-scheme: dark;
+
+    --shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+    --shadow-xs: inset 0 1px 0 rgba(255, 224, 158, 0.06), 0 1px 0 rgba(0, 0, 0, 0.65);
+    --shadow-sm: inset 0 1px 0 rgba(255, 224, 158, 0.08), 0 2px 0 rgba(0, 0, 0, 0.72);
+    --shadow-md: 0 14px 34px rgba(0, 0, 0, 0.76), inset 0 1px 0 rgba(255, 224, 158, 0.08);
+
+    --osc-seam: #5C492A;
+    --osc-seam-deep: #020201;
+    --osc-hairline: #332918;
+    --osc-bezel-hi: rgba(255, 194, 61, 0.07);
+    --osc-well-inset: rgba(0, 0, 0, 0.56);
+    --osc-cadmium-wash: #2B1710;
+    --osc-olive-wash: #10291D;
+    --osc-amber-wash: #28200D;
+
+    --osc-crt-bg: #070604;
+    --osc-crt-panel: #100E09;
+    --osc-crt-grid: rgba(255, 194, 61, 0.14);
+    --osc-crt-grid-major: rgba(255, 194, 61, 0.24);
+    --osc-crt-amber: #FFC23D;
+    --osc-crt-mint: #3DF094;
+    --osc-crt-coral: #FF8552;
+    --osc-crt-text: #FFF5DE;
+    --osc-crt-dim: #C9B792;
+    --osc-crt-border: #4A3B22;
+
+    --osc-heat-0: #1B1811;
+    --osc-heat-1: #6B4D12;
+    --osc-heat-2: #C48718;
+    --osc-heat-3: #FFC23D;
+    --osc-heat-4: #3DF094;
+  }
+}
+
+/* ==========================================================================
+   3. Anodized Hardware Chassis Surface, Typography & Lab Canvas Protection
+   ========================================================================== */
+
+:root[data-skin="oscilloscope"] body,
+:root[data-skin="oscilloscope"] .shell-v2 .main-area,
+:root[data-skin="oscilloscope"] .practice-shell.rl-practice,
+:root[data-skin="oscilloscope"] .page.card-review-page.rl-card-page,
+:root[data-skin="oscilloscope"] .sec-auth-shell,
+:root[data-skin="oscilloscope"] .mock-overview-page {
+  background-color: var(--bone);
+  color: var(--ink);
+  font-family: var(--osc-font-body);
+}
+
+:root[data-skin="oscilloscope"] h1,
+:root[data-skin="oscilloscope"] h2,
+:root[data-skin="oscilloscope"] h3,
+:root[data-skin="oscilloscope"] .today-statement,
+:root[data-skin="oscilloscope"] .sec-statement,
+:root[data-skin="oscilloscope"] .topbar .brand-block strong,
+:root[data-skin="oscilloscope"] .sec-auth-brand h1 {
+  font-family: var(--osc-font-cond);
+  letter-spacing: 0.015em;
+}
+
+:root[data-skin="oscilloscope"] .today-statement b,
+:root[data-skin="oscilloscope"] .sec-statement b,
+:root[data-skin="oscilloscope"] .metric-grid article strong,
+:root[data-skin="oscilloscope"] .data-summary article strong,
+:root[data-skin="oscilloscope"] .task-count {
+  font-family: var(--osc-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Keep long-form reading surfaces glare-free matte with zero text glow */
+:root[data-skin="oscilloscope"] .question-stem,
+:root[data-skin="oscilloscope"] .rl-stem,
+:root[data-skin="oscilloscope"] .rl-analysis,
+:root[data-skin="oscilloscope"] .concept-article,
+:root[data-skin="oscilloscope"] .rl-concept-article-body,
+:root[data-skin="oscilloscope"] .rl-flashcard-face {
+  font-family: var(--osc-font-body);
+  text-shadow: none;
+}
+
+/* Protect dark instrument lab canvases strictly */
+:root[data-skin="oscilloscope"] .lab-exhibit-canvas {
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --ease: cubic-bezier(.3, .7, .4, 1);
+  font-family: Inter, "Segoe UI", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+}
+
+:root[data-skin="oscilloscope"] .lab-exhibit-canvas h1,
+:root[data-skin="oscilloscope"] .lab-exhibit-canvas h2,
+:root[data-skin="oscilloscope"] .lab-exhibit-canvas h3,
+:root[data-skin="oscilloscope"] .lab-exhibit-canvas h4 {
+  font-family: inherit;
+  letter-spacing: 0;
+}
+
+/* ==========================================================================
+   4. Instrument Fascia Topbar & Thick-Bottom Push-Key Navigation
+   ========================================================================== */
+
+:root[data-skin="oscilloscope"] .topbar {
+  background: var(--paper);
+  border-bottom: 3px solid var(--osc-seam);
+  box-shadow: inset 0 1px 0 var(--osc-bezel-hi);
+}
+
+:root[data-skin="oscilloscope"] .topbar .brand-block strong {
+  font-family: var(--osc-font-cond);
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+:root[data-skin="oscilloscope"] .topbar .brand-mark,
+:root[data-skin="oscilloscope"] .sec-auth-mark {
+  border-radius: 3px;
+  border: 2px solid var(--signal);
+  background: var(--osc-crt-bg);
+  box-shadow: inset 0 1px 0 rgba(255, 224, 158, 0.14);
+}
+
+:root[data-skin="oscilloscope"] .topnav .keycap {
+  border-radius: 3px;
+  border: 2px solid var(--osc-seam);
+  border-bottom-width: 4px;
+  background: var(--paper-2);
+  color: var(--ink-strong);
+  font-family: var(--osc-font-mono);
+  font-weight: 700;
+  transition: transform 90ms var(--osc-snap), border-color 110ms ease, background-color 110ms ease;
+}
+
+:root[data-skin="oscilloscope"] .topnav .keycap:hover {
+  border-color: var(--ink-strong);
+  background: var(--paper);
+}
+
+:root[data-skin="oscilloscope"] .topnav .keycap:active {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+}
+
+:root[data-skin="oscilloscope"] .topnav .keycap.active {
+  background: var(--signal);
+  color: var(--signal-ink);
+  border-color: var(--ink-strong);
+  border-bottom-width: 3px;
+}
+
+:root[data-skin="oscilloscope"] .topnav .keycap.active kbd {
+  background: rgba(0, 0, 0, 0.22);
+  border-color: rgba(255, 255, 255, 0.3);
+  color: var(--signal-ink);
+}
+
+:root[data-skin="oscilloscope"] .topnav-menu {
+  border-radius: 3px;
+  border: 2px solid var(--osc-seam);
+  background: var(--paper);
+  box-shadow: var(--shadow-md);
+}
+
+:root[data-skin="oscilloscope"] .topnav-menu a.active {
+  background: var(--osc-cadmium-wash);
+  color: var(--signal-text);
+  font-weight: 700;
+}
+
+:root[data-skin="oscilloscope"] .topbar-icon,
+:root[data-skin="oscilloscope"] .reading-size select {
+  border-radius: 3px;
+  border: 2px solid var(--osc-seam);
+  border-bottom-width: 3px;
+  background: var(--paper-2);
+  color: var(--ink-strong);
+  transition: transform 90ms var(--osc-snap), border-color 110ms ease;
+}
+
+:root[data-skin="oscilloscope"] .topbar-icon:hover,
+:root[data-skin="oscilloscope"] .reading-size select:hover {
+  border-color: var(--ink-strong);
+  background: var(--paper);
+}
+
+:root[data-skin="oscilloscope"] .topbar-icon:active {
+  transform: translateY(1px);
+  border-bottom-width: 2px;
+}
+
+:root[data-skin="oscilloscope"] .status-chip {
+  border-radius: 2px;
+  border: 1.5px solid var(--osc-crt-border);
+  background: var(--osc-crt-bg);
+  color: var(--osc-crt-text);
+  font-family: var(--osc-font-mono);
+  font-size: 12px;
+}
+
+:root[data-skin="oscilloscope"] .status-chip i {
+  border-radius: 50%;
+  background: var(--osc-crt-amber);
+}
+
+:root[data-skin="oscilloscope"] .status-chip.tone-ready i {
+  background: var(--osc-crt-mint);
+  box-shadow: 0 0 6px rgba(61, 240, 148, 0.65);
+}
+
+/* ==========================================================================
+   5. Shared Hardware Faceplates, Matte Panels & Tactile Mechanical Keys
+   ========================================================================== */
+
+:root[data-skin="oscilloscope"] .eyebrow {
+  font-family: var(--osc-font-mono);
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+:root[data-skin="oscilloscope"] .sec-panel,
+:root[data-skin="oscilloscope"] .study-panel,
+:root[data-skin="oscilloscope"] .task-board,
+:root[data-skin="oscilloscope"] .register,
+:root[data-skin="oscilloscope"] .knowledge-detail-panel,
+:root[data-skin="oscilloscope"] .backup-band.sec-band,
+:root[data-skin="oscilloscope"] .questions-page.sec-questions .filter-band.sec-filter-panel,
+:root[data-skin="oscilloscope"] .filter-band,
+:root[data-skin="oscilloscope"] .storage-facts.sec-facts-list,
+:root[data-skin="oscilloscope"] .question-list.sec-q-list,
+:root[data-skin="oscilloscope"] .document-list.sec-doc-list,
+:root[data-skin="oscilloscope"] .mock-rule-grid,
+:root[data-skin="oscilloscope"] .mock-history-list,
+:root[data-skin="oscilloscope"] .mock-empty-state,
+:root[data-skin="oscilloscope"] .lab-exhibit-control-card,
+:root[data-skin="oscilloscope"] .lab-exhibit-steps .step-explorer,
+:root[data-skin="oscilloscope"] .lab-exhibit-page .lab-section-nav,
+:root[data-skin="oscilloscope"] .lab-exhibit-page .lab-tabs,
+:root[data-skin="oscilloscope"] .pwa-update-notice {
+  border-radius: 3px;
+  border: 2px solid var(--osc-seam);
+  background: var(--paper);
+  box-shadow: var(--shadow-xs);
+}
+
+:root[data-skin="oscilloscope"] .metric-grid article,
+:root[data-skin="oscilloscope"] .data-summary article,
+:root[data-skin="oscilloscope"] .more-grid.sec-more-grid a.sec-more-card,
+:root[data-skin="oscilloscope"] .review-page.sec-review .memory-preview.sec-card-item {
+  border-radius: 3px;
+  border: 2px solid var(--osc-seam);
+  border-bottom-width: 3px;
+  background: var(--paper);
+  box-shadow: var(--shadow-xs);
+}
+
+:root[data-skin="oscilloscope"] .metric-grid article:hover,
+:root[data-skin="oscilloscope"] .data-summary article:hover,
+:root[data-skin="oscilloscope"] .more-grid.sec-more-grid a.sec-more-card:hover {
+  border-color: var(--ink-strong);
+}
+
+/* Cadmium-orange Primary Trigger Push-Keys */
+:root[data-skin="oscilloscope"] .primary-command,
+:root[data-skin="oscilloscope"] .rl-primary-btn,
+:root[data-skin="oscilloscope"] .rl-primary-link {
+  border-radius: 3px;
+  font-family: var(--osc-font-mono);
+  font-weight: 750;
+  letter-spacing: 0.03em;
+  transition: transform 90ms var(--osc-snap), border-color 110ms ease, filter 110ms ease;
+}
+
+:root[data-skin="oscilloscope"] .primary-command:not(:disabled),
+:root[data-skin="oscilloscope"] .rl-primary-btn:not(:disabled),
+:root[data-skin="oscilloscope"] .rl-primary-link {
+  border: 2px solid var(--ink-strong);
+  border-bottom-width: 4px;
+  background: var(--signal);
+  color: var(--signal-ink);
+}
+
+:root[data-skin="oscilloscope"] .primary-command:hover:not(:disabled),
+:root[data-skin="oscilloscope"] .rl-primary-btn:hover:not(:disabled),
+:root[data-skin="oscilloscope"] .rl-primary-link:hover {
+  filter: brightness(1.06);
+}
+
+:root[data-skin="oscilloscope"] .primary-command:active:not(:disabled),
+:root[data-skin="oscilloscope"] .rl-primary-btn:active:not(:disabled),
+:root[data-skin="oscilloscope"] .rl-primary-link:active {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+}
+
+:root[data-skin="oscilloscope"] .primary-command:disabled,
+:root[data-skin="oscilloscope"] .rl-primary-btn:disabled,
+:root[data-skin="oscilloscope"] .secondary-command:disabled,
+:root[data-skin="oscilloscope"] .rl-secondary-btn:disabled,
+:root[data-skin="oscilloscope"] .sec-keycap-btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+/* Putty / Darkroom Mechanical Secondary Keys */
+:root[data-skin="oscilloscope"] .secondary-command:not(:disabled),
+:root[data-skin="oscilloscope"] .rl-secondary-btn:not(:disabled),
+:root[data-skin="oscilloscope"] .sec-header-link,
+:root[data-skin="oscilloscope"] .rl-back-link,
+:root[data-skin="oscilloscope"] .sec-reset-btn:not(:disabled),
+:root[data-skin="oscilloscope"] .rl-hint-btn:not(:disabled),
+:root[data-skin="oscilloscope"] .source-button.rl-tool-btn,
+:root[data-skin="oscilloscope"] .sec-icon-btn:not(:disabled),
+:root[data-skin="oscilloscope"] .rl-icon-btn:not(:disabled) {
+  border-radius: 3px;
+  border: 2px solid var(--osc-seam);
+  border-bottom-width: 4px;
+  background: var(--paper-2);
+  color: var(--ink-strong);
+  font-family: var(--osc-font-mono);
+  font-weight: 700;
+  transition: transform 90ms var(--osc-snap), border-color 110ms ease, background-color 110ms ease;
+}
+
+:root[data-skin="oscilloscope"] .secondary-command:hover:not(:disabled),
+:root[data-skin="oscilloscope"] .rl-secondary-btn:hover:not(:disabled),
+:root[data-skin="oscilloscope"] .sec-header-link:hover,
+:root[data-skin="oscilloscope"] .rl-back-link:hover,
+:root[data-skin="oscilloscope"] .sec-reset-btn:hover:not(:disabled),
+:root[data-skin="oscilloscope"] .source-button.rl-tool-btn:hover,
+:root[data-skin="oscilloscope"] .sec-icon-btn:hover:not(:disabled),
+:root[data-skin="oscilloscope"] .rl-icon-btn:hover:not(:disabled) {
+  border-color: var(--ink-strong);
+  background: var(--paper);
+}
+
+:root[data-skin="oscilloscope"] .secondary-command:active:not(:disabled),
+:root[data-skin="oscilloscope"] .rl-secondary-btn:active:not(:disabled),
+:root[data-skin="oscilloscope"] .sec-header-link:active,
+:root[data-skin="oscilloscope"] .rl-back-link:active,
+:root[data-skin="oscilloscope"] .sec-reset-btn:active:not(:disabled),
+:root[data-skin="oscilloscope"] .source-button.rl-tool-btn:active,
+:root[data-skin="oscilloscope"] .sec-icon-btn:active:not(:disabled),
+:root[data-skin="oscilloscope"] .rl-icon-btn:active:not(:disabled) {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+}
+
+:root[data-skin="oscilloscope"] .sec-keycap-btn:not(:disabled) {
+  border-radius: 3px;
+  border: 2px solid var(--osc-seam);
+  border-bottom-width: 4px;
+  background: var(--paper-2);
+  color: var(--ink-strong);
+  font-family: var(--osc-font-mono);
+  font-weight: 700;
+}
+
+:root[data-skin="oscilloscope"] .sec-keycap-btn:hover:not(:disabled) {
+  border-color: var(--ink-strong);
+  background: var(--paper);
+}
+
+:root[data-skin="oscilloscope"] .sec-keycap-btn:active:not(:disabled) {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+}
+
+:root[data-skin="oscilloscope"] .rl-hint-btn:not(:disabled) {
+  border-color: var(--warn-text);
+  background: var(--osc-amber-wash);
+  color: var(--ink-strong);
+}
+
+:root[data-skin="oscilloscope"] .rl-icon-btn.selected {
+  border-color: var(--signal);
+  background: var(--osc-cadmium-wash);
+  color: var(--signal-text);
+}
+
+/* Segmented Controls — Machined Rocker Bank */
+:root[data-skin="oscilloscope"] .segmented-control {
+  border-radius: 3px;
+  border: 2px solid var(--osc-seam);
+  background: var(--paper-2);
+}
+
+:root[data-skin="oscilloscope"] .segmented-control button {
+  border-right-color: var(--osc-seam);
+  font-family: var(--osc-font-mono);
+  font-weight: 700;
+  color: var(--muted);
+}
+
+:root[data-skin="oscilloscope"] .segmented-control button:hover:not(.active) {
+  background: var(--paper);
+  color: var(--ink-strong);
+}
+
+:root[data-skin="oscilloscope"] .segmented-control button.active,
+:root[data-skin="oscilloscope"] .knowledge-page .knowledge-toolbar .segmented-control button.active,
+:root[data-skin="oscilloscope"] .knowledge-page .knowledge-quota-control button.active,
+:root[data-skin="oscilloscope"] .sec-mode-tab.is-active,
+:root[data-skin="oscilloscope"] .mastery-control.rl-mastery button.active {
+  background: var(--osc-crt-bg);
+  color: var(--osc-crt-amber);
+  box-shadow: inset 0 -3px 0 var(--osc-crt-amber);
+}
+
+:root[data-skin="oscilloscope"] .register-filter-chip {
+  border-radius: 3px;
+  border: 1.5px solid var(--osc-seam);
+  background: var(--paper-2);
+  color: var(--ink);
+  font-family: var(--osc-font-mono);
+  font-weight: 700;
+}
+
+:root[data-skin="oscilloscope"] .register-filter-chip.is-active {
+  border-color: var(--osc-crt-amber);
+  background: var(--osc-crt-bg);
+  color: var(--osc-crt-amber);
+}
+
+/* Inputs & Textareas (glare-free matte) */
+:root[data-skin="oscilloscope"] .search-field,
+:root[data-skin="oscilloscope"] .select-field,
+:root[data-skin="oscilloscope"] .sec-inline-select,
+:root[data-skin="oscilloscope"] .study-panel input:not([type="checkbox"]):not([type="file"]),
+:root[data-skin="oscilloscope"] .study-panel select,
+:root[data-skin="oscilloscope"] .study-panel textarea,
+:root[data-skin="oscilloscope"] .comprehensive-response.rl-comprehensive textarea,
+:root[data-skin="oscilloscope"] .study-tools.rl-tools textarea,
+:root[data-skin="oscilloscope"] .score-field.rl-score-field input,
+:root[data-skin="oscilloscope"] .sec-mistake-fields select,
+:root[data-skin="oscilloscope"] .sec-mistake-fields textarea,
+:root[data-skin="oscilloscope"] .sec-limits-grid input[type="number"],
+:root[data-skin="oscilloscope"] .document-name-field input,
+:root[data-skin="oscilloscope"] .pdf-reader-position input,
+:root[data-skin="oscilloscope"] .rl-mistake-note-input {
+  border-radius: 3px;
+  border: 1.5px solid var(--osc-seam);
+  background: var(--bone);
+  color: var(--ink-strong);
+  box-shadow: inset 0 1px 2px var(--osc-well-inset);
+}
+
+:root[data-skin="oscilloscope"] .study-panel textarea:focus,
+:root[data-skin="oscilloscope"] .study-panel input:focus,
+:root[data-skin="oscilloscope"] .rl-mistake-note-input:focus {
+  border-color: var(--signal);
+  outline: none;
+}
+
+/* ==========================================================================
+   6. Today Page Signature — Panoramic Always-Dark P3 Amber CRT Hood
+   ========================================================================== */
+
+:root[data-skin="oscilloscope"] .page.today-page.is-oscilloscope {
+  width: min(1360px, 100%);
+  padding: 24px 28px 48px;
+}
+
+:root[data-skin="oscilloscope"] .osc-bench {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+:root[data-skin="oscilloscope"] .osc-crt-hood {
+  position: relative;
+  padding: 18px 22px 20px;
+  border: 3px solid var(--osc-seam);
+  border-radius: 4px;
+  background-color: var(--osc-crt-bg);
+  background-image:
+    linear-gradient(to right, var(--osc-crt-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--osc-crt-grid) 1px, transparent 1px);
+  background-size: 40px 40px;
+  color: var(--osc-crt-text);
+  box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.55), var(--shadow-sm);
+}
+
+:root[data-skin="oscilloscope"] .osc-crt-hood.is-locked {
+  border-color: var(--osc-crt-mint);
+}
+
+:root[data-skin="oscilloscope"] .osc-hood-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--osc-crt-border);
+}
+
+:root[data-skin="oscilloscope"] .osc-hood-id {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  min-width: 0;
+}
+
+:root[data-skin="oscilloscope"] .osc-model-plate {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 2px;
+  background: var(--signal);
+  color: var(--signal-ink);
+  font-family: var(--osc-font-mono);
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+:root[data-skin="oscilloscope"] .osc-hood-title {
+  margin: 0;
+  font-family: var(--osc-font-cond);
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--osc-crt-text);
+}
+
+:root[data-skin="oscilloscope"] .osc-hood-date {
+  font-family: var(--osc-font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--osc-crt-dim);
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+:root[data-skin="oscilloscope"] .osc-hood-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+:root[data-skin="oscilloscope"] .osc-crt-switch {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 11px;
+  border: 1.5px solid var(--osc-crt-border);
+  border-bottom-width: 3px;
+  border-radius: 2px;
+  background: var(--osc-crt-panel);
+  color: var(--osc-crt-dim);
+  font-family: var(--osc-font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: transform 90ms var(--osc-snap), border-color 110ms ease, color 110ms ease;
+}
+
+:root[data-skin="oscilloscope"] .osc-crt-switch:hover {
+  border-color: var(--osc-crt-amber);
+  color: var(--osc-crt-amber);
+}
+
+:root[data-skin="oscilloscope"] .osc-crt-switch:active {
+  transform: translateY(1px);
+  border-bottom-width: 1.5px;
+}
+
+:root[data-skin="oscilloscope"] .osc-crt-switch.is-on {
+  border-color: var(--osc-crt-mint);
+  background: rgba(61, 240, 148, 0.14);
+  color: var(--osc-crt-mint);
+}
+
+/* Main HUD Row: Nixie Counter + Today Statement + Trigger Key */
+:root[data-skin="oscilloscope"] .osc-hud-main {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 20px 26px;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+:root[data-skin="oscilloscope"] .osc-nixie {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 10px 16px 9px;
+  border: 1.5px solid var(--osc-crt-border);
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.45);
+  min-width: 128px;
+}
+
+:root[data-skin="oscilloscope"] .osc-nixie-tube {
+  position: relative;
+  display: inline-block;
+  font-family: var(--osc-font-cond);
+  font-stretch: condensed;
+  font-weight: 800;
+  font-size: clamp(54px, 5.2vw, 76px);
+  line-height: 0.9;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+:root[data-skin="oscilloscope"] .osc-nixie-ghost {
+  color: rgba(255, 184, 46, 0.11);
+  user-select: none;
+}
+
+:root[data-skin="oscilloscope"] .osc-nixie-value {
+  position: absolute;
+  inset: 0;
+  color: var(--osc-crt-amber);
+}
+
+:root[data-skin="oscilloscope"] .osc-nixie.is-complete .osc-nixie-value {
+  color: var(--osc-crt-mint);
+}
+
+:root[data-skin="oscilloscope"] .osc-nixie.is-empty .osc-nixie-value {
+  color: var(--osc-crt-dim);
+}
+
+:root[data-skin="oscilloscope"] .osc-nixie-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 10px;
+  font-family: var(--osc-font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+:root[data-skin="oscilloscope"] .osc-nixie-tag {
+  color: var(--osc-crt-dim);
+}
+
+:root[data-skin="oscilloscope"] .osc-nixie.is-complete .osc-nixie-tag {
+  color: var(--osc-crt-mint);
+}
+
+:root[data-skin="oscilloscope"] .osc-nixie-ratio {
+  color: var(--osc-crt-amber);
+  font-variant-numeric: tabular-nums;
+}
+
+:root[data-skin="oscilloscope"] .osc-hud-copy {
+  min-width: 0;
+}
+
+:root[data-skin="oscilloscope"] .osc-hud-copy .today-statement {
+  margin: 0;
+  font-size: clamp(22px, 2.5vw, 32px);
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--osc-crt-text);
+}
+
+:root[data-skin="oscilloscope"] .osc-hud-copy .today-statement b {
+  color: var(--osc-crt-amber);
+}
+
+:root[data-skin="oscilloscope"] .osc-hud-copy .today-breakdown {
+  margin-top: 8px;
+  gap: 6px 16px;
+  font-family: var(--osc-font-mono);
+  font-size: 13px;
+  color: var(--osc-crt-dim);
+}
+
+:root[data-skin="oscilloscope"] .osc-hud-copy .today-breakdown a {
+  color: var(--osc-crt-amber);
+}
+
+:root[data-skin="oscilloscope"] .osc-hud-copy .today-newbie-guide {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: var(--osc-crt-dim);
+}
+
+:root[data-skin="oscilloscope"] .osc-hud-copy .today-newbie-guide a {
+  color: var(--osc-crt-amber);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+:root[data-skin="oscilloscope"] .osc-hud-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+/* Signature Amber Trigger Key */
+:root[data-skin="oscilloscope"] .osc-trig-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 10px 18px;
+  border: 2px solid var(--osc-crt-text);
+  border-bottom-width: 5px;
+  border-radius: 3px;
+  background: var(--osc-crt-amber);
+  color: #160F02;
+  font-family: var(--osc-font-mono);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 90ms var(--osc-snap), filter 110ms ease, border-bottom-width 90ms ease;
+}
+
+:root[data-skin="oscilloscope"] .osc-trig-btn:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+:root[data-skin="oscilloscope"] .osc-trig-btn:active:not(:disabled) {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+}
+
+:root[data-skin="oscilloscope"] .osc-trig-btn.is-locked {
+  background: rgba(61, 240, 148, 0.16);
+  border-color: var(--osc-crt-mint);
+  border-bottom-width: 3px;
+  color: var(--osc-crt-mint);
+}
+
+:root[data-skin="oscilloscope"] .osc-trig-btn:disabled:not(.is-locked) {
+  background: var(--osc-crt-panel);
+  border-color: var(--osc-crt-border);
+  border-bottom-width: 2px;
+  color: var(--osc-crt-dim);
+  cursor: not-allowed;
+}
+
+:root[data-skin="oscilloscope"] .osc-hud-continuation .secondary-command {
+  background: var(--osc-crt-panel);
+  border-color: var(--osc-crt-amber);
+  color: var(--osc-crt-text);
+}
+
+/* Panoramic Live Oscilloscope Waveform Frame */
+:root[data-skin="oscilloscope"] .osc-trace-frame {
+  border: 1.5px solid rgba(255, 184, 46, 0.36);
+  border-radius: 2px;
+  background: rgba(0, 0, 0, 0.48);
+  padding: 6px 8px 6px;
+}
+
+:root[data-skin="oscilloscope"] .osc-trace-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 58px;
+}
+
+:root[data-skin="oscilloscope"] .osc-trace-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  padding-top: 5px;
+  margin-top: 4px;
+  border-top: 1px solid rgba(255, 184, 46, 0.16);
+  font-family: var(--osc-font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--osc-crt-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   7. Today Page Signature — Rotary Band Selector & CRT Concept Analyzer
+   ========================================================================== */
+
+:root[data-skin="oscilloscope"] .osc-analyzer-deck {
+  display: grid;
+  grid-template-columns: 238px minmax(0, 1fr);
+  gap: 18px;
+  align-items: stretch;
+}
+
+/* Left Bay: Machined Rotary Knob Housing on Putty / Darkroom Casing */
+:root[data-skin="oscilloscope"] .osc-rotary-bay {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 14px;
+  border: 2px solid var(--osc-seam);
+  border-bottom-width: 3px;
+  border-radius: 3px;
+  background: var(--paper);
+  box-shadow: var(--shadow-xs);
+  text-align: center;
+}
+
+:root[data-skin="oscilloscope"] .osc-bay-head {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+:root[data-skin="oscilloscope"] .osc-bay-kicker {
+  font-family: var(--osc-font-mono);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+
+:root[data-skin="oscilloscope"] .osc-bay-head h2 {
+  margin: 0;
+  font-family: var(--osc-font-cond);
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--ink-strong);
+  letter-spacing: 0.04em;
+}
+
+:root[data-skin="oscilloscope"] .osc-dial-housing {
+  position: relative;
+  width: 178px;
+  height: 158px;
+  display: grid;
+  place-items: center;
+  padding-top: 22px;
+}
+
+:root[data-skin="oscilloscope"] .osc-dial-ticks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+:root[data-skin="oscilloscope"] .osc-dial-tick {
+  position: absolute;
+  top: 56%;
+  left: 50%;
+  font-family: var(--osc-font-mono);
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--muted);
+  transform: translate(-50%, -50%) rotate(var(--tick-angle)) translateY(-76px) rotate(calc(-1 * var(--tick-angle)));
+  transition: color 140ms ease;
+}
+
+:root[data-skin="oscilloscope"] .osc-dial-tick.is-active {
+  color: var(--signal-text);
+}
+
+:root[data-skin="oscilloscope"] .osc-dial-tick.is-off {
+  opacity: 0.35;
+}
+
+:root[data-skin="oscilloscope"] .osc-knob-btn {
+  appearance: none;
+  position: relative;
+  width: 116px;
+  height: 116px;
+  border-radius: 50%;
+  border: 5px solid var(--osc-seam);
+  background: radial-gradient(circle at 35% 30%, #27231B 0%, var(--osc-crt-bg) 68%, #050403 100%);
+  color: var(--osc-crt-amber);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 7px 16px rgba(0, 0, 0, 0.32), inset 0 1px 2px rgba(255, 224, 158, 0.22);
+  transition: border-color 120ms ease, transform 90ms var(--osc-snap);
+}
+
+:root[data-skin="oscilloscope"] .osc-knob-btn:hover {
+  border-color: var(--signal);
+}
+
+:root[data-skin="oscilloscope"] .osc-knob-btn:active {
+  transform: scale(0.97);
+}
+
+:root[data-skin="oscilloscope"] .osc-knob-btn:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 4px;
+}
+
+:root[data-skin="oscilloscope"] .osc-knob-needle {
+  position: absolute;
+  top: 7px;
+  left: 50%;
+  width: 4px;
+  height: 22px;
+  margin-left: -2px;
+  border-radius: 1px;
+  background: var(--osc-crt-amber);
+  box-shadow: 0 0 8px rgba(255, 184, 46, 0.72);
+  transform-origin: 50% 46px;
+  transition: transform 240ms var(--osc-snap);
+}
+
+:root[data-skin="oscilloscope"] .osc-knob-cap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  margin-top: 10px;
+  font-family: var(--osc-font-mono);
+  line-height: 1.15;
+}
+
+:root[data-skin="oscilloscope"] .osc-knob-cap strong {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--osc-crt-amber);
+  letter-spacing: 0.04em;
+}
+
+:root[data-skin="oscilloscope"] .osc-knob-cap small {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--osc-crt-dim);
+}
+
+/* 4 Compact Detent Push-Keys under Rotary Knob */
+:root[data-skin="oscilloscope"] .osc-band-keys {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  width: 100%;
+}
+
+:root[data-skin="oscilloscope"] .osc-band-key {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  min-height: 32px;
+  padding: 4px 8px;
+  border: 1.5px solid var(--osc-seam);
+  border-bottom-width: 3px;
+  border-radius: 2px;
+  background: var(--paper-2);
+  color: var(--ink-strong);
+  font-family: var(--osc-font-mono);
+  font-size: 11px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: transform 90ms var(--osc-snap), border-color 110ms ease, background-color 110ms ease;
+}
+
+:root[data-skin="oscilloscope"] .osc-band-key:hover:not(:disabled) {
+  border-color: var(--ink-strong);
+  background: var(--paper);
+}
+
+:root[data-skin="oscilloscope"] .osc-band-key:active:not(:disabled) {
+  transform: translateY(1px);
+  border-bottom-width: 1.5px;
+}
+
+:root[data-skin="oscilloscope"] .osc-band-key.is-active {
+  border-color: var(--ink-strong);
+  background: var(--signal);
+  color: var(--signal-ink);
+}
+
+:root[data-skin="oscilloscope"] .osc-band-key:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+:root[data-skin="oscilloscope"] .osc-band-key-count {
+  font-size: 10.5px;
+  opacity: 0.86;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Right Bay: Recessed Dark CRT Logic-State Trace Scope */
+:root[data-skin="oscilloscope"] .osc-band-crt {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px;
+  border: 2px solid var(--osc-seam);
+  border-radius: 3px;
+  background-color: var(--osc-crt-bg);
+  background-image:
+    linear-gradient(to right, rgba(255, 184, 46, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 184, 46, 0.06) 1px, transparent 1px);
+  background-size: 28px 28px;
+  color: var(--osc-crt-text);
+  box-shadow: inset 0 0 22px rgba(0, 0, 0, 0.55);
+  min-width: 0;
+}
+
+:root[data-skin="oscilloscope"] .osc-band-crt-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+
+:root[data-skin="oscilloscope"] .osc-band-crt-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  min-width: 0;
+}
+
+:root[data-skin="oscilloscope"] .osc-band-pill {
+  padding: 2px 8px;
+  border: 1px solid var(--osc-crt-amber);
+  border-radius: 2px;
+  background: rgba(255, 184, 46, 0.14);
+  color: var(--osc-crt-amber);
+  font-family: var(--osc-font-mono);
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+
+:root[data-skin="oscilloscope"] .osc-band-subject-link {
+  font-family: var(--osc-font-cond);
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--osc-crt-text);
+  text-decoration: none;
+}
+
+:root[data-skin="oscilloscope"] .osc-band-subject-link:hover {
+  color: var(--osc-crt-amber);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+:root[data-skin="oscilloscope"] .osc-band-tally {
+  font-family: var(--osc-font-mono);
+  font-size: 12px;
+  color: var(--osc-crt-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+:root[data-skin="oscilloscope"] .osc-band-all-link {
+  font-family: var(--osc-font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--osc-crt-mint);
+  text-decoration: none;
+  padding: 4px 9px;
+  border: 1px solid rgba(61, 240, 148, 0.45);
+  border-radius: 2px;
+}
+
+:root[data-skin="oscilloscope"] .osc-band-all-link:hover {
+  background: rgba(61, 240, 148, 0.14);
+}
+
+/* 4-Band Overview Mini Signal Meters */
+:root[data-skin="oscilloscope"] .osc-band-overview {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+:root[data-skin="oscilloscope"] .osc-overview-lane {
+  appearance: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 6px 8px;
+  border: 1px solid var(--osc-crt-border);
+  border-radius: 2px;
+  background: rgba(0, 0, 0, 0.36);
+  color: var(--osc-crt-dim);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 110ms ease, background-color 110ms ease;
+}
+
+:root[data-skin="oscilloscope"] .osc-overview-lane:hover {
+  border-color: rgba(255, 184, 46, 0.6);
+  color: var(--osc-crt-text);
+}
+
+:root[data-skin="oscilloscope"] .osc-overview-lane.is-tuned {
+  border-color: var(--osc-crt-amber);
+  background: rgba(255, 184, 46, 0.11);
+  color: var(--osc-crt-amber);
+}
+
+:root[data-skin="oscilloscope"] .osc-overview-tag {
+  font-family: var(--osc-font-mono);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+:root[data-skin="oscilloscope"] .osc-overview-meter {
+  display: flex;
+  width: 100%;
+  height: 5px;
+  border-radius: 1px;
+  overflow: hidden;
+  background: #221E15;
+}
+
+:root[data-skin="oscilloscope"] .osc-overview-meter .is-stable {
+  background: var(--osc-crt-mint);
+}
+
+:root[data-skin="oscilloscope"] .osc-overview-meter .is-consolidating {
+  background: var(--osc-crt-amber);
+}
+
+:root[data-skin="oscilloscope"] .osc-overview-meter .is-practicing {
+  background: var(--osc-crt-coral);
+}
+
+:root[data-skin="oscilloscope"] .osc-overview-meter .is-unstarted {
+  background: #3E3525;
+}
+
+/* Active Band Concept Logic Pad Matrix */
+:root[data-skin="oscilloscope"] .osc-pad-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(22px, 1fr));
+  gap: 6px;
+  padding: 10px;
+  border: 1px solid rgba(255, 184, 46, 0.24);
+  border-radius: 2px;
+  background: rgba(0, 0, 0, 0.42);
+}
+
+:root[data-skin="oscilloscope"] .almanac-bead {
+  position: relative;
+  width: 100%;
+  min-width: 18px;
+  height: 22px;
+  padding: 0;
+  border-radius: 2px;
+  border: 1.5px solid rgba(255, 243, 214, 0.24);
+  background: #1B1811;
+  cursor: pointer;
+  transition: transform 90ms ease, border-color 110ms ease, box-shadow 110ms ease;
+}
+
+:root[data-skin="oscilloscope"] .almanac-bead::after {
+  content: "";
+  position: absolute;
+  left: 3px;
+  right: 3px;
+  bottom: 3px;
+  height: 2px;
+  background: rgba(255, 243, 214, 0.22);
+}
+
+:root[data-skin="oscilloscope"] .almanac-bead.is-practicing {
+  border-style: dashed;
+  border-color: var(--osc-crt-coral);
+  background: rgba(255, 127, 92, 0.16);
+}
+
+:root[data-skin="oscilloscope"] .almanac-bead.is-practicing::after {
+  left: 50%;
+  right: auto;
+  top: 50%;
+  bottom: auto;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--osc-crt-coral);
+}
+
+:root[data-skin="oscilloscope"] .almanac-bead.is-consolidating {
+  border-color: var(--osc-crt-amber);
+  background: linear-gradient(to top, rgba(255, 184, 46, 0.78) 0%, rgba(255, 184, 46, 0.78) 50%, #1B1811 50%, #1B1811 100%);
+}
+
+:root[data-skin="oscilloscope"] .almanac-bead.is-consolidating::after {
+  display: none;
+}
+
+:root[data-skin="oscilloscope"] .almanac-bead.is-stable {
+  border-color: var(--osc-crt-mint);
+  background: var(--osc-crt-mint);
+}
+
+:root[data-skin="oscilloscope"] .almanac-bead.is-stable::after {
+  background: rgba(6, 26, 14, 0.45);
+}
+
+:root[data-skin="oscilloscope"] .almanac-bead.is-today {
+  box-shadow: 0 0 0 1.5px var(--osc-crt-amber);
+}
+
+:root[data-skin="oscilloscope"] .almanac-bead.is-active,
+:root[data-skin="oscilloscope"] .almanac-bead:hover {
+  transform: translateY(-1px);
+  border-color: var(--osc-crt-text);
+  box-shadow: 0 0 0 2px rgba(255, 184, 46, 0.55);
+  z-index: 2;
+}
+
+:root[data-skin="oscilloscope"] .almanac-bead[aria-pressed="true"] {
+  box-shadow: 0 0 0 2px var(--osc-crt-amber);
+}
+
+/* Live Probe Readout Bar inside CRT */
+:root[data-skin="oscilloscope"] .osc-probe-readout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  padding: 9px 12px;
+  border: 1px solid rgba(255, 184, 46, 0.3);
+  border-left: 3px solid var(--osc-crt-amber);
+  border-radius: 2px;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+:root[data-skin="oscilloscope"] .osc-probe-copy {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  min-width: 0;
+  font-size: 13px;
+}
+
+:root[data-skin="oscilloscope"] .osc-probe-prefix {
+  font-family: var(--osc-font-mono);
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--osc-crt-amber);
+}
+
+:root[data-skin="oscilloscope"] .osc-probe-copy strong {
+  color: var(--osc-crt-text);
+  font-weight: 700;
+}
+
+:root[data-skin="oscilloscope"] .osc-probe-state {
+  padding: 1px 7px;
+  border-radius: 2px;
+  border: 1px solid var(--osc-crt-border);
+  font-family: var(--osc-font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--osc-crt-dim);
+}
+
+:root[data-skin="oscilloscope"] .osc-probe-state.is-practicing {
+  border-color: var(--osc-crt-coral);
+  color: var(--osc-crt-coral);
+}
+
+:root[data-skin="oscilloscope"] .osc-probe-state.is-consolidating {
+  border-color: var(--osc-crt-amber);
+  color: var(--osc-crt-amber);
+}
+
+:root[data-skin="oscilloscope"] .osc-probe-state.is-stable {
+  border-color: var(--osc-crt-mint);
+  background: rgba(61, 240, 148, 0.14);
+  color: var(--osc-crt-mint);
+}
+
+:root[data-skin="oscilloscope"] .osc-probe-nums {
+  font-family: var(--osc-font-mono);
+  font-size: 12px;
+  color: var(--osc-crt-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+:root[data-skin="oscilloscope"] .osc-probe-link {
+  font-family: var(--osc-font-mono);
+  font-size: 12px;
+  font-weight: 750;
+  color: var(--osc-crt-amber);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+:root[data-skin="oscilloscope"] .osc-probe-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+:root[data-skin="oscilloscope"] .osc-crt-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--osc-font-mono);
+  font-size: 11.5px;
+  color: var(--osc-crt-dim);
+}
+
+:root[data-skin="oscilloscope"] .osc-crt-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+:root[data-skin="oscilloscope"] .osc-crt-legend .almanac-bead {
+  width: 14px;
+  min-width: 14px;
+  height: 14px;
+  cursor: default;
+}
+
+/* ==========================================================================
+   8. Weekly Study Strip — 7-Channel Hardware Trigger Keys
+   ========================================================================== */
+
+:root[data-skin="oscilloscope"] .osc-lower-console {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+:root[data-skin="oscilloscope"] .weekly-strip {
+  margin-bottom: 0;
+  padding: 16px 18px;
+  border: 2px solid var(--osc-seam);
+  border-radius: 3px;
+  background: var(--paper);
+  box-shadow: var(--shadow-xs);
+}
+
+:root[data-skin="oscilloscope"] .weekly-day {
+  border-radius: 3px;
+  border: 2px solid var(--osc-seam);
+  border-bottom-width: 4px;
+  background: var(--paper-2);
+  color: var(--ink-strong);
+  font-family: var(--osc-font-mono);
+  transition: transform 90ms var(--osc-snap), border-color 110ms ease, background-color 110ms ease;
+}
+
+:root[data-skin="oscilloscope"] .weekly-day:hover {
+  border-color: var(--ink-strong);
+  background: var(--paper);
+}
+
+:root[data-skin="oscilloscope"] .weekly-day:active {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+}
+
+:root[data-skin="oscilloscope"] .weekly-day-seal {
+  display: none;
+}
+
+:root[data-skin="oscilloscope"] .weekly-day-led {
+  width: 24px;
+  height: 6px;
+  border-radius: 1px;
+  border: 1px solid var(--osc-crt-border);
+  background: var(--osc-crt-bg);
+}
+
+:root[data-skin="oscilloscope"] .weekly-day.is-studied {
+  border-color: var(--ok-text);
+  background: var(--osc-olive-wash);
+}
+
+:root[data-skin="oscilloscope"] .weekly-day.is-studied .weekly-day-led {
+  border-color: var(--osc-crt-mint);
+  background: var(--osc-crt-mint);
+  box-shadow: 0 0 6px rgba(61, 240, 148, 0.55);
+}
+
+:root[data-skin="oscilloscope"] .weekly-day.is-today {
+  border-color: var(--signal);
+}
+
+:root[data-skin="oscilloscope"] .weekly-day.is-today::after {
+  width: 6px;
+  height: 6px;
+  border-radius: 1px;
+  background: var(--signal);
+}
+
+:root[data-skin="oscilloscope"] .weekly-day.is-selected {
+  border-color: var(--ink-strong);
+  border-bottom-color: var(--signal);
+  background: var(--paper);
+  box-shadow: inset 0 -2px 0 var(--signal);
+}
+
+:root[data-skin="oscilloscope"] .weekly-detail {
+  border-radius: 3px;
+  border: 1.5px solid var(--osc-seam);
+  border-left: 4px solid var(--signal);
+  background: var(--bone);
+}
+
+:root[data-skin="oscilloscope"] .weekly-detail-badge.is-studied {
+  background: var(--osc-crt-bg);
+  color: var(--osc-crt-mint);
+  border-color: var(--osc-crt-mint);
+}
+
+/* ==========================================================================
+   9. Daily Tasks — Signal Cassette Queue & CRT Status Indicators
+   ========================================================================== */
+
+:root[data-skin="oscilloscope"] .task-board.task-board--broadsheet {
+  padding: 18px 20px;
+  border: 2px solid var(--osc-seam);
+  border-radius: 3px;
+  background: var(--paper);
+}
+
+:root[data-skin="oscilloscope"] .task-meter {
+  height: 8px;
+  border-radius: 2px;
+  border: 1px solid var(--osc-crt-border);
+  background: var(--osc-crt-bg);
+  overflow: hidden;
+}
+
+:root[data-skin="oscilloscope"] .task-meter span {
+  background: linear-gradient(90deg, var(--osc-crt-amber) 0%, var(--osc-crt-mint) 100%);
+}
+
+:root[data-skin="oscilloscope"] .task-board.task-board--broadsheet .task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+:root[data-skin="oscilloscope"] .task-board .task-list li.task-ticket {
+  border-radius: 3px;
+  border: 1.5px solid var(--osc-seam);
+  background: var(--bone);
+  transition: border-color 110ms ease, background-color 110ms ease;
+}
+
+:root[data-skin="oscilloscope"] .task-board .task-list li.task-ticket:not(.is-blocked):hover {
+  border-color: var(--ink-strong);
+  background: var(--paper);
+}
+
+:root[data-skin="oscilloscope"] .task-board .task-list li.task-ticket.is-next {
+  border-color: var(--signal);
+  border-left: 4px solid var(--signal);
+  background: color-mix(in srgb, var(--osc-cadmium-wash) 45%, var(--paper));
+}
+
+:root[data-skin="oscilloscope"] .task-board .task-list li.task-ticket.is-done {
+  border-color: var(--ok-text);
+  background: color-mix(in srgb, var(--osc-olive-wash) 58%, var(--paper));
+}
+
+:root[data-skin="oscilloscope"] .task-ticket .task-index {
+  border-radius: 2px;
+  border: 1px solid var(--osc-crt-border);
+  background: var(--osc-crt-bg);
+  color: var(--osc-crt-amber);
+  font-family: var(--osc-font-mono);
+  font-style: normal;
+  font-weight: 800;
+}
+
+:root[data-skin="oscilloscope"] .task-ticket.is-done .task-index {
+  border-color: var(--osc-crt-mint);
+  color: var(--osc-crt-mint);
+}
+
+:root[data-skin="oscilloscope"] .task-ticket.is-next .task-index {
+  border-color: var(--signal);
+  background: var(--signal);
+  color: var(--signal-ink);
+}
+
+:root[data-skin="oscilloscope"] .task-ticket .task-state {
+  border-radius: 2px;
+  border: 1px solid var(--osc-crt-border);
+  background: var(--osc-crt-bg);
+  color: var(--osc-crt-amber);
+  font-family: var(--osc-font-mono);
+  font-size: 11.5px;
+  font-weight: 750;
+  padding: 3px 8px;
+}
+
+:root[data-skin="oscilloscope"] .task-ticket.is-done .task-state {
+  border-color: var(--ok-text);
+  background: var(--ok-text);
+  color: var(--lit-ink);
+}
+
+:root[data-skin="oscilloscope"] .task-ticket.is-next .task-state {
+  border-color: var(--osc-crt-amber);
+  color: var(--osc-crt-amber);
+}
+
+:root[data-skin="oscilloscope"] .today-space-hint kbd {
+  border-radius: 2px;
+  border: 1.5px solid var(--osc-seam);
+  border-bottom-width: 3px;
+  background: var(--paper-2);
+  color: var(--ink-strong);
+  font-family: var(--osc-font-mono);
+}
+
+:root[data-skin="oscilloscope"] .study-panel.today-explore .command-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 6px 13px;
+  border-radius: 3px;
+  border: 2px solid var(--osc-seam);
+  border-bottom-width: 4px;
+  background: var(--paper-2);
+  color: var(--ink-strong);
+  font-family: var(--osc-font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 90ms var(--osc-snap), border-color 110ms ease, background-color 110ms ease;
+}
+
+:root[data-skin="oscilloscope"] .study-panel.today-explore .command-row a:hover {
+  border-color: var(--ink-strong);
+  background: var(--paper);
+}
+
+:root[data-skin="oscilloscope"] .study-panel.today-explore .command-row a:active {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+}
+
+/* ==========================================================================
+   10. Practice Bench (/practice/:id), Hardware Options & Lever Mistake Chips
+   ========================================================================== */
+
+:root[data-skin="oscilloscope"] .practice-topbar.rl-topbar {
+  border-bottom: 2px solid var(--osc-seam);
+  background: var(--paper);
+}
+
+:root[data-skin="oscilloscope"] .practice-progress.rl-progress,
+:root[data-skin="oscilloscope"] .rl-card-progress {
+  height: 7px;
+  border-radius: 2px;
+  background: var(--osc-crt-bg);
+  border: 1px solid var(--osc-crt-border);
+}
+
+:root[data-skin="oscilloscope"] .practice-progress.rl-progress span,
+:root[data-skin="oscilloscope"] .rl-card-progress span {
+  background: linear-gradient(90deg, var(--osc-crt-amber), var(--osc-crt-mint));
+}
+
+:root[data-skin="oscilloscope"] .question-index.rl-question-num {
+  border-radius: 2px;
+  border: 1.5px solid var(--osc-crt-border);
+  background: var(--osc-crt-bg);
+  color: var(--osc-crt-amber);
+  font-family: var(--osc-font-mono);
+  font-weight: 800;
+}
+
+:root[data-skin="oscilloscope"] .question-palette.rl-palette,
+:root[data-skin="oscilloscope"] .study-tools.rl-tools {
+  border-radius: 3px;
+  border: 2px solid var(--osc-seam);
+  background: var(--paper);
+}
+
+:root[data-skin="oscilloscope"] .palette-grid.rl-palette-grid button {
+  border-radius: 2px;
+  border: 1.5px solid var(--osc-seam);
+  border-bottom-width: 3px;
+  background: var(--paper-2);
+  color: var(--ink-strong);
+  font-family: var(--osc-font-mono);
+  font-weight: 750;
+}
+
+:root[data-skin="oscilloscope"] .palette-grid.rl-palette-grid button.done {
+  border-color: var(--ok-text);
+  background: var(--osc-olive-wash);
+  color: var(--ok-text);
+}
+
+:root[data-skin="oscilloscope"] .palette-grid.rl-palette-grid button.wrong {
+  border-color: var(--signal);
+  background: var(--osc-cadmium-wash);
+  color: var(--signal-text);
+}
+
+:root[data-skin="oscilloscope"] .palette-grid.rl-palette-grid button.current,
+:root[data-skin="oscilloscope"] .palette-grid.rl-palette-grid button.current.done,
+:root[data-skin="oscilloscope"] .palette-grid.rl-palette-grid button.current.wrong {
+  border-color: var(--osc-crt-amber);
+  background: var(--osc-crt-bg);
+  color: var(--osc-crt-amber);
+}
+
+/* Matte Question Panel + Chunky 4px-bottom Hardware Option Bank */
+:root[data-skin="oscilloscope"] .question-card.rl-card {
+  border-radius: 3px;
+  border: 2px solid var(--osc-seam);
+  background: var(--paper);
+}
+
+:root[data-skin="oscilloscope"] .rl-badges > span {
+  border-radius: 2px;
+  border: 1.5px solid var(--osc-seam);
+  background: var(--bone);
+  color: var(--ink-strong);
+  font-family: var(--osc-font-mono);
+  font-weight: 700;
+}
+
+:root[data-skin="oscilloscope"] .rl-badges > .rl-subject-badge {
+  border-color: var(--signal);
+  background: var(--signal);
+  color: var(--signal-ink);
+}
+
+:root[data-skin="oscilloscope"] .rl-badges > .rl-subject-badge .subject-shape,
+:root[data-skin="oscilloscope"] .rl-badges > .rl-subject-badge span {
+  color: var(--signal-ink);
+  fill: currentColor;
+  background: transparent;
+  border: 0;
+}
+
+:root[data-skin="oscilloscope"] .option-list.rl-options > button.rl-option {
+  border-radius: 3px;
+  border: 2px solid var(--osc-seam);
+  border-bottom-width: 5px;
+  background: var(--bone);
+  color: var(--ink-strong);
+  transition: transform 90ms var(--osc-snap), border-color 110ms ease, background-color 110ms ease;
+}
+
+:root[data-skin="oscilloscope"] .option-list.rl-options > button.rl-option:hover:not(:disabled) {
+  border-color: var(--ink-strong);
+  background: var(--paper);
+}
+
+:root[data-skin="oscilloscope"] .option-list.rl-options > button.rl-option:active:not(:disabled) {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+}
+
+:root[data-skin="oscilloscope"] .option-list.rl-options > button.rl-option > .rl-option-key {
+  border-radius: 2px;
+  border: 1.5px solid var(--osc-seam);
+  background: var(--paper-2);
+  color: var(--ink-strong);
+  font-family: var(--osc-font-mono);
+  font-weight: 800;
+}
+
+:root[data-skin="oscilloscope"] .option-list.rl-options > button.rl-option.selected {
+  border-color: var(--signal);
+  background: var(--osc-cadmium-wash);
+}
+
+:root[data-skin="oscilloscope"] .option-list.rl-options > button.rl-option.selected > .rl-option-key {
+  border-color: var(--signal);
+  background: var(--signal);
+  color: var(--signal-ink);
+}
+
+:root[data-skin="oscilloscope"] .option-list.rl-options > button.rl-option.correct {
+  border-color: var(--ok-text);
+  background: var(--osc-olive-wash);
+}
+
+:root[data-skin="oscilloscope"] .option-list.rl-options > button.rl-option.correct > .rl-option-key {
+  border-color: var(--ok-text);
+  background: var(--ok-text);
+  color: var(--lit-ink);
+}
+
+:root[data-skin="oscilloscope"] .option-list.rl-options > button.rl-option.incorrect {
+  border-color: var(--signal);
+  background: var(--osc-cadmium-wash);
+}
+
+:root[data-skin="oscilloscope"] .option-list.rl-options > button.rl-option.incorrect > .rl-option-key {
+  border-color: var(--signal);
+  background: var(--signal);
+  color: var(--signal-ink);
+}
+
+/* Diagnostic Feedback Console (Matte surface for clear long-form analysis) */
+:root[data-skin="oscilloscope"] .answer-panel.rl-answer-panel {
+  border-radius: 3px;
+  border: 2px solid var(--osc-seam);
+  border-left-width: 4px;
+  background: var(--paper);
+}
+
+:root[data-skin="oscilloscope"] .answer-panel.rl-answer-panel.is-correction,
+:root[data-skin="oscilloscope"] .answer-panel.rl-answer-panel.is-wrong,
+:root[data-skin="oscilloscope"] .answer-panel.rl-answer-panel:has(.incorrect-text) {
+  border-left-color: var(--signal);
+  background: color-mix(in srgb, var(--osc-cadmium-wash) 35%, var(--paper));
+}
+
+:root[data-skin="oscilloscope"] .answer-panel.rl-answer-panel.is-correct,
+:root[data-skin="oscilloscope"] .answer-panel.rl-answer-panel:has(.correct-text) {
+  border-left-color: var(--ok-text);
+  background: color-mix(in srgb, var(--osc-olive-wash) 38%, var(--paper));
+}
+
+:root[data-skin="oscilloscope"] .rl-correction-kicker {
+  border-radius: 2px;
+  border-color: var(--signal);
+  background: var(--signal);
+  color: var(--signal-ink);
+  font-family: var(--osc-font-mono);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+:root[data-skin="oscilloscope"] .rl-compare-item.is-picked .rl-compare-key {
+  background: var(--signal);
+  color: var(--signal-ink);
+  border-radius: 2px;
+}
+
+:root[data-skin="oscilloscope"] .rl-compare-item.is-answer .rl-compare-key {
+  background: var(--ok-text);
+  color: var(--lit-ink);
+  border-radius: 2px;
+}
+
+/* Mistake Reason Hardware Lever Chips */
+:root[data-skin="oscilloscope"] .rl-mistake-panel {
+  border-radius: 3px;
+  border: 1.5px solid var(--osc-seam);
+  background: var(--bone);
+}
+
+:root[data-skin="oscilloscope"] .rl-mistake-chip,
+:root[data-skin="oscilloscope"] .diagnostic-mistake-group button.diagnostic-reason-chip {
+  border-radius: 2px;
+  border: 1.5px solid var(--osc-seam);
+  border-bottom-width: 3px;
+  background: var(--paper);
+  color: var(--ink-strong);
+  font-family: var(--osc-font-mono);
+  font-weight: 700;
+}
+
+:root[data-skin="oscilloscope"] .rl-mistake-chip:hover:not(:disabled):not(.is-active),
+:root[data-skin="oscilloscope"] .diagnostic-mistake-group button.diagnostic-reason-chip:hover:not([aria-pressed="true"]) {
+  border-color: var(--ink-strong);
+}
+
+:root[data-skin="oscilloscope"] .rl-mistake-chip.is-active,
+:root[data-skin="oscilloscope"] .diagnostic-mistake-group button.diagnostic-reason-chip[aria-pressed="true"] {
+  border-color: var(--ink-strong);
+  background: var(--signal);
+  color: var(--signal-ink);
+}
+
+/* Concept Bridge & Promotion Badges */
+:root[data-skin="oscilloscope"] .rl-concept-bridge {
+  border-radius: 3px;
+  border: 1.5px solid var(--osc-seam);
+  background: var(--paper);
+}
+
+:root[data-skin="oscilloscope"] .rl-concept-bridge.is-promoted {
+  border-color: var(--ok-text);
+}
+
+:root[data-skin="oscilloscope"] .rl-concept-tab {
+  border-radius: 2px;
+  border: 1.5px solid var(--osc-seam);
+  background: var(--paper-2);
+  font-family: var(--osc-font-mono);
+}
+
+:root[data-skin="oscilloscope"] .rl-concept-tab.is-active {
+  border-color: var(--osc-crt-amber);
+  background: var(--osc-crt-bg);
+  color: var(--osc-crt-amber);
+}
+
+:root[data-skin="oscilloscope"] .concept-promotion-badge {
+  border-radius: 2px;
+  border: 1px solid var(--osc-crt-mint);
+  background: rgba(61, 240, 148, 0.14);
+  color: var(--ok-text);
+  font-family: var(--osc-font-mono);
+}
+
+:root[data-skin="oscilloscope"] .osc-band-crt .concept-promotion-badge {
+  color: var(--osc-crt-mint);
+}
+
+:root[data-skin="oscilloscope"] .source-modal.rl-source-modal {
+  border-radius: 4px;
+  border: 2px solid var(--osc-seam);
+  background: var(--paper);
+}
+
+:root[data-skin="oscilloscope"] .source-modal-header.rl-source-modal-header {
+  background: var(--osc-crt-bg);
+  color: var(--osc-crt-text);
+  border-bottom: 2px solid var(--osc-seam);
+}
+
+/* ==========================================================================
+   11. Card Review (/review & /review/cards/:roundId)
+   ========================================================================== */
+
+:root[data-skin="oscilloscope"] .study-panel.flashcard.rl-flashcard {
+  border-radius: 3px;
+  border: 2px solid var(--osc-seam);
+  border-top: 4px solid var(--osc-crt-bg);
+  background: var(--paper);
+}
+
+:root[data-skin="oscilloscope"] .rl-card-phase {
+  border-radius: 2px;
+  border: 1px solid var(--osc-crt-border);
+  background: var(--osc-crt-bg);
+  color: var(--osc-crt-amber);
+  font-family: var(--osc-font-mono);
+  font-weight: 750;
+}
+
+:root[data-skin="oscilloscope"] .rl-card-phase.is-revealed {
+  border-color: var(--osc-crt-mint);
+  color: var(--osc-crt-mint);
+}
+
+:root[data-skin="oscilloscope"] .rl-keycap {
+  border-radius: 3px;
+  border: 2px solid var(--osc-seam);
+  border-bottom-width: 5px;
+  background: var(--paper-2);
+  color: var(--ink-strong);
+  font-family: var(--osc-font-mono);
+  font-weight: 750;
+  transition: transform 90ms var(--osc-snap), border-color 110ms ease, background-color 110ms ease;
+}
+
+:root[data-skin="oscilloscope"] .rl-keycap:active:not(:disabled) {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+}
+
+:root[data-skin="oscilloscope"] .rl-rating-again {
+  border-color: var(--signal);
+  background: var(--osc-cadmium-wash);
+  color: var(--signal-text);
+}
+
+:root[data-skin="oscilloscope"] .rl-rating-fuzzy {
+  border-color: var(--warn-text);
+  background: var(--osc-amber-wash);
+  color: var(--warn-text);
+}
+
+:root[data-skin="oscilloscope"] .rl-rating-good {
+  border-color: var(--ok-text);
+  background: var(--osc-olive-wash);
+  color: var(--ok-text);
+}
+
+:root[data-skin="oscilloscope"] .rl-kbd {
+  border-radius: 2px;
+  border: 1px solid var(--osc-crt-border);
+  background: var(--osc-crt-bg);
+  color: var(--osc-crt-amber);
+  font-family: var(--osc-font-mono);
+}
+
+/* ==========================================================================
+   12. Knowledge Page (/knowledge) — CRT Vector Scope & Logic Register
+   ========================================================================== */
+
+:root[data-skin="oscilloscope"] .sec-header,
+:root[data-skin="oscilloscope"] .knowledge-page .today-hero,
+:root[data-skin="oscilloscope"] .mock-overview-page .mock-page-header,
+:root[data-skin="oscilloscope"] .rl-card-header,
+:root[data-skin="oscilloscope"] .lab-exhibit-header {
+  padding: 18px 20px;
+  border: 2px solid var(--osc-seam);
+  border-left: 5px solid var(--signal);
+  border-radius: 3px;
+  background: var(--paper);
+}
+
+:root[data-skin="oscilloscope"] .knowledge-page .register-cells {
+  padding: 10px;
+  border-radius: 2px;
+  border: 1.5px solid var(--osc-crt-border);
+  background: var(--osc-crt-bg);
+}
+
+:root[data-skin="oscilloscope"] .bit,
+:root[data-skin="oscilloscope"] .rl-concept-bit {
+  border-radius: 2px;
+  border: 1.5px solid rgba(255, 243, 214, 0.24);
+  background: #1B1811;
+}
+
+:root[data-skin="oscilloscope"] .bit.is-practicing,
+:root[data-skin="oscilloscope"] .rl-concept-bit.is-practicing {
+  border-style: dashed;
+  border-color: var(--osc-crt-coral);
+  background: rgba(255, 127, 92, 0.2);
+}
+
+:root[data-skin="oscilloscope"] .bit.is-consolidating,
+:root[data-skin="oscilloscope"] .rl-concept-bit.is-consolidating {
+  border-color: var(--osc-crt-amber);
+  background: linear-gradient(to top, var(--osc-crt-amber) 0%, var(--osc-crt-amber) 50%, #1B1811 50%, #1B1811 100%);
+}
+
+:root[data-skin="oscilloscope"] .bit.is-stable,
+:root[data-skin="oscilloscope"] .rl-concept-bit.is-stable {
+  border-color: var(--osc-crt-mint);
+  background: var(--osc-crt-mint);
+}
+
+:root[data-skin="oscilloscope"] .bit.is-today {
+  box-shadow: 0 0 0 1.5px var(--osc-crt-amber);
+}
+
+:root[data-skin="oscilloscope"] .knowledge-page .register-cells .bit[aria-current="true"] {
+  box-shadow: 0 0 0 2px var(--osc-crt-text);
+}
+
+:root[data-skin="oscilloscope"] .register-meter {
+  border-radius: 2px;
+  background: var(--osc-crt-bg);
+  border: 1px solid var(--osc-crt-border);
+}
+
+:root[data-skin="oscilloscope"] .register-meter .is-stable {
+  background: var(--osc-crt-mint);
+}
+
+:root[data-skin="oscilloscope"] .register-meter .is-consolidating {
+  background: var(--osc-crt-amber);
+}
+
+:root[data-skin="oscilloscope"] .register-meter .is-practicing {
+  background: var(--osc-crt-coral);
+}
+
+/* Always-Dark Recessed CRT Oscilloscope Graph Panel */
+:root[data-skin="oscilloscope"] .knowledge-graph-panel {
+  border: 3px solid var(--osc-seam);
+  border-radius: 4px;
+  background: var(--osc-crt-bg);
+  color: var(--osc-crt-text);
+  box-shadow: inset 0 0 26px rgba(0, 0, 0, 0.6);
+}
+
+:root[data-skin="oscilloscope"] .knowledge-graph-panel .section-heading h2 {
+  font-family: var(--osc-font-cond);
+  color: var(--osc-crt-amber);
+  letter-spacing: 0.04em;
+}
+
+:root[data-skin="oscilloscope"] .knowledge-graph-panel .eyebrow,
+:root[data-skin="oscilloscope"] .knowledge-graph-panel .knowledge-graph-legend {
+  color: var(--osc-crt-dim);
+}
+
+:root[data-skin="oscilloscope"] .knowledge-graph-panel .knowledge-root-command {
+  border: 1.5px solid var(--osc-crt-amber);
+  border-radius: 2px;
+  background: rgba(255, 184, 46, 0.12);
+  color: var(--osc-crt-amber);
+  font-family: var(--osc-font-mono);
+}
+
+:root[data-skin="oscilloscope"] .knowledge-graph-panel .knowledge-root-command:hover:not(:disabled),
+:root[data-skin="oscilloscope"] .knowledge-graph-panel .knowledge-root-command[aria-pressed="true"] {
+  background: var(--osc-crt-amber);
+  color: #160F02;
+}
+
+:root[data-skin="oscilloscope"] .knowledge-graph-canvas {
+  border-radius: 2px;
+  border: 1.5px solid var(--osc-crt-border);
+  background-color: #0B0A07;
+  background-image:
+    linear-gradient(to right, rgba(255, 184, 46, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 184, 46, 0.08) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+/* ==========================================================================
+   13. Questions, Wrong, Stats, Mock, Settings, Documents & Auth
+   ========================================================================== */
+
+:root[data-skin="oscilloscope"] .question-list.sec-q-list .question-row {
+  border-bottom-color: var(--osc-hairline);
+}
+
+:root[data-skin="oscilloscope"] .question-list.sec-q-list .question-number {
+  border-radius: 2px;
+  border: 1.5px solid var(--osc-crt-border);
+  background: var(--osc-crt-bg);
+  color: var(--osc-crt-amber);
+  font-family: var(--osc-font-mono);
+}
+
+:root[data-skin="oscilloscope"] .question-list.sec-q-list .question-number:hover:not(:disabled) {
+  border-color: var(--signal);
+  background: var(--signal);
+  color: var(--signal-ink);
+}
+
+:root[data-skin="oscilloscope"] .question-list.sec-q-list .subject-tag.sec-subject-chip {
+  border-radius: 2px;
+  border-color: var(--osc-seam);
+  background: var(--paper-2);
+  font-family: var(--osc-font-mono);
+}
+
+:root[data-skin="oscilloscope"] .question-list.sec-q-list .mastery-chip {
+  border-radius: 2px;
+  font-family: var(--osc-font-mono);
+}
+
+:root[data-skin="oscilloscope"] .mastery-chip.mastery-mastered {
+  border-color: var(--ok-text);
+  background: var(--osc-olive-wash);
+  color: var(--ok-text);
+}
+
+:root[data-skin="oscilloscope"] .mastery-chip.mastery-learning {
+  border-color: var(--signal);
+  background: var(--osc-cadmium-wash);
+  color: var(--signal-text);
+}
+
+:root[data-skin="oscilloscope"] .mastery-chip.mastery-familiar {
+  border-color: var(--warn-text);
+  background: var(--osc-amber-wash);
+  color: var(--warn-text);
+}
+
+/* Stats Heatmap on Dark Phosphor Tray */
+:root[data-skin="oscilloscope"] .activity-section .heatmap {
+  padding: 12px;
+  border-radius: 3px;
+  border: 2px solid var(--osc-seam);
+  background: var(--osc-crt-bg);
+}
+
+:root[data-skin="oscilloscope"] .heatmap span,
+:root[data-skin="oscilloscope"] .heatmap-legend i {
+  border-radius: 2px;
+}
+
+:root[data-skin="oscilloscope"] .heatmap span.level-0,
+:root[data-skin="oscilloscope"] .heatmap-legend i.level-0 {
+  background: var(--osc-heat-0);
+}
+
+:root[data-skin="oscilloscope"] .heatmap span.level-1,
+:root[data-skin="oscilloscope"] .heatmap-legend i.level-1 {
+  background: var(--osc-heat-1);
+}
+
+:root[data-skin="oscilloscope"] .heatmap span.level-2,
+:root[data-skin="oscilloscope"] .heatmap-legend i.level-2 {
+  background: var(--osc-heat-2);
+}
+
+:root[data-skin="oscilloscope"] .heatmap span.level-3,
+:root[data-skin="oscilloscope"] .heatmap-legend i.level-3 {
+  background: var(--osc-heat-3);
+}
+
+:root[data-skin="oscilloscope"] .heatmap span.level-4,
+:root[data-skin="oscilloscope"] .heatmap-legend i.level-4 {
+  background: var(--osc-heat-4);
+}
+
+/* Mock Exam Chronometer Display */
+:root[data-skin="oscilloscope"] .mock-exam-topbar.rl-topbar .mock-topbar-meta .mock-timer {
+  border-radius: 2px;
+  border: 1.5px solid var(--osc-crt-amber);
+  background: var(--osc-crt-bg);
+  color: var(--osc-crt-amber);
+  font-family: var(--osc-font-mono);
+  font-weight: 800;
+}
+
+/* Settings Skin Picker — clean multi-button hardware bank */
+:root[data-skin="oscilloscope"] .settings-page .sec-skin-picker {
+  display: flex;
+  flex-wrap: wrap;
+  max-width: 100%;
+  overflow: visible;
+  border: 0;
+  background: transparent;
+  gap: 6px;
+}
+
+:root[data-skin="oscilloscope"] .settings-page .sec-skin-picker button {
+  border: 2px solid var(--osc-seam);
+  border-bottom-width: 4px;
+  border-radius: 3px;
+  background: var(--paper-2);
+  color: var(--ink-strong);
+  padding: 6px 12px;
+}
+
+:root[data-skin="oscilloscope"] .settings-page .sec-skin-picker button:hover:not(.active) {
+  border-color: var(--ink-strong);
+  background: var(--paper);
+}
+
+:root[data-skin="oscilloscope"] .settings-page .sec-skin-picker button.active {
+  border-color: var(--osc-crt-amber);
+  border-bottom-width: 3px;
+  background: var(--osc-crt-bg);
+  color: var(--osc-crt-amber);
+  box-shadow: inset 0 -2px 0 var(--osc-crt-amber);
+}
+
+/* ==========================================================================
+   14. Lab Exhibit Outer Workbench (/lab/* — Dark .lab-exhibit-canvas Untouched)
+   ========================================================================== */
+
+:root[data-skin="oscilloscope"] .lab-exhibit-return-bar {
+  border-radius: 3px;
+  border: 2px solid var(--osc-seam);
+  border-left: 4px solid var(--signal);
+  background: var(--paper);
+}
+
+:root[data-skin="oscilloscope"] .lab-exhibit-return-btn {
+  border-radius: 3px;
+  border: 1.5px solid var(--osc-crt-amber);
+  background: var(--osc-crt-bg);
+  color: var(--osc-crt-amber);
+  font-family: var(--osc-font-mono);
+}
+
+:root[data-skin="oscilloscope"] .lab-exhibit-page .lab-section-nav {
+  border-top: 3px solid var(--ink-strong);
+  border-bottom: 3px solid var(--osc-seam);
+  border-radius: 3px;
+}
+
+:root[data-skin="oscilloscope"] .lab-exhibit-page .lab-section-nav a.active,
+:root[data-skin="oscilloscope"] .lab-exhibit-page .lab-tabs button.active,
+:root[data-skin="oscilloscope"] .lab-exhibit-page .lab-tabs a.active {
+  background: var(--osc-crt-bg);
+  color: var(--osc-crt-amber);
+  box-shadow: inset 0 -3px 0 var(--osc-crt-amber);
+}
+
+:root[data-skin="oscilloscope"] .lab-exhibit-page .lab-section-nav a.active small {
+  color: var(--osc-crt-dim);
+}
+
+:root[data-skin="oscilloscope"] .lab-exhibit-notice {
+  border-radius: 3px;
+  border: 2px solid var(--warn-text);
+  border-left-width: 4px;
+  background: color-mix(in srgb, var(--osc-amber-wash) 45%, var(--paper));
+}
+
+:root[data-skin="oscilloscope"] .lab-exhibit-answer-chip {
+  border-radius: 2px;
+  border: 1.5px solid var(--osc-crt-amber);
+  background: var(--osc-crt-bg);
+  color: var(--osc-crt-amber);
+  font-family: var(--osc-font-mono);
+}
+
+:root[data-skin="oscilloscope"] .lab-exhibit-header .lab-exhibit-keycap:not(:disabled),
+:root[data-skin="oscilloscope"] .lab-exhibit-notice .lab-exhibit-keycap:not(:disabled),
+:root[data-skin="oscilloscope"] .lab-exhibit-controls .lab-exhibit-keycap:not(:disabled),
+:root[data-skin="oscilloscope"] .lab-exhibit-footer .lab-exhibit-keycap:not(:disabled),
+:root[data-skin="oscilloscope"] .lab-exhibit-steps .step-controls .icon-command:not(:disabled) {
+  border-radius: 3px;
+  border: 2px solid var(--osc-seam);
+  border-bottom-width: 4px;
+  background: var(--paper-2);
+  color: var(--ink-strong);
+  font-family: var(--osc-font-mono);
+}
+
+:root[data-skin="oscilloscope"] .rollout-options .lab-exhibit-keycap[aria-pressed="true"],
+:root[data-skin="oscilloscope"] .rollout-options .lab-exhibit-keycap[aria-pressed="true"]:hover,
+:root[data-skin="oscilloscope"] .lab-exhibit-controls .segmented-control button.active,
+:root[data-skin="oscilloscope"] .pipeline-mode-shell .segmented-control button.active {
+  border-color: var(--osc-crt-amber);
+  background: var(--osc-crt-bg);
+  color: var(--osc-crt-amber);
+}
+
+:root[data-skin="oscilloscope"] .lab-exhibit-steps .step-list li.current {
+  border-color: var(--signal);
+  border-left: 4px solid var(--signal);
+  background: color-mix(in srgb, var(--osc-cadmium-wash) 42%, var(--paper));
+}
+
+:root[data-skin="oscilloscope"] .lab-exhibit-footer .lab-exhibit-table-card,
+:root[data-skin="oscilloscope"] .lab-exhibit-footer .pipeline-event-panel,
+:root[data-skin="oscilloscope"] .lab-exhibit-footer .pipeline-state-panel,
+:root[data-skin="oscilloscope"] .lab-exhibit-footer .lab-exhibit-note-card {
+  border-radius: 3px;
+  border: 2px solid var(--osc-seam);
+}
+
+/* ==========================================================================
+   15. Oscilloscope Micro-Animations & Reduced-Motion Guard
+   ========================================================================== */
+
+@keyframes osc-phosphor-lock {
+  0% {
+    box-shadow: 0 0 0 0 rgba(61, 240, 148, 0.7);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(61, 240, 148, 0.25);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(61, 240, 148, 0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-skin="oscilloscope"] .task-ticket.is-just-done {
+    animation: osc-phosphor-lock 780ms ease-out 1;
+  }
+
+  :root[data-skin="oscilloscope"] .concept-light-mark.is-concept-lit {
+    animation: osc-phosphor-lock 850ms ease-out 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-skin="oscilloscope"] *,
+  :root[data-skin="oscilloscope"] *::before,
+  :root[data-skin="oscilloscope"] *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  :root[data-skin="oscilloscope"] .osc-knob-needle {
+    transition: none !important;
+  }
+
+  :root[data-skin="oscilloscope"] .osc-trig-btn:active,
+  :root[data-skin="oscilloscope"] .topnav .keycap:active,
+  :root[data-skin="oscilloscope"] .primary-command:active,
+  :root[data-skin="oscilloscope"] .secondary-command:active,
+  :root[data-skin="oscilloscope"] .option-list.rl-options > button.rl-option:active {
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* ==========================================================================
+   16. Responsive Breakpoints (<= 1079px & <= 760px / 390px)
+   ========================================================================== */
+
+@media (max-width: 1079px) {
+  :root[data-skin="oscilloscope"] .osc-hud-main {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+  }
+
+  :root[data-skin="oscilloscope"] .osc-hud-actions {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+  }
+
+  :root[data-skin="oscilloscope"] .osc-analyzer-deck {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  :root[data-skin="oscilloscope"] .osc-rotary-bay {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-around;
+  }
+
+  :root[data-skin="oscilloscope"] .osc-band-keys {
+    max-width: 240px;
+  }
+}
+
+@media (max-width: 760px) {
+  :root[data-skin="oscilloscope"] .page.today-page.is-oscilloscope {
+    padding: 14px 12px 32px;
+  }
+
+  :root[data-skin="oscilloscope"] .osc-crt-hood {
+    padding: 14px 12px 14px;
+  }
+
+  :root[data-skin="oscilloscope"] .osc-hood-date {
+    width: 100%;
+    font-size: 11px;
+  }
+
+  :root[data-skin="oscilloscope"] .osc-hud-main {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  :root[data-skin="oscilloscope"] .osc-nixie {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 8px 12px;
+  }
+
+  :root[data-skin="oscilloscope"] .osc-nixie-tube {
+    font-size: 48px;
+  }
+
+  :root[data-skin="oscilloscope"] .osc-nixie-meta {
+    width: auto;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+  }
+
+  :root[data-skin="oscilloscope"] .osc-hud-actions {
+    width: 100%;
+  }
+
+  :root[data-skin="oscilloscope"] .osc-trig-btn {
+    width: 100%;
+    white-space: normal;
+  }
+
+  :root[data-skin="oscilloscope"] .osc-rotary-bay {
+    flex-direction: column;
+    padding: 14px 12px;
+  }
+
+  :root[data-skin="oscilloscope"] .osc-band-keys {
+    max-width: none;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  :root[data-skin="oscilloscope"] .osc-band-key {
+    flex-direction: column;
+    padding: 5px 4px;
+    gap: 1px;
+  }
+
+  :root[data-skin="oscilloscope"] .osc-band-crt {
+    padding: 14px 12px;
+  }
+
+  :root[data-skin="oscilloscope"] .osc-band-overview {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  :root[data-skin="oscilloscope"] .osc-pad-grid {
+    grid-template-columns: repeat(auto-fill, minmax(19px, 1fr));
+    gap: 5px;
+    padding: 8px;
+  }
+
+  :root[data-skin="oscilloscope"] .almanac-bead {
+    height: 20px;
+  }
+
+  :root[data-skin="oscilloscope"] .weekly-strip {
+    padding: 12px;
+  }
+
+  :root[data-skin="oscilloscope"] .weekly-days {
+    gap: 5px;
+  }
+
+  :root[data-skin="oscilloscope"] .weekly-day {
+    min-height: 52px;
+    padding: 6px 2px;
+  }
+
+  :root[data-skin="oscilloscope"] .weekly-day-led {
+    width: 16px;
+  }
+
+  :root[data-skin="oscilloscope"] .weekly-day-date {
+    display: none;
+  }
+
+  :root[data-skin="oscilloscope"] .task-board.task-board--broadsheet {
+    padding: 14px 12px;
+  }
+
+  :root[data-skin="oscilloscope"] .shell-v2 .mobile-nav {
+    border-top: 2px solid var(--osc-seam);
+    background: var(--paper);
+  }
+
+  :root[data-skin="oscilloscope"] .shell-v2 .mobile-nav a.active {
+    color: var(--signal-text);
+    background: var(--osc-cadmium-wash);
+    box-shadow: inset 0 3px 0 var(--signal);
+  }
+
+  :root[data-skin="oscilloscope"] .settings-page .backup-band .segmented-control {
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+    overflow: visible;
+  }
+
+  :root[data-skin="oscilloscope"] .settings-page .backup-band .segmented-control button {
+    flex: 1 1 auto;
+  }
+
+  :root[data-skin="oscilloscope"] .settings-page .sec-skin-picker button {
+    flex: 1 1 calc(50% - 6px);
+    min-width: 112px;
+    text-align: center;
+    justify-content: center;
+  }
+}

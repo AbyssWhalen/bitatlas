@@ -65,6 +65,7 @@ describe('SettingsPage content and backup imports', () => {
     const almanac = picker.getByRole('button', { name: '朱墨算经', pressed: false });
     const splitflap = picker.getByRole('button', { name: '翻页时刻台', pressed: false });
     const observatory = picker.getByRole('button', { name: '子夜天文台', pressed: false });
+    const oscilloscope = picker.getByRole('button', { name: '琥珀示波台', pressed: false });
     fireEvent.click(almanac);
     await waitFor(() => expect(almanac).toHaveAttribute('aria-pressed', 'true'));
     expect(classic).toHaveAttribute('aria-pressed', 'false');
@@ -77,6 +78,10 @@ describe('SettingsPage content and backup imports', () => {
     fireEvent.click(observatory);
     await waitFor(() => expect(observatory).toHaveAttribute('aria-pressed', 'true'));
     expect(window.localStorage.getItem(SKIN_STORAGE_KEY)).toBe('observatory');
+
+    fireEvent.click(oscilloscope);
+    await waitFor(() => expect(oscilloscope).toHaveAttribute('aria-pressed', 'true'));
+    expect(window.localStorage.getItem(SKIN_STORAGE_KEY)).toBe('oscilloscope');
 
     document.documentElement.dataset.skin = 'classic';
     await waitFor(() => expect(classic).toHaveAttribute('aria-pressed', 'true'));

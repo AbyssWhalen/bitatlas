@@ -90,8 +90,30 @@ const OBSERVATORY_CHART = {
   line: '#445578',
 } as const;
 
+/*
+ * Amber Oscilloscope Tektronix P3 phosphor CRT vector palette:
+ * deep obsidian glass, chamfered cut-rectangle logic probe pads, P3 amber consolidation/prerequisite
+ * traces, cadmium coral oscillating/descendant signals, and P31 mint stable lock nodes.
+ */
+const OSCILLOSCOPE_CRT = {
+  ink: '#EFE2C6',
+  inkStrong: '#FFF5DE',
+  muted: '#A89774',
+  paper: '#13110B',
+  paper2: '#1B180F',
+  off: '#16140E',
+  amber: '#FFB82E',
+  amberBright: '#FFC84D',
+  amberMuted: '#B88424',
+  coral: '#FF7F5C',
+  coralWash: '#351810',
+  mint: '#3DF094',
+  line: '#584729',
+} as const;
+
 const GRAPH_FONT = '"PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", system-ui, sans-serif';
 const ALMANAC_GRAPH_SERIF = '"Noto Serif SC", "Source Han Serif SC", "Songti SC", "STZhongsong", Georgia, serif';
+const OSCILLOSCOPE_GRAPH_MONO = '"Cascadia Mono", "JetBrains Mono", "Bahnschrift", Consolas, "Microsoft YaHei UI", monospace';
 
 /*
  * Cytoscape sizes labels in graph units, so fitting a large subject would shrink them below
@@ -469,6 +491,131 @@ function buildGraphStyles(skin: Skin, getZoom: () => number): StylesheetStyle[] 
           width: 2.2,
           'line-color': OBSERVATORY_CHART.crimson,
           'target-arrow-color': OBSERVATORY_CHART.crimson,
+          'z-index': 7,
+        },
+      },
+    ];
+  }
+
+  if (skin === 'oscilloscope') {
+    return [
+      {
+        selector: 'node',
+        style: {
+          width: 28,
+          height: 28,
+          shape: 'cut-rectangle',
+          'background-color': OSCILLOSCOPE_CRT.off,
+          'border-color': OSCILLOSCOPE_CRT.muted,
+          'border-width': 1.5,
+          color: OSCILLOSCOPE_CRT.ink,
+          label: 'data(label)',
+          'font-family': OSCILLOSCOPE_GRAPH_MONO,
+          'font-size': () => LABEL_PX / Math.min(1, getZoom()),
+          'font-weight': 650,
+          'text-valign': 'bottom',
+          'text-margin-y': 5,
+          'text-wrap': 'wrap',
+          'text-max-width': '96px',
+        },
+      },
+      {
+        selector: 'node[state = "practicing"]',
+        style: {
+          'background-color': OSCILLOSCOPE_CRT.coralWash,
+          'border-color': OSCILLOSCOPE_CRT.coral,
+          'border-width': 2,
+          'border-style': 'dashed',
+        },
+      },
+      {
+        selector: 'node[state = "consolidating"]',
+        style: {
+          'border-color': OSCILLOSCOPE_CRT.amber,
+          'border-width': 2,
+          'background-fill': 'linear-gradient',
+          'background-gradient-direction': 'to-top',
+          'background-gradient-stop-colors': [OSCILLOSCOPE_CRT.amber, OSCILLOSCOPE_CRT.amber, OSCILLOSCOPE_CRT.paper, OSCILLOSCOPE_CRT.paper],
+          'background-gradient-stop-positions': ['0%', '50%', '50%', '100%'],
+        },
+      },
+      {
+        selector: 'node[state = "stable"]',
+        style: {
+          'background-color': OSCILLOSCOPE_CRT.mint,
+          'border-color': OSCILLOSCOPE_CRT.inkStrong,
+          'border-width': 1.75,
+        },
+      },
+      {
+        selector: 'node[kind = "group"]',
+        style: {
+          width: 42,
+          height: 26,
+          shape: 'hexagon',
+          'background-color': OSCILLOSCOPE_CRT.paper2,
+          'border-color': OSCILLOSCOPE_CRT.amberMuted,
+          'border-width': 1.6,
+          color: OSCILLOSCOPE_CRT.amberBright,
+        },
+      },
+      {
+        selector: 'node[kind = "root"]',
+        style: {
+          width: 'label',
+          height: 40,
+          shape: 'cut-rectangle',
+          'padding-left': '18px',
+          'padding-right': '18px',
+          'background-color': OSCILLOSCOPE_CRT.paper2,
+          'border-color': OSCILLOSCOPE_CRT.amber,
+          'border-width': 2.4,
+          color: OSCILLOSCOPE_CRT.inkStrong,
+          'font-family': OSCILLOSCOPE_GRAPH_MONO,
+          'font-size': () => ROOT_LABEL_PX / Math.min(1, getZoom()),
+          'font-weight': 750,
+          'text-valign': 'center',
+          'text-margin-y': 0,
+          'text-max-width': '200px',
+        },
+      },
+      {
+        selector: 'node:selected',
+        style: {
+          'border-color': OSCILLOSCOPE_CRT.amberBright,
+          'border-width': 3,
+          'border-style': 'solid',
+          'underlay-color': OSCILLOSCOPE_CRT.amber,
+          'underlay-opacity': 0.28,
+          'underlay-padding': 8,
+        },
+      },
+      {
+        selector: 'edge',
+        style: {
+          width: 1.25,
+          'line-color': OSCILLOSCOPE_CRT.line,
+          'target-arrow-color': OSCILLOSCOPE_CRT.amberMuted,
+          'target-arrow-shape': 'triangle',
+          'arrow-scale': 0.76,
+          'curve-style': 'bezier',
+        },
+      },
+      {
+        selector: 'edge.is-ancestor-edge',
+        style: {
+          width: 2.3,
+          'line-color': OSCILLOSCOPE_CRT.amber,
+          'target-arrow-color': OSCILLOSCOPE_CRT.amber,
+          'z-index': 6,
+        },
+      },
+      {
+        selector: 'edge.is-descendant-edge',
+        style: {
+          width: 2.3,
+          'line-color': OSCILLOSCOPE_CRT.coral,
+          'target-arrow-color': OSCILLOSCOPE_CRT.coral,
           'z-index': 7,
         },
       },

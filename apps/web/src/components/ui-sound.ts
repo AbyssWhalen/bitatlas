@@ -151,6 +151,27 @@ export function playSkinSound(kind: UiSoundKind, skin: Skin = currentSkin()): vo
       return;
     }
 
+    if (skin === 'oscilloscope') {
+      // Tektronix rotary detent click, phosphor trigger chirp, and PLL lock pips.
+      if (kind === 'flip') {
+        scheduleTone(ctx, now, 0.026, 'square', 480, 160, 0.042);
+        scheduleTone(ctx, now + 0.018, 0.034, 'triangle', 720, 540, 0.036);
+      } else if (kind === 'ignite') {
+        scheduleTone(ctx, now, 0.048, 'sawtooth', 380, 880, 0.032);
+        scheduleTone(ctx, now + 0.036, 0.072, 'sine', 960, 1040, 0.042);
+      } else if (kind === 'complete') {
+        scheduleTone(ctx, now, 0.046, 'sine', 660, 680, 0.044);
+        scheduleTone(ctx, now + 0.052, 0.088, 'sine', 990, 1020, 0.046);
+      } else if (kind === 'stamp') {
+        scheduleTone(ctx, now, 0.038, 'square', 360, 150, 0.042);
+      } else if (kind === 'wrong') {
+        scheduleTone(ctx, now, 0.085, 'sawtooth', 175, 118, 0.042);
+      } else {
+        scheduleTone(ctx, now, 0.032, 'triangle', 580, 420, 0.04);
+      }
+      return;
+    }
+
     if (skin === 'almanac') {
       // Warm muffled woodblock / cinnabar seal press.
       if (kind === 'complete' || kind === 'stamp') {

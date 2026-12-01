@@ -31,3 +31,17 @@
 @import "./styles/skins/almanac.css";
 @import "./styles/skins/splitflap.css";
 @import "./styles/skins/observatory.css";
+@import "./styles/skins/oscilloscope.css";
+
+/* Keep the 5-skin Settings picker wrap-safe at narrow mobile widths (390px) in Classic too. */
+@media (max-width: 760px) {
+  .settings-page .sec-skin-picker {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    width: 100%;
+  }
+
+  .settings-page .sec-skin-picker button {
+    flex: 1 1 auto;
+  }
+}

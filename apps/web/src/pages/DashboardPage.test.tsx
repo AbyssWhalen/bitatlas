@@ -547,4 +547,83 @@ describe('dashboard block 2 interactions and almanac layout', () => {
     expect(atlas).toHaveTextContent('DRACO');
     expect(atlas).toHaveTextContent('队列与循环队列');
   });
+
+  it('renders oscilloscope CRT hood, rotary band selector, and trigger advance under oscilloscope skin', async () => {
+    vi.useRealTimers();
+    const createSession = vi.fn().mockResolvedValue('sess-osc-trig');
+    study({ createSession });
+
+    syncConceptStates([
+      { conceptId: 'ds.foundations.queue', name: '队列与循环队列', state: 'unstarted' },
+    ]);
+    registerMock.concepts = [
+      {
+        conceptId: 'ds.foundations.queue',
+        name: '队列与循环队列',
+        subject: 'data-structures',
+        state: 'practicing',
+        questionCount: 7,
+        attemptedQuestions: 1,
+        cardCount: 1,
+        dueCards: 0,
+        labIds: [],
+        lastActivityAt: '2026-10-04T10:00:00+08:00',
+      },
+      {
+        conceptId: 'os.files.disk',
+        name: '磁盘调度与访问时间',
+        subject: 'operating-systems',
+        state: 'stable',
+        questionCount: 9,
+        attemptedQuestions: 6,
+        cardCount: 1,
+        dueCards: 0,
+        labIds: [],
+        lastActivityAt: '2026-10-04T10:00:00+08:00',
+      },
+    ];
+    registerMock.subjects = [
+      { subject: 'data-structures', unstarted: 0, practicing: 1, consolidating: 0, stable: 0 },
+      { subject: 'computer-organization', unstarted: 0, practicing: 0, consolidating: 0, stable: 0 },
+      { subject: 'operating-systems', unstarted: 0, practicing: 0, consolidating: 0, stable: 1 },
+      { subject: 'computer-networks', unstarted: 0, practicing: 0, consolidating: 0, stable: 0 },
+    ];
+    document.documentElement.dataset.skin = 'oscilloscope';
+
+    render(
+      <MemoryRouter initialEntries={['/']}>
+        <Routes>
+          <Route path="/" element={<DashboardPage />} />
+          <Route path="/practice/:sessionId" element={<LocationEcho />} />
+        </Routes>
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByRole('heading', { name: '琥珀示波台' })).toBeVisible();
+    expect(document.querySelector('.osc-crt-hood')).toBeInTheDocument();
+    expect(screen.getByLabelText('今日剩余 2 项')).toHaveTextContent('02');
+
+    // Wave mode toggles cleanly between pulse and sample views.
+    const modeBtn = screen.getByRole('button', { name: /切换示波波形模式/ });
+    expect(modeBtn).toHaveTextContent('MODE · 方波 PULSE');
+    fireEvent.click(modeBtn);
+    expect(modeBtn).toHaveTextContent('MODE · 采样 SAMPLE');
+
+    // Band analyzer defaults to the promoted DS concept and rotates to OS on knob click.
+    const analyzer = screen.getByRole('complementary', { name: /四科波段旋钮/ });
+    const dsPad = analyzer.querySelector<HTMLButtonElement>('[data-concept="ds.foundations.queue"]');
+    expect(dsPad).toHaveClass('almanac-bead', 'is-practicing', 'is-concept-lit', 'is-concept-promoted');
+    expect(analyzer).toHaveTextContent('队列与循环队列');
+
+    const knobBtn = within(analyzer).getByRole('button', { name: /旋转波段旋钮切换科目/ });
+    fireEvent.click(knobBtn);
+    expect(analyzer).toHaveTextContent('磁盘调度与访问时间');
+    expect(analyzer.querySelector('.osc-knob-needle')).toHaveStyle({ transform: 'rotate(18deg)' });
+
+    // Trigger key dispatches the existing Space advance flow into the first pending task.
+    const trigBtn = screen.getByRole('button', { name: /发射触发脉冲并推进今日下一项/ });
+    fireEvent.click(trigBtn);
+    await waitFor(() => expect(screen.getByTestId('route-location')).toHaveTextContent('/practice/sess-osc-trig'));
+    expect(createSession).toHaveBeenCalledTimes(1);
+  });
 });

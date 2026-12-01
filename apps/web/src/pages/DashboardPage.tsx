@@ -11,6 +11,7 @@ import { DailyTasks } from '../components/DailyTasks';
 import { STATE_LABELS, STATE_ORDER, SUBJECT_MARKS } from '../components/concept-labels';
 import { useSkin } from '../components/skin';
 import { ObservatorySkyBar, ObservatoryStarAtlas } from '../components/ObservatoryBoard';
+import { OscilloscopeBandAnalyzer, OscilloscopeHud } from '../components/OscilloscopeBoard';
 import { SplitFlapConceptRack, SplitFlapConsoleBar, SplitFlapCounter } from '../components/SplitFlapBoard';
 import { SubjectShape } from '../components/SubjectShape';
 import { formatAlmanacDateMeta, summarizeDailyPlanProgress } from '../components/today-interactions';
@@ -21,6 +22,7 @@ export function DashboardPage() {
   const isAlmanac = skin === 'almanac';
   const isSplitFlap = skin === 'splitflap';
   const isObservatory = skin === 'observatory';
+  const isOscilloscope = skin === 'oscilloscope';
   const today = useBeijingDate();
   const { questions, attempts, currentProgress, assets } = useStudy();
   const availableQuestions = questions.filter((question) => questionAvailability(question, assets).practice);
@@ -87,7 +89,7 @@ export function DashboardPage() {
   const stableConceptsCount = register.subjects.reduce((sum, entry) => sum + entry.stable, 0);
 
   return (
-    <div className={`page dashboard-page today-page${isAlmanac ? ' is-almanac' : ''}${isSplitFlap ? ' is-splitflap' : ''}${isObservatory ? ' is-observatory' : ''}`}>
+    <div className={`page dashboard-page today-page${isAlmanac ? ' is-almanac' : ''}${isSplitFlap ? ' is-splitflap' : ''}${isObservatory ? ' is-observatory' : ''}${isOscilloscope ? ' is-oscilloscope' : ''}`}>
       {isAlmanac ? (
         <div className={`almanac-broadsheet${hasConcepts ? '' : ' almanac-broadsheet--no-shelf'}`}>
           <aside className="almanac-masthead" aria-label="今日卷目">
@@ -298,6 +300,41 @@ export function DashboardPage() {
                 todayConceptIds={register.todayPlan.conceptIds}
               />
             )}
+          </div>
+        </div>
+      ) : isOscilloscope ? (
+        <div className="osc-bench">
+          <OscilloscopeHud
+            dateLabel={almanacDate.dottedDate}
+            weekdayZh={almanacDate.weekdayZh}
+            weekdayEn={almanacDate.weekdayEn}
+            giantNumber={giantNumber}
+            doneCount={planSummary.doneCount}
+            totalCount={planSummary.total}
+            remainingTotal={planSummary.remainingTotal}
+            questionTotal={planSummary.questionTotal}
+            cardTotal={planSummary.cardTotal}
+            todayConceptCount={register.todayPlan.conceptIds.length}
+            allCompleted={planSummary.allCompleted}
+            loading={loading}
+            hasConcepts={hasConcepts}
+            weeklyStudyDays={register.weeklyStudyDays}
+            newbieGuide={newbieGuide}
+            continuationControl={continuationControl}
+          />
+
+          {hasConcepts && (
+            <OscilloscopeBandAnalyzer
+              concepts={register.concepts}
+              subjects={register.subjects}
+              todayConceptIds={register.todayPlan.conceptIds}
+            />
+          )}
+
+          {action.error && <p className="sec-inline-alert" role="alert">{action.error}</p>}
+          <div className="osc-lower-console">
+            <WeeklyStudyStrip />
+            <DailyTasks variant="broadsheet" enableSpaceShortcut />
           </div>
         </div>
       ) : (

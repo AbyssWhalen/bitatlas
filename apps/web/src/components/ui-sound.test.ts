@@ -38,6 +38,12 @@ describe('ui sound preference', () => {
     expect(isSoundEnabled()).toBe(true);
     expect(() => playSkinSound('flip', 'splitflap')).not.toThrow();
     expect(() => playSkinSound('ignite', 'observatory')).not.toThrow();
+    expect(() => playSkinSound('flip', 'oscilloscope')).not.toThrow();
+    expect(() => playSkinSound('ignite', 'oscilloscope')).not.toThrow();
+    expect(() => playSkinSound('complete', 'oscilloscope')).not.toThrow();
+    expect(() => playSkinSound('stamp', 'oscilloscope')).not.toThrow();
+    expect(() => playSkinSound('wrong', 'oscilloscope')).not.toThrow();
+    expect(() => playSkinSound('tap', 'oscilloscope')).not.toThrow();
     expect(() => playSkinSound('stamp', 'almanac')).not.toThrow();
     expect(() => playSkinSound('tap', 'classic')).not.toThrow();
   });
